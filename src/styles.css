@@ -1,0 +1,1646 @@
+/* Press Start 2P (SIL Open Font License), os mesmos arquivos do Google Fonts: latin e latin-ext (₽) */
+@font-face {
+  font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(assets/fonts/press-start-2p-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(assets/fonts/press-start-2p-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --bg: #f4f1e8;
+  --panel: #ffffff;
+  --ink: #1f2430;
+  --muted: #6b7080;
+  --line: #2b3242;
+  --accent: #e3350d;
+  --accent-ink: #ffffff;
+  --tile: #eef2f7;
+  --tile-on: #ffe9a8;
+  --well: #dde3ec;      /* fundo rebaixado (faixas e status da tela de time), mais escuro que os cards */
+  --wait: #a3abba;      /* barras de espera (trocar de Pokémon, sair pelo mapa): cinza claro; no escuro, quase branco */
+  /* fundo da página: Poké Balls em pixel, bem apagadas, repetidas em diagonal, sobre um brilho suave no topo */
+  --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.18%29' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.18%29' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%2843%2C50%2C66%2C0.07%29' stroke-width='2'/></g></svg>");
+  --bg-glow: radial-gradient(ellipse at 50% -10%, #fffaf0 0%, transparent 60%);
+  --shadow: #c9c3b0;
+  --px: 'Press Start 2P', ui-monospace, monospace;
+  --gap: 12px;
+  /* fundo do cartão de treinador: normal, com as 8 insígnias e Campeão */
+  --card-normal: linear-gradient(135deg, #e3eefc, #c9dcf5);
+  --card-badges: linear-gradient(135deg, #f4f6f9, #cfd5de);
+  --card-champion: linear-gradient(135deg, #fff3c4, #f2c94c);
+  --card-inset: rgba(255, 255, 255, .55); /* retrato e insígnias sobre a cor do cartão */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171f;
+    --panel: #1d222d;
+    --ink: #eef0f5;
+    --muted: #9aa1b2;
+    --line: #8b93a7;
+    --tile: #262c39;
+    --tile-on: #5a4a18;
+    --well: #151922;
+    --wait: #e3e6ec;
+    --shadow: #0b0d12;
+    --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g></svg>");
+    --bg-glow: radial-gradient(ellipse at 50% -10%, #232a3a 0%, transparent 60%);
+    --card-normal: linear-gradient(135deg, #22324d, #1a2538);
+    --card-badges: linear-gradient(135deg, #454b56, #2c3038);
+    --card-champion: linear-gradient(135deg, #6b5418, #3f3110);
+    --card-inset: rgba(0, 0, 0, .22);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171f;
+  --panel: #1d222d;
+  --ink: #eef0f5;
+  --muted: #9aa1b2;
+  --line: #8b93a7;
+  --tile: #262c39;
+  --tile-on: #5a4a18;
+  --well: #151922;
+  --wait: #e3e6ec;
+  --shadow: #0b0d12;
+  --bg-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'><g transform='translate%2824 24%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g><g transform='translate%2872 72%29'><circle r='9' fill='rgba%28255%2C255%2C255%2C0.015%29' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><path d='M-9 0h6.5M3 0h6' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/><circle r='3' fill='none' stroke='rgba%28238%2C240%2C245%2C0.055%29' stroke-width='2'/></g></svg>");
+  --bg-glow: radial-gradient(ellipse at 50% -10%, #232a3a 0%, transparent 60%);
+  --card-normal: linear-gradient(135deg, #22324d, #1a2538);
+  --card-badges: linear-gradient(135deg, #454b56, #2c3038);
+  --card-champion: linear-gradient(135deg, #6b5418, #3f3110);
+  --card-inset: rgba(0, 0, 0, .22);
+}
+
+/* Tela fixa: nada rola. Cada etapa ocupa exatamente a área visível. */
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  margin: 0;
+  background: var(--bg-pattern), var(--bg-glow), var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 16px/1.4 system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+img, .walker { image-rendering: pixelated; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app {
+  position: relative; /* o menu (.side) e o treinador ficam no cabeçalho, sobre o título */
+  height: 100vh;
+  height: 100dvh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  overflow: hidden;
+}
+
+.title { flex: none; }
+.title h1 { font: 24px/1.25 var(--px); margin: 0 0 6px; color: var(--accent); letter-spacing: 1px; }
+.title p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.step { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+
+.panel {
+  background: var(--panel);
+  border: 4px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.label { display: block; font: 8px/1.5 var(--px); color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+.muted { color: var(--muted); font-size: 13px; }
+.status { min-height: 1.2em; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+.btn {
+  font: 8px/1.5 var(--px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 3px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn-ghost { background: var(--panel); color: var(--ink); }
+/* botões do painel do lugar: uma cor para cada ação */
+.btn.btn-shop { background: #c76a14; color: #fff; }
+.btn.btn-heal { background: #2e9d5b; color: #fff; }
+.btn.btn-gym { background: #8a4fbf; color: #fff; }
+.btn.btn-gift { background: #c2407a; color: #fff; }
+.btn.btn-trade { background: #138a8a; color: #fff; }
+.btn.btn-fight { background: #2f6fd6; color: #fff; } /* azul: no vermelho as espadas pareciam um X de fechar (e o laranja é da Loja) */
+.btn.btn-fish { background: #1a5f8f; color: #fff; } /* azul-escuro, de mar: ao lado do Batalhar */
+.btn:focus-visible, .pager-btn:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.actions { flex: none; display: flex; gap: var(--gap); justify-content: flex-end; }
+
+/* --- 1. treinador --------------------------------------------------------------------- */
+
+.step-trainer { flex-direction: row; }
+.step-error { align-items: center; justify-content: center; }
+.load-error { display: grid; justify-items: center; gap: 16px; max-width: 420px; padding: 24px; text-align: center; font: 9px/1.6 var(--px); }
+.load-error p { margin: 0; }
+.profile { flex: 0 0 300px; display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.portrait {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%);
+  display: grid;
+  place-items: center;
+}
+.portrait-img { display: contents; }
+.portrait img { height: min(192px, 100%); width: auto; max-width: 100%; aspect-ratio: 1; }
+/* sprite do mapa girando no canto inferior direito do retrato */
+.walker-slot { position: absolute; right: 8px; bottom: 8px; transform-origin: bottom right; pointer-events: none; }
+.profile-body { flex: none; }
+#nickname {
+  width: 100%;
+  font: 16px var(--px);
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--tile);
+  border: 3px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+}
+#nickname:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.walker { width: 32px; height: 64px; background-repeat: no-repeat; }
+#save { width: 100%; margin-top: 12px; }
+
+.picker { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.picker-bar { flex: none; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.select { position: relative; flex: 1; min-width: 0; max-width: 260px; }
+.select::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.select select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  font: 8px/1.5 var(--px);
+  color: var(--ink);
+  background: var(--tile);
+  border: 3px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 32px 8px 8px;
+  cursor: pointer;
+}
+.pager { display: flex; align-items: center; gap: 6px; flex: none; }
+.pager-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--tile);
+  border: 3px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pager-btn:disabled { opacity: .35; cursor: default; }
+.pager-info { font: 8px/1.5 var(--px); color: var(--muted); min-width: 40px; text-align: center; }
+
+/* colunas e linhas são definidas pelo JS conforme o espaço; a página inteira cabe */
+.grid { flex: 1; min-height: 0; display: grid; gap: 8px; touch-action: pan-y pinch-zoom; }
+.tile {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--tile);
+  color: var(--ink);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 11px/1.2 system-ui, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+.tile img { width: 56px; height: 56px; flex: none; }
+.tile span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile:hover { border-color: var(--muted); }
+.tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tile[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+
+.unknown {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font: 24px/1 var(--px);
+  /* o glifo da fonte pixel tem 1/8 de espaço vazio à direita e embaixo; compensa para centralizar */
+  padding: .125em 0 0 .125em;
+  color: var(--muted);
+  border: 3px dashed var(--muted);
+  border-radius: 50%;
+}
+.portrait .unknown { width: 96px; height: 96px; font-size: 40px; border-width: 4px; }
+
+/* --- 2. inicial ----------------------------------------------------------------------- */
+
+/* etiqueta de tipo (no lugar das imagens do jogo, que têm o texto em inglês) */
+.type-badge {
+  display: inline-block; min-width: 48px; padding: 2px 4px; border-radius: 3px;
+  font: 7px/1.4 var(--px); text-align: center; text-transform: uppercase; color: #fff;
+  background: var(--tc, #a8a8a8); text-shadow: 1px 1px 0 rgba(0, 0, 0, .35); vertical-align: middle;
+}
+.type-badge + .type-badge { margin-left: 3px; }
+.types { display: flex; gap: 4px; justify-content: center; }
+
+.starters { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; gap: var(--gap); }
+.starter {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 4px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  cursor: pointer;
+  font: inherit;
+}
+.starter:hover { background: var(--tile); }
+.starter:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.starter[aria-pressed="true"] { background: var(--tile-on); }
+.starter-img { width: clamp(64px, 22vh, 160px); height: auto; aspect-ratio: 1; }
+.starter-no { font: 8px/1.5 var(--px); color: var(--muted); }
+.starter-name { font: 16px/1.5 var(--px); }
+
+/* --- 3. mapa ------------------------------------------------------------------------- */
+
+.step-map { flex-direction: row; }
+/* menu em ícones no centro do cabeçalho e os dados do treinador à direita (os dois fora do
+   fluxo, na altura do título + subtítulo: 56px) */
+.side, .hdr-trainer {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); height: 56px;
+  display: flex; align-items: center;
+}
+.side { left: 50%; translate: -50% 0; gap: 8px; }
+.hdr-trainer { right: max(16px, env(safe-area-inset-right)); margin: 0; }
+.hdr-trainer:empty { display: none; }
+/* o subtítulo (onde o jogador está, lugar sob o mouse) não passa por baixo do menu do centro */
+@media (min-width: 721px) {
+  .title p { max-width: calc(50% - 150px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* telas médias: o menu do centro encostaria no logo */
+@media (min-width: 721px) and (max-width: 860px) {
+  .title h1 { font-size: 20px; }
+}
+.side-btn {
+  font: 8px/1.5 var(--px);
+  color: var(--ink);
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  width: 44px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.side-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.side-btn:disabled { opacity: .4; cursor: default; box-shadow: none; }
+/* na batalha de selvagens: a espera até o botão do Mapa liberar, esvaziando */
+.side-btn { position: relative; }
+.side-wait { position: absolute; left: 4px; right: 4px; bottom: 3px; height: 3px; border-radius: 2px; background: var(--tile); overflow: hidden; }
+.side-wait > span { display: block; height: 100%; transform-origin: left; animation: side-wait linear forwards; } /* a cor vem do ::after, que pisca */
+@keyframes side-wait { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.side-btn:disabled:has(.side-wait) { opacity: .7; } /* esperando: menos apagado, para a barra aparecer */
+.side-btn:disabled:has(.side-wait) svg { animation: wait-blink .6s ease-in-out infinite alternate; } /* o ícone pisca junto com a barra */
+.side-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.map-panel { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 8px; }
+.map-area { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+/* maior tamanho 4:3 que cabe na área, sem rolagem */
+.map { position: relative; width: min(100cqw, 100cqh * 4 / 3); aspect-ratio: 4 / 3; }
+.map > img { display: block; width: 100%; height: 100%; border-radius: 6px; }
+/* com o painel aberto, o mapa escurece para dar foco nele (as células continuam clicáveis) */
+.map { transition: filter .15s; }
+.map-area.is-dim .map { filter: brightness(.4); }
+/* com o painel aberto: cursor normal no mapa escurecido (clicar fora fecha o painel, mas não
+   é um botão) e nas células desativadas; a mãozinha fica só nos botões do painel */
+.map[inert] .cell { cursor: default; }
+.cells, .player { position: absolute; }
+.cells { inset: 0; }
+.cell { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
+/* contorno de cada área do mapa (o JS marca os lados que fazem divisa com outra área) */
+.cells { --edge: 1.5px; --area-edge: rgba(255, 255, 255, .45); } /* contorno das áreas: branco translúcido */
+.cell.is-hover, .cell:focus-visible { background: rgba(255, 255, 255, .45); outline: none; }
+.cell.is-open { background: rgba(227, 53, 13, .55); }
+/* ginásio ou Liga para desafiar agora: a cidade pisca em dourado */
+.cell.challenge:not(.is-open, .is-hover) { animation: challenge 0.9s ease-in-out infinite alternate; }
+@keyframes challenge { from { background: rgba(255, 213, 74, 0); } to { background: rgba(255, 213, 74, .75); } }
+@media (prefers-reduced-motion: reduce) { .cell.challenge:not(.is-open, .is-hover) { animation: none; background: rgba(255, 213, 74, .5); } }
+/* lugar sem mais nada a fazer: verde clarinho */
+.cell.is-clear:not(.is-open, .is-hover, .challenge) { background: rgba(60, 179, 113, .75); }
+/* o próximo passo da jornada (desafiar o ginásio, a Liga ou o secreto, comprar a MO; a Mochila com
+   pedra para usar): o botão pisca (apaga e acende); a linha da Loja pisca em dourado, como a cidade */
+.btn.is-due:not(:disabled), .leader-fight.is-due:not(:disabled), .side-btn.is-due:not(:disabled) { animation: due .7s ease-in-out infinite alternate; }
+@keyframes due { to { opacity: .45; } }
+.shop-row.is-due, .bag-item.is-due, .tab.is-due { animation: due-row .9s ease-in-out infinite alternate; }
+@keyframes due-row { to { background: rgba(255, 213, 74, .55); } }
+/* na Loja, prateado (a cor das esperas: --wait) */
+.shop-row.is-due { animation-name: due-row-shop; }
+@keyframes due-row-shop { to { background: color-mix(in srgb, var(--wait) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-due:not(:disabled), .leader-fight.is-due:not(:disabled) { animation: none; box-shadow: 2px 2px 0 var(--shadow), 0 0 0 3px rgba(255, 213, 74, .9); }
+  .side-btn.is-due:not(:disabled) { animation: none; box-shadow: 3px 3px 0 var(--shadow), 0 0 0 3px rgba(255, 213, 74, .9); }
+  .shop-row.is-due, .bag-item.is-due, .tab.is-due { animation: none; background: rgba(255, 213, 74, .4); }
+  .shop-row.is-due { background: color-mix(in srgb, var(--wait) 25%, transparent); }
+}
+/* áreas bloqueadas: escurecidas por uma forma só, por baixo das células */
+.locks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.locks path { fill: rgba(20, 23, 31, .45); shape-rendering: crispEdges; }
+.area-lock { flex: none; margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+.player, .leader { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); }
+/* o jogador pisca no mapa, como o ícone do jogo */
+.leader.is-done { filter: grayscale(1) brightness(.85) drop-shadow(0 1px 0 rgba(0, 0, 0, .6)); opacity: .75; }
+.player { z-index: 1; animation: blink .8s ease-in-out infinite alternate; }
+/* andando até outro lugar: para de piscar e dá passinhos; o mapa espera chegar */
+.is-walking .player { animation: hop .3s steps(2) infinite; opacity: 1; }
+@keyframes hop { 50% { translate: 0 -8%; } }
+.is-walking .cell { cursor: progress; }
+@keyframes blink { to { opacity: .45; } }
+
+.area {
+  position: absolute;
+  z-index: 10; /* acima do jogador e dos líderes */
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(600px, calc(100% - 16px));
+  max-height: calc(100% - 10px); /* até ~5px de cada borda do mapa */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--panel);
+  border: 4px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 8px/1.5 var(--px); }
+/* lugar com uma área só: o título um pouco maior, na mesma altura do select (8px × 1,5 + 8px + 8px de
+   padding + 3px + 3px de borda = 34px), para o cabeçalho não mudar de altura entre um lugar e outro */
+#area-title { display: flex; align-items: center; min-height: 34px; font-size: 10px; }
+.area-head .pager-btn { width: 30px; height: 30px; font-size: 12px; flex: none; }
+.area-head .area-select { flex: 1; min-width: 0; max-width: none; }
+.area-select { flex: none; max-width: 360px; }
+.area-body { min-height: 0; overflow: auto; }
+/* botões só com ícone, centralizados; o texto fica escondido (leitor de tela) */
+.area-foot { flex: none; display: flex; justify-content: center; gap: 8px; }
+.area-foot .btn { flex: none; display: grid; place-items: center; width: 48px; height: 40px; padding: 0; }
+/* revanche da Liga: um "2" pequeno no canto de baixo à direita (no botão e no troféu do cartão) */
+#area-gym, .feat-icon { position: relative; }
+.btn-num { position: absolute; right: 3px; bottom: 2px; font: 7px/1 var(--px); color: #fff; text-shadow: 1px 1px 0 rgba(0, 0, 0, .5); pointer-events: none; }
+.feat-icon { display: block; }
+.feat-icon .btn-num { right: -5px; bottom: 3px; color: #d9a400; font-size: 9px; text-shadow: 1px 1px 0 var(--line); }
+.area-foot .btn-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.area-foot .btn-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.leader-card { display: flex; gap: 8px; align-items: center; padding: 4px 6px; background: var(--tile); border-radius: 6px; }
+.leader-pic { flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+.leader-pic img { width: 48px; height: 48px; }
+.leader-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.leader-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.leader-name .type-badge { min-width: 0; margin-left: 4px; }
+.leader-team { display: flex; flex-wrap: wrap; gap: 2px; }
+/* botão do tamanho dos do rodapé da área (.area-foot .btn); à direita, a mesma folga de cima e de
+   baixo (8px do card de 56px), contando a sombra. O ✓ fica centrado no mesmo lugar do botão:
+   margin-right = 4 + (48 − 20) / 2 */
+.leader-fight {
+  flex: none; margin-left: auto; margin-right: 4px; display: grid; place-items: center; width: 48px; height: 40px; padding: 0;
+  color: #fff; background: #8a4fbf; border: 3px solid var(--line); border-radius: 6px; /* o roxo do botão da Liga */
+  box-shadow: 3px 3px 0 var(--shadow); cursor: pointer;
+}
+.leader-fight svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.leader-fight:hover:not(:disabled) { filter: brightness(1.15); }
+.leader-fight:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; filter: grayscale(1); }
+.leader-fight:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.leader-done { flex: none; margin-left: auto; margin-right: 18px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #2e9d5b; color: #fff; font-size: 12px; font-weight: 700; }
+/* ✓ parcial: a Liga vencida, mas falta a revanche (só o contorno) */
+.leader-done.partial { background: transparent; color: #2e9d5b; box-shadow: inset 0 0 0 2px #2e9d5b; }
+.team-mon { position: relative; width: 32px; height: 32px; }
+.team-mon .picon { display: block; }
+.team-mon.is-shiny::before { content: '✨'; position: absolute; left: -3px; top: -4px; z-index: 1; font-size: 9px; line-height: 1; } /* da revanche da Liga */
+/* cards miniatura (time, PC, mochila, batalha): o brilho fixo no canto de cima à esquerda */
+.slot.is-shiny, .bag-mon.is-shiny { position: relative; }
+.slot.is-shiny::before, .bag-mon.is-shiny::before, .team-card.is-shiny::before { content: '✨'; position: absolute; left: 3px; top: 3px; z-index: 1; font-size: 10px; line-height: 1; pointer-events: none; }
+.team-mon small { position: absolute; right: -2px; bottom: -2px; font: 8px/1 var(--px); color: var(--ink); background: var(--panel); border-radius: 3px; padding: 1px 2px; }
+.area-body h3 { font: 8px/1.5 var(--px); color: var(--muted); text-transform: uppercase; margin: 8px 0 6px; }
+.area-body h3:first-child, .area-cap + h3 { margin-top: 0; }
+.area-cap { margin: 0 0 6px; font: 8px/1.5 var(--px); color: var(--accent); }
+.mons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; }
+.mon {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  grid-auto-rows: auto;
+  column-gap: 4px;
+  align-items: center;
+  padding: 2px 4px;
+  background: var(--tile);
+  border-radius: 6px;
+  min-width: 0;
+}
+.picon {
+  grid-row: 1 / span 2;
+  width: 32px;
+  height: 32px;
+  background-size: 32px 64px;
+  image-rendering: pixelated;
+  animation: picon .5s steps(1) infinite;
+}
+@keyframes picon { 50% { background-position: 0 -32px; } }
+@media (prefers-reduced-motion: reduce) { .picon, .player { animation: none; } }
+.mon-item { grid-row: 1 / span 2; justify-self: center; image-rendering: pixelated; } /* item de presente, no lugar do ícone do Pokémon */
+.mon-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mon-info { font-size: 11px; color: var(--muted); }
+.mon.off { opacity: .45; filter: grayscale(1); }
+.nw { white-space: nowrap; }
+.mon-vers { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px; }
+.mon-vers .ver { margin-left: 0; }
+.ver { display: inline-block; margin-left: 4px; padding: 0 3px; border-radius: 3px; font: 8px/1.5 var(--px); color: #fff; vertical-align: middle; }
+.ver-area { background: var(--line); color: var(--panel); }
+
+/* --- 4. telas do menu (Time, Pokédex, Mochila, Treinador) -------------------------- */
+
+.side-btn[aria-current] { background: var(--tile-on); }
+.view { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.view-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.view-title { font: 8px/1.5 var(--px); color: var(--muted); }
+.tab {
+  font: 11px/1.2 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--tile-on); border-color: var(--line); }
+.tab:focus-visible, .slot:focus-visible, .dex-tile:focus-visible, .bag-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.dex-no { font: 8px/1.5 var(--px); color: var(--muted); }
+.bar { display: block; height: 6px; background: var(--tile); border-radius: 3px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: #3a9ad9; }
+/* XP no limite de nível da área (cheia, não sobe mais ali) */
+.bar.capped > span, .team-card .bar.xp.capped > span { background: #e0a800; }
+
+/* Time */
+.team-body {
+  flex: 1; min-height: 0; display: grid; gap: 8px 12px;
+  /* esquerda: o resumo com os status (numa faixa) e os 4 golpes; ao lado, o time (colado nos
+     outros Pokémon, para arrastar entre os dois); embaixo dos dois, os outros movimentos;
+     direita inteira: os outros Pokémon (PC) */
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "head party pc"
+    "st party pc"
+    "mv-t party pc"
+    "mv party pc"
+    "others others pc";
+}
+.slots { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 6px; align-content: start; min-height: 0; }
+/* "Equipe" em cima dos 6; quem define a altura são as linhas ao lado (contain: size): os
+   slots se espremem nela */
+.t-party-wrap { grid-area: party; display: flex; flex-direction: column; gap: 6px; min-height: 0; contain: size; }
+.t-party-wrap > .view-title { flex: none; }
+.t-party { flex: 1; grid-auto-rows: auto; grid-template-rows: repeat(6, minmax(0, 52px)); }
+.t-head { grid-area: head; }
+.t-moves-title { grid-area: mv-t; align-self: end; }
+.t-stats {
+  grid-area: st; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px;
+  padding: 6px 4px; background: var(--well); border-radius: 8px; text-align: center;
+}
+.st-cell { display: grid; gap: 3px; min-width: 0; }
+.st-cell small { font: 7px var(--px); color: var(--muted); white-space: nowrap; }
+.st-cell b { font-size: 13px; white-space: nowrap; }
+/* natureza: só o número muda de cor (sobe: vermelho; desce: azul); o nome fica cinza */
+.st-cell.up b { color: #d1401f; }
+.st-cell.down b { color: #3a7bd5; }
+/* os 4 golpes em 2 × 2 */
+.t-moves { grid-area: mv; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* (em 2 × 2 o card é estreito: o selo de tipo encolhe para o nome e os detalhes caberem) */
+.moves.t-moves .type-badge { width: 54px; font-size: 6px; padding-left: 2px; padding-right: 2px; }
+.moves.t-moves .mv-row { gap: 5px; padding: 4px 5px; }
+.t-others { grid-area: others; }
+.t-pc { grid-area: pc; }
+/* telas médias: três colunas não cabem (o nome e os status se sobrepõem); o PC desce para baixo
+   dos outros movimentos e a tela do Time rola, como no celular */
+@media (min-width: 721px) and (max-width: 900px) {
+  .team-body {
+    overflow-y: auto; grid-template-columns: minmax(0, 1fr) 150px; grid-template-rows: none; grid-auto-rows: max-content;
+    grid-template-areas: "head party" "st party" "mv-t party" "mv party" "others others" "pc pc";
+  }
+  .t-party-wrap { contain: none; }
+  .t-party { grid-template-rows: none; grid-auto-rows: 52px; }
+  .t-pc .slots.pc { flex: none; height: 100px; }
+  .t-others .moves-alt { flex: none; height: calc(2 * 50px + 6px + 2 * 6px); }
+}
+/* faixas embaixo (outros golpes e PC): colunas lado a lado, passadas pelas setas */
+.strip { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.strip-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.strip .pager-btn { width: 28px; height: 28px; font-size: 12px; line-height: 1; padding: 0; }
+.strip > ul {
+  grid-auto-flow: column; gap: 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  scroll-padding: 6px; scrollbar-width: none; padding: 6px; border-radius: 8px;
+  background: var(--well); /* fundo rebaixado: os cards se destacam */
+  /* colunas inteiras: --cols (do JS) por página */
+  grid-auto-columns: calc((100% - (var(--cols, 1) - 1) * 6px) / var(--cols, 1));
+}
+.strip > ul::-webkit-scrollbar { display: none; }
+.strip > ul > li { scroll-snap-align: start; }
+/* faixa vazia: o aviso fica no centro da área (a dos golpes mantém a altura de 2 linhas) */
+.strip > ul:has(> li.muted) { display: flex; align-items: center; justify-content: center; }
+.strip > ul > li.muted { background: transparent; }
+/* outros golpes: colunas de 2 */
+/* ocupa a altura toda da faixa de baixo (a mesma do PC), vazia ou não: não pula ao mover um
+   golpe; empilha quantas linhas de golpe couberem (--rows, do JS), no mínimo 2 */
+.t-others .moves-alt { flex: 1; min-height: calc(2 * 50px + 6px + 2 * 6px); grid-template-rows: repeat(var(--rows, 2), minmax(44px, 1fr)); }
+.moves-alt.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; border-radius: 8px; }
+/* PC: quantas linhas couberem (--rows, calculado pelo JS), preenchendo o resto da tela */
+.t-pc .slots.pc { flex: 1; min-height: 50px; grid-template-rows: repeat(var(--rows, 1), minmax(44px, 1fr)); grid-auto-rows: 44px; }
+.slots.pc.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; border-radius: 8px; }
+.slot.fainted { opacity: .5; }
+/* botão de ícone "mandar para o PC" à direita de cada slot do time */
+.slot-li { position: relative; }
+.slot-pc {
+  position: absolute; right: 8px; top: 50%; translate: 0 -50%;
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: 6px; cursor: pointer;
+}
+.slot-pc svg { width: 14px; height: 14px; fill: currentColor; }
+.slot-pc:hover:not(:disabled) { background: var(--tile-on); }
+.slot-pc:disabled { opacity: .3; cursor: not-allowed; }
+.slot-pc:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+/* com o botão do PC ao lado, o nível desce para baixo do nome (o nome não corta) */
+.slot-li:has(.slot-pc) .slot { grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 0; padding-right: 40px; }
+.slot-li:has(.slot-pc) .slot .picon { grid-row: 1 / 3; }
+.slot-li:has(.slot-pc) .slot .slot-lv { grid-column: 2; }
+.slot[draggable="true"] { cursor: grab; }
+.slot.dragging { opacity: .4; }
+.slot.drop-target, .slot-empty.drop-target, .mv-row.drop-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
+.mv-row[draggable="true"] { cursor: grab; }
+.mv-row.dragging { opacity: .4; }
+.slot {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 12px system-ui, sans-serif;
+  text-align: left;
+}
+.slot[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+.slot .picon { grid-row: auto; }
+.slot-empty { background: transparent; border: 2px dashed var(--tile); border-radius: 8px; }
+.slot-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.slot-lv { font: 8px var(--px); color: var(--muted); }
+/* foto (no topo) e dados lado a lado; a habilidade, embaixo dos dois, na largura toda */
+.sum-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; }
+.sum-head > .sum-ability { flex-basis: 100%; }
+/* moldura da foto; o sprite (3/4 dela) fica com o desenho no centro: --dx/--dy vêm do centerSprite.
+   O brilho do shiny fica fixo no canto de cima à esquerda */
+.sum-pic { position: relative; flex: none; display: grid; place-items: center; width: 128px; height: 128px; overflow: hidden;
+  background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); border-radius: 8px; }
+.sum-ball { position: absolute; right: 6px; bottom: 6px; image-rendering: pixelated; } /* a bola em que veio, no canto oposto ao brilho */
+.sum-pic.is-shiny::before { content: '✨'; position: absolute; left: 6px; top: 6px; z-index: 1; font-size: 16px; line-height: 1; pointer-events: none; }
+.sum-sprite { width: 96px; height: 96px; translate: var(--dx, 0) var(--dy, 0); }
+.sum-id { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.sum-name { font: 16px/1.5 var(--px); }
+.sum-id .types { justify-content: flex-start; }
+.g-f { color: #e0567a; }
+.g-m { color: #3a7bd5; }
+.stats { border-collapse: collapse; width: 100%; font-size: 13px; align-self: start; }
+.stats th { text-align: left; font-weight: 400; color: var(--muted); padding: 3px 0; }
+.stats td { text-align: right; font-weight: 700; }
+.stats tr.up th, .stats tr.up td { color: #d1401f; }
+.stats tr.down th, .stats tr.down td { color: #3a7bd5; }
+/* habilidade em duas linhas sempre: o nome e, embaixo, a descrição (numa linha; a dica tem o texto todo) */
+.sum-ability { margin: 0; display: grid; font-size: 13px; }
+.sum-ability > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 1ª linha do resumo: o nº da Pokédex e, no canto direito, o item segurado (com o botão de tirar) */
+.sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.sum-held { margin: 0; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; transform: translate(-4px, 4px); } /* um respiro da borda do card */
+.sum-held img, .held-slot img { flex: none; image-rendering: pixelated; }
+.sum-take { flex: none; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; }
+.sum-take svg { width: 10px; height: 10px; fill: currentColor; }
+/* sem item: o espaço vazio dele, com uma borda clara (branca no tema escuro, escura no claro) */
+.held-slot { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; }
+.held-slot:empty { border: 2px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+/* no card da mochila: fixo no canto de cima à direita */
+.bag-mon-held { position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; }
+.moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.moves li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
+.mv-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-pp { font: 8px var(--px); color: var(--muted); }
+
+/* Pokédex */
+.dex-body { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px; gap: 12px; }
+.dex-grid {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  grid-auto-rows: 64px;
+  align-content: start;
+  gap: 6px;
+  padding-right: 4px;
+}
+.dex-tile {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dex-tile:disabled { cursor: default; }
+.dex-tile[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+.dex-tile .picon { animation: none; }
+.locked .picon { filter: brightness(0) opacity(.45); }
+.dex-detail { min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 6px; padding: 10px; background: var(--tile); border-radius: 8px; text-align: center; }
+.dex-detail .types { justify-content: center; }
+.dex-sprite { width: 128px; height: 128px; }
+.dex-name { font: 16px/1.5 var(--px); }
+.dex-entry { margin: 0; font-size: 13px; }
+/* texto da Pokédex de cada versão: FR (vermelho) e LG (verde) */
+.dex-entry .ver { margin: 0 4px 0 0; }
+.ver-fr { background: #c62828; }
+.ver-lg { background: #2e7d32; }
+.dex-detail p { margin: 0; font-size: 12px; }
+.seg { display: flex; gap: 4px; }
+.seg .tab[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+.seg .tab:disabled { opacity: .45; cursor: not-allowed; }
+.dex-close { display: none; align-self: flex-end; width: 28px; height: 28px; }
+
+/* barras de rolagem discretas, no tema */
+.dex-grid, .bag-list, .bag-info, .dex-detail, .area-body { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* Mochila */
+.bag-pockets { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.bag-pockets { align-items: center; }
+.bag-money { margin-left: auto; }
+.bag-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 340px; gap: 12px; }
+.bag-list { list-style: none; margin: 0; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+/* item que não tem: fica na lista, apagado (dá para ver o que é e quanto custa) */
+.bag-item.none { opacity: .45; filter: grayscale(1); }
+/* sem item escolhido: o aviso do painel também fica no centro (como na Pokédex) */
+.bag-info > p.muted:only-child { margin: 0; }
+.bag-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--tile);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: 13px system-ui, sans-serif;
+  text-align: left;
+}
+.bag-item[aria-pressed="true"] { background: var(--tile-on); border-color: var(--line); }
+/* MT/MO: o tipo do golpe antes do nome, com largura fixa para os nomes ficarem alinhados */
+.bag-name .type-badge { min-width: 64px; margin-right: 6px; }
+.bag-item img, .bag-icon { width: 24px; height: 24px; image-rendering: pixelated; }
+/* o Tênis de Corrida é 28×28 (o desenho inteiro não cabe em 24): no espaço de 24, aumentado na
+   mesma proporção para sair no tamanho natural, sem espremer; transborda 2px de cada lado */
+img[src$="/running-shoes.png"] { scale: calc(28 / 24); }
+.bag-qty { font: 8px var(--px); color: var(--muted); }
+/* painel da direita: em cima a descrição (no centro, como na Pokédex); embaixo o time */
+.bag-detail { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; }
+.bag-info { display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; min-height: 0; overflow: auto; padding: 10px; background: var(--tile); border-radius: 8px; font-size: 13px; }
+.bag-info p { margin: 6px 0 0; }
+/* MT/MO: tipo · poder e efeito · precisão do golpe, numa linha (quebra se não couber) */
+.bag-move { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; font: 8px/1.5 var(--px); color: var(--muted); }
+/* nome do item centralizado na altura do ícone */
+.bag-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
+/* os 6 do time (3×2), cada um com o botão do item selecionado (Usar ou Segurar) */
+.bag-party { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bag-mon {
+  position: relative; min-width: 0; display: grid; justify-items: center; gap: 3px; padding: 6px 4px;
+  background: var(--tile); border-radius: 8px; text-align: center;
+}
+.bag-mon.empty { background: transparent; border: 2px dashed var(--tile); min-height: 96px; }
+.bag-mon.out .picon { filter: grayscale(1); opacity: .6; }
+.bag-mon-name { max-width: 100%; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bag-mon-lv { font: 7px var(--px); color: var(--muted); white-space: nowrap; }
+.bag-mon-lv .status-badge { margin-left: 2px; }
+.bag-mon .bar { width: 100%; }
+.bag-mon-use { width: 100%; padding: 5px 0; font-size: 7px; box-shadow: 2px 2px 0 var(--shadow); }
+.bag-mon-use.is-off { visibility: hidden; } /* sem item (ou item que não se usa): o lugar do botão fica reservado */
+
+/* Cartão de treinador */
+/* o cartão fica centralizado com largura de cartão, em vez de esticar na tela toda */
+#view-trainer { align-items: center; justify-content: center; }
+#view-trainer > * { width: min(620px, 100%); }
+/* o cartão em si: moldura com cabeçalho (título e ID), dados + retrato e as insígnias */
+.tcard { flex: none; display: grid; gap: 14px; padding: 16px; border: 3px solid var(--line); border-radius: 12px; background: var(--card-normal); box-shadow: 4px 4px 0 var(--shadow); }
+.tcard-badges { background: var(--card-badges); }
+.tcard-champion { background: var(--card-champion); }
+.tcard .badges { background: var(--card-inset); }
+.tcard .card-pic { background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--card-inset) 70%); }
+.card-body { flex: none; min-height: 0; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+/* rótulo e valor centralizados na mesma linha (sem caixa alta: a fonte pixel não tem É/Í maiúsculos) */
+.card-info { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; align-content: center; }
+.card-info dt { font: 8px/1 var(--px); color: var(--muted); }
+.card-info dd { margin: 0; font: 14px/1 var(--px); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-pic { width: 160px; height: 160px; display: grid; place-items: center; border-radius: 8px; background: radial-gradient(circle at 50% 70%, var(--tile-on), var(--tile) 70%); }
+.card-pic img { width: 128px; height: 128px; }
+.badges { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; background: var(--tile); border-radius: 8px; }
+.badge { display: grid; place-items: center; }
+.badge img { width: 32px; height: 32px; image-rendering: pixelated; }
+.badge.missing img { filter: brightness(0) opacity(.3); }
+/* conquistas: Liga, revanche da Liga e o treinador secreto; as que faltam, apagadas */
+.feats { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--card-inset); border-radius: 8px; }
+.feat { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 7px/1.5 var(--px); color: var(--ink); text-align: center; }
+.feat svg { width: 32px; height: 32px; fill: none; stroke: #d9a400; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.feat img { width: 32px; height: 32px; image-rendering: pixelated; object-fit: contain; }
+.feat.missing { opacity: .3; }
+.feat-pic { position: relative; display: block; }
+.feat-done { position: absolute; right: -6px; bottom: -2px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%;
+  background: #2e9d5b; color: #fff; font: 700 9px/1 system-ui, sans-serif; } /* o mesmo verde do ✓ dos líderes */
+/* treinador secreto: só a silhueta, toda escura (no mapa, na batalha e no cartão) */
+.silhouette { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 255, 255, .6)); }
+.leader.silhouette { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 255, 255, .8)); }
+.leader.silhouette.is-done { opacity: .75; }
+.secret-town { position: absolute; image-rendering: pixelated; pointer-events: none; } /* o círculo de cidade sob o treinador secreto */
+.secret-town[hidden] { display: none; }
+
+/* --- batalha ----------------------------------------------------------------------- */
+
+.battle { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
+.battle-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 275px; gap: 12px; }
+.battle-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; container-type: inline-size; }
+
+/* log lateral: últimos acontecimentos, o mais novo em cima */
+.battle-log { min-height: 0; display: flex; flex-direction: column; gap: 6px; padding-left: 12px; border-left: 2px solid var(--tile); }
+/* mais novo em cima; a parte de baixo vai sumindo (os mais antigos) */
+.battle-log ol {
+  flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0 0 24px;
+  display: grid; gap: 5px; align-content: start; font-size: 13px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+}
+.battle-log li.log-new { animation: log-in .5s ease-out; }
+@keyframes log-in { from { translate: 0 -8px; background: var(--tile-on); } 40% { background: var(--tile-on); } }
+@media (prefers-reduced-motion: reduce) { .battle-log li.log-new { animation: none; } }
+.battle-log li { padding: 5px 8px; border-radius: 4px; background: var(--tile); }
+.battle-log li { display: grid; gap: 1px; }
+/* a hora num cabeçalho mais escuro na largura do card (sem cobrir a faixa de cor da esquerda) */
+.battle-log time {
+  justify-self: stretch; margin: -5px -8px 2px -5px; padding: 3px 8px 3px 5px; border-radius: 0 4px 0 0;
+  font: 8px var(--px); color: var(--ink); background: color-mix(in srgb, var(--line) 22%, var(--tile));
+}
+.battle-log .log-line { display: block; }
+.log-good { box-shadow: inset 3px 0 0 #3cb371; }
+.log-bad { box-shadow: inset 3px 0 0 var(--accent); }
+.log-rare { box-shadow: inset 3px 0 0 #d9a400; font-weight: 600; }
+.log-trainer { box-shadow: inset 3px 0 0 var(--line); }
+.log-info { box-shadow: inset 3px 0 0 #3a86d9; } /* fora da batalha (batalha em…, cidade liberada): azul */
+.log-item { box-shadow: inset 3px 0 0 #e8890c; } /* cura automática (Poções, remédios, Revives): laranja */
+
+/* palco: o cenário do FireRed (240×112) com as duas plataformas; as posições em % seguem o
+   jogo (selvagem centrado em x 176, jogador em x 63,5, o centro da plataforma dele; sprites de 64 px = 26.7% da largura).
+   Ocupa todo o espaço que sobra na coluna da batalha (.stage-wrap): com pouca altura, encolhe
+   mantendo a proporção; com altura sobrando, fica com a largura toda e cresce para cima, com o
+   céu (1ª linha do cenário, de uma cor só) esticado atrás. Por isso tudo é medido a partir da
+   base, em px do cenário: 1 px = 100cqw / 240 (largura do palco) */
+.stage-wrap { flex: 1 1 0; min-height: 140px; container-type: size; display: flex; justify-content: center; }
+/* teto: a proporção do cenário na largura toda (+ a borda); em tela alta o palco para aí e a
+   altura que sobra vai para os golpes e o time (.me cresce); o registro já ocupa a coluna dele */
+@media (min-width: 721px) {
+  /* o palco tem prioridade no espaço (flex-grow alto): só o que passar do teto dele vai para .me */
+  .stage-wrap { flex-grow: 1000; max-height: calc((100cqw - 6px) * 112 / 240 + 6px); }
+  .me { flex: 1 0 auto; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; }
+  .me > .me-moves { align-self: stretch; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .me-moves > li:not(.struggle-row) { align-content: center; }
+}
+.stage {
+  position: relative;
+  flex: none;
+  width: min(100cqw, 100cqh * 240 / 112);
+  height: 100cqh;
+  container-type: inline-size;
+  background-color: var(--tile);
+  background-position: bottom, top;
+  background-size: 100% auto, 100% 100000%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+/* --pad (linhas vazias na base do sprite, de 64) desce cada um até a plataforma.
+   Referências: Pidgey de frente (13) e Charmander de costas (10) */
+.stage .foe { position: absolute; left: 60%; bottom: calc((46.44 - var(--pad, 13)) * 100cqw / 240); width: 26.7%; }
+.stage .foe-img { display: block; width: 100%; height: auto; }
+/* centro do sprite (64px) no centro da plataforma do jogador no cenário: x 63,5 de 240 → left (63,5 − 32) / 240 */
+.stage .me-img { position: absolute; left: 13.125%; bottom: calc((-0.08 - var(--pad, 10)) * 100cqw / 240); width: 26.7%; height: auto; }
+.foe-info {
+  position: absolute; left: 3%; top: 6%; z-index: 1;
+  display: grid; gap: 4px; min-width: 34%; padding: 5px 8px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 2px solid var(--line); border-radius: 6px;
+}
+.foe-info .muted { font: 8px var(--px); }
+.fighter-name { display: flex; align-items: center; gap: 6px; font: 9px/1.5 var(--px); }
+.fighter-name .status-badge { margin-left: auto; } /* status no fim, à direita */
+.bar.hp > span { background: #3cb371; transition: width .15s; }
+.bar.cd > span { background: var(--accent); }
+
+/* derrotados: até 5 (MAX_GRAYS), sobrepostos, em cinza, com o botão de capturar */
+/* entre o Pokémon do jogador e a plataforma do selvagem, no chão livre */
+/* a base da lista fica 46px acima do chão: a bola tentada desce 38px (a bola de 30 + 8 de respiro)
+   e para com os mesmos 8px até o fim do cenário */
+.grays { position: absolute; left: 50%; translate: -50% 0; bottom: 46px; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; }
+.gray { display: grid; justify-items: center; gap: 2px; width: 48px; margin-right: -14px; }
+.gray:last-child { margin-right: 0; }
+.gray > img { filter: grayscale(1) opacity(.7); image-rendering: pixelated; }
+.gray.is-shiny > img { animation: gray-shiny .7s ease-in-out infinite alternate; } /* shiny: pisca nas cores dele */
+@keyframes gray-shiny { to { filter: none; } }
+@media (prefers-reduced-motion: reduce) { .gray.is-shiny > img { animation: none; filter: none; } }
+.gray-catch {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 2px 0 var(--shadow); /* reta para baixo: a bola não parece deslocada para o lado */
+  cursor: pointer;
+}
+.gray-catch img { image-rendering: pixelated; }
+/* ainda não está na Pokédex (ou é um shiny novo): a bola pisca em dourado */
+.gray-catch.is-wanted:not(:disabled) { animation: wanted .7s ease-in-out infinite alternate; }
+@keyframes wanted { to { background: #ffd54a; box-shadow: 0 0 0 3px rgba(255, 213, 74, .55); } }
+@media (prefers-reduced-motion: reduce) { .gray-catch.is-wanted:not(:disabled) { animation: none; background: #ffd54a; } }
+.gray-catch:hover:not(:disabled) { background: var(--tile-on); }
+.gray-catch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gray-catch:disabled { opacity: .45; cursor: not-allowed; }
+.gray.is-new { animation: to-gray .4s ease-out; }
+@keyframes to-gray { from { translate: 120px 0; opacity: 0; } }
+/* o que sai (empurrado por um novo): desliza para a esquerda a partir de onde estava (o JS põe o left) e some */
+.gray.is-out { position: absolute; z-index: 1; margin: 0; pointer-events: none; animation: from-gray .4s ease-in forwards; } /* no palco (o JS põe left/top), na frente do sprite do jogador, como a lista */
+@keyframes from-gray { to { translate: -120px 0; opacity: 0; } } /* o espelho da entrada (to-gray) */
+/* (os que saem ficam presos à base da lista: com a lista vazia ela não tem altura) */
+/* tentou capturar: o Pokémon some rápido e a bola, com o ✓ (verde, pegou) ou ✗ (vermelho, escapou)
+   em cima, desce rápido, para e some */
+.gray.is-tried { position: absolute; bottom: 0; margin: 0; pointer-events: none; animation: tried .8s linear forwards; }
+.gray.is-tried > img { animation: tried-img .2s ease-out forwards; } /* o Pokémon some rápido; fica a bola */
+@keyframes tried-img { to { opacity: 0; } }
+/* a bola desce rápido até abaixo da linha das outras bolas (38px: a bola de 30 + um respiro), para e só então some (com o ✓/✗) ali mesmo */
+@keyframes tried { 0% { translate: 0 0; opacity: 1; animation-timing-function: ease-out; } 18% { translate: 0 38px; opacity: 1; } 65% { translate: 0 38px; opacity: 1; } 100% { translate: 0 38px; opacity: 0; } }
+.try-mark {
+  /* em cima da bola (o botão de 30px na base do card), no centro do círculo */
+  position: absolute; left: 50%; bottom: 15px; translate: -50% 50%;
+  font: 900 22px/1 system-ui, sans-serif; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
+  animation: mark-pop .25s ease-out;
+}
+.gray.is-tried.ok .try-mark { color: #2e9e4f; }
+.gray.is-tried.fail .try-mark { color: #d63b2a; }
+@keyframes mark-pop { from { scale: .3; opacity: 0; } }
+
+.foe-img, .me-img, .queue img { image-rendering: pixelated; }
+.evo-ghost { pointer-events: none; z-index: 1; } /* sprite de antes da evolução, por cima até sumir */
+.foe-img.is-new { animation: enter .35s ease-out; }
+.foe-img.is-away, .me-img.is-away { opacity: .2; transition: opacity .2s; } /* Fly, Dig…: fora de alcance */
+@keyframes enter { from { translate: 80px 0; opacity: 0; } }
+/* adversário shiny: estrela de 5 pontas no centro do sprite, acende e apaga depois da entrada
+   (descida 4.8%: as pontas de baixo não chegam na borda, assim ela fica no meio) */
+.shiny-star {
+  position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -50% -50%;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fff 0 15%, #ffe066 45%);
+  clip-path: polygon(50% 4.8%, 61.2% 39.3%, 97.6% 39.3%, 68.2% 60.7%, 79.4% 95.3%, 50% 73.9%, 20.6% 95.3%, 31.8% 60.7%, 2.4% 39.3%, 38.8% 39.3%);
+  animation: shiny-star 1.2s ease-in-out .35s;
+}
+@keyframes shiny-star { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1; } }
+
+/* próximos da fila, apagados, no canto de cima à direita */
+.queue { position: absolute; right: 2%; top: 4%; list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; opacity: .55; }
+
+/* colunas de largura fixa: o conteúdo (nome comprido, selo, ícones) não estica o layout */
+.me { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 12px; align-items: start; }
+/* títulos em cima, como na tela de time: Equipe (esquerda) e Movimentos (direita) */
+.me > .me-title-team { grid-column: 1; grid-row: 1; }
+/* espera para trocar de novo: barrinha cinza-clara embaixo do título Equipe, esvaziando */
+.me-title-team { position: relative; }
+.swap-charge { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; border-radius: 2px; overflow: hidden; }
+.swap-charge > span { display: block; width: 0; height: 100%; background: var(--wait); opacity: .8; } /* mais fraca que a cor de espera */
+.me > .me-title-moves { grid-column: 2; grid-row: 1; }
+.me > .me-foot { margin-top: 4px; }
+/* o time (2 colunas × 3 linhas) à esquerda dos golpes, na mesma altura deles: sobra mais
+   altura para o palco */
+.me > .team-cards { grid-column: 1; grid-row: 2; align-self: stretch; contain: size; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+/* (contain: size: quem define a altura são os golpes; os cards se ajustam a ela) */
+/* card compacto: ícone à esquerda; nível e as barras de PS e XP ao lado */
+.me > .team-cards .team-card { height: 100%; grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; gap: 2px 4px; padding: 2px 6px; overflow: hidden; }
+.me > .team-cards .team-card .picon { grid-row: 1 / 4; }
+.me > .team-cards .team-card .bar { grid-column: 2; }
+.me > .team-cards .team-card .tc-lv { flex-direction: row; justify-content: flex-end; align-items: center; gap: 3px; }
+/* selo de status no canto, sobre o ícone (ao lado do nível não cabe) */
+.me > .team-cards .team-card .status-badge { position: absolute; left: 2px; top: 2px; z-index: 1; }
+.me > .team-cards li.team-card.empty { min-height: 0; height: 100%; }
+.me > .team-cards .team-slot { min-height: 0; }
+.me > .me-moves { grid-column: 2; grid-row: 2; }
+.me-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.me-moves li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 6px; padding: 6px; background: var(--tile); border-radius: 6px; font-size: 13px; }
+.me-moves .mv-name { grid-column: 3; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* checkbox e tipo ocupam as três linhas (nome, poder/status com o efeito, precisão) */
+.me-moves li:not(.struggle-row) > :nth-child(-n+2) { grid-row: 1 / span 3; }
+.me-moves .bar { grid-column: 1 / -1; margin-top: 4px; }
+.me-moves .nodmg .mv-name { color: var(--muted); }
+/* poder · precisão, embaixo do nome (como na tela Time) */
+.me-moves .mv-acc { grid-column: 3; grid-row: 3; font: 7px/11px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-moves .mv-stat { grid-column: 3; grid-row: 2; font: 7px/11px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-moves input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
+.me-moves .mv-toggle { cursor: pointer; user-select: none; }
+.me-moves .mv-toggle.copied { cursor: default; } /* Transform: os copiados não se desligam */
+/* desligado: apaga tipo, nome e barra, mas o checkbox continua com cara de clicável */
+.me-moves .off > :not(input) { opacity: .45; }
+.me-moves .off:not(.is-next) .bar { visibility: hidden; }
+/* desligado no meio da carga: a barra continua até ele ser usado */
+.me-moves .off.is-next > .bar { opacity: 1; }
+.me-moves .off.is-next > .bar > span { filter: brightness(.7); } /* um pouco mais escura: vai sair da sequência */
+/* golpe com efeito não implementado: bloqueado, apagado e sem clique */
+.me-moves .mv-toggle.blocked { cursor: not-allowed; }
+.me-moves .blocked > * { opacity: .4; }
+.me-moves .blocked .bar { visibility: hidden; }
+.me-moves .mv-lock { width: 12px; font-size: 10px; line-height: 1; text-align: center; }
+.me-moves li.empty { opacity: .4; color: var(--muted); }
+.me-moves li.empty .bar { visibility: hidden; }
+/* linha fixa do Struggle: o espaço fica reservado mesmo quando não aparece */
+.me-moves li.struggle-row { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; height: 22px; padding: 0 6px; background: transparent; font: 7px var(--px); color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--line); } /* contorno sempre: na fila (o golpe desligado ainda terminando a carga) também */
+.me-moves li.struggle-row .bar { grid-column: auto; }
+/* fora de uso: aparece em cinza (só entra quando todos os golpes estão desligados) */
+.me-moves li.struggle-row.idle { color: var(--muted); opacity: .45; }
+.me-moves li.struggle-row.idle .bar { visibility: hidden; }
+.me-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 6px; } /* espaço para o contorno de foco dos seletores de baixo (senão a borda de baixo é cortada) */
+.me-foot .btn { width: auto; padding: 6px 10px; font-size: 7px; }
+/* time na batalha: 6 cards (3 × 2) de largura fixa; clicar troca quem luta */
+.team-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+/* 6 numa linha só: ícone e nível (e o selo de status); nome e PS ficam na dica */
+.team-card { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: center; gap: 2px 4px; padding: 4px 6px; text-align: left; color: var(--ink); background: var(--tile); border: 2px solid transparent; border-radius: 8px; cursor: pointer; font: inherit; }
+.team-card .picon { grid-row: 1 / 3; }
+.team-card .tc-name, .team-card .tc-hp { display: none; }
+/* nível e, embaixo, o selo de status (lado a lado não cabe no card estreito) */
+.team-card .tc-lv { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.team-card .tc-lv .status-badge { margin: 0; }
+.team-card .tc-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-card .tc-lv { font: 7px var(--px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-card .bar { grid-column: 1 / -1; }
+.team-card .bar.xp { height: 4px; }
+.team-card .bar.xp > span { background: #3a9ad9; }
+.team-card { position: relative; }
+.team-slot { position: relative; }
+.team-card:hover:not(:disabled) { background: var(--tile-on); }
+.team-card.on { border-color: var(--accent); background: var(--tile-on); cursor: default; }
+.team-card { transition: opacity .3s, filter .3s; }
+.team-card.out { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
+/* desmaiado: um ✗ vermelho por cima do card (no slot, fora do apagado do card, para ficar forte);
+   sempre no slot, invisível, para entrar e sair com fade */
+.team-slot::after { content: '✗'; position: absolute; inset: 0; display: grid; place-items: center;
+  font: 900 28px/1 system-ui, sans-serif; color: #d63b2a; text-shadow: 0 0 3px var(--panel), 0 0 3px var(--panel); pointer-events: none;
+  opacity: 0; transition: opacity .3s; }
+.team-slot:has(.team-card.out)::after { opacity: 1; }
+/* esperando para poder trocar (swapDelay): só um pouco apagado, com as cores (o desmaiado fica
+   cinza e bem mais apagado); quanto falta, a barrinha do título Equipe mostra */
+.team-card.wait { opacity: .6; cursor: wait; border-color: color-mix(in srgb, var(--wait) 60%, transparent); animation: wait-border .6s ease-in-out infinite alternate; } /* o contorno pisca como a barra, mais fraco */
+@keyframes wait-border { to { border-color: color-mix(in srgb, var(--wait) 15%, transparent); } }
+.team-card:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); background: transparent; cursor: default; }
+
+/* treinador no cabeçalho do mapa e da batalha */
+.battle .view-bar { gap: 12px; }
+.trainer-chip { margin-left: auto; flex: none; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.trainer-chip img { image-rendering: pixelated; object-fit: contain; }
+.tc-info { display: grid; gap: 2px; width: 140px; font: 7px var(--px); }
+.tc-info .muted { font: 7px var(--px); }
+
+.caught-icon { flex: none; margin-left: 4px; image-rendering: pixelated; } /* um espaço depois do nome */
+
+/* dano e avisos flutuando sobre quem apanhou */
+.fx { position: absolute; inset: 0; pointer-events: none; }
+/* tipo do golpe sobre quem apanha: anel na cor do tipo + ícone */
+.burst { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 2; --tc: #a8a8a8; }
+.burst-ring {
+  position: absolute; left: -36px; top: -36px; width: 72px; height: 72px;
+  border: 4px solid var(--tc); border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tc) 45%, transparent) 0 40%, transparent 70%);
+  animation: burst-ring .5s ease-out forwards;
+}
+.burst .type-badge { position: absolute; left: 0; top: 0; translate: -50% -50%; font-size: 9px; padding: 4px 8px; animation: burst-icon .6s ease-out forwards; }
+@keyframes burst-ring { from { scale: .2; opacity: 1; } to { scale: 1.3; opacity: 0; } }
+@keyframes burst-icon { 0% { scale: .4; opacity: 0; } 25% { scale: 1.1; opacity: 1; } 70% { opacity: 1; } 100% { translate: -50% calc(-50% - 14px); opacity: 0; } }
+.t-normal { --tc: #a8a878; } .t-fire { --tc: #f08030; } .t-water { --tc: #6890f0; } .t-grass { --tc: #78c850; }
+.t-electric { --tc: #f8d030; } .t-ice { --tc: #98d8d8; } .t-fighting { --tc: #c03028; } .t-poison { --tc: #a040a0; }
+.t-ground { --tc: #e0c068; } .t-flying { --tc: #a890f0; } .t-psychic { --tc: #f85888; } .t-bug { --tc: #a8b820; }
+.t-rock { --tc: #b8a038; } .t-ghost { --tc: #705898; } .t-dragon { --tc: #7038f8; } .t-dark { --tc: #705848; } .t-steel { --tc: #b8b8d0; }
+.float { position: absolute; font: 10px/1.4 var(--px); color: var(--accent); text-shadow: 1px 1px 0 var(--panel); white-space: nowrap; }
+/* reserva: o JS põe cada aviso acima da cabeça do sprite (feedback); estes valem sem o sprite na tela */
+.float-foe { left: 73%; top: 22%; }
+.float-me { left: 30%; top: 46%; }
+/* duas diagonais (o JS escolhe: no adversário, o causado nele à direita e o dele à esquerda; no do
+   jogador, o contrário): cada um nasce inteiro do seu lado do centro (com uma folga), então os dois
+   lados nunca se cruzam */
+.float-r { translate: 6px 0; animation: float-r .9s ease-out forwards; }
+.float-l { translate: calc(-100% - 6px) 0; animation: float-l .9s ease-out forwards; }
+@keyframes float-r { to { translate: 38px -32px; opacity: 0; } }
+@keyframes float-l { to { translate: calc(-100% - 38px) -32px; opacity: 0; } }
+/* no celular (palco estreito) não cabem os dois lados: tudo sobe reto, centrado no Pokémon */
+@media (max-width: 720px) {
+  .float-r, .float-l { translate: -50% 0; animation-name: float-up; }
+}
+@keyframes float-up { to { translate: -50% -32px; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .gray.is-out, .gray.is-tried { display: none; } .gray.is-new, .foe-img.is-new, .float, .lunge-me, .lunge-foe, .shake { animation: none; } .burst, .shiny-star { display: none; } }
+
+/* rodapé da batalha: cura e captura automáticas + Poções/bolas fixas (checkbox e prioridade) */
+.me-foot { flex-direction: column; align-items: stretch; gap: 6px; }
+/* botão | itens na ordem de uso | seletor (% de PS da cura / o que capturar) */
+.auto-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; }
+/* linha da cura: Poções | Revives | Full Heal e Full Restore, separados por um traço */
+/* sempre numa linha só (cura e captura); se não couber, rola na horizontal em vez de quebrar */
+.pref-groups { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.pref-groups > .prefs + .prefs { padding-left: 6px; border-left: 2px solid var(--tile); }
+.auto-row { padding: 2px 4px; border-radius: 6px; cursor: pointer; user-select: none; }
+.auto-row:hover { background: var(--tile); }
+.auto-toggle { display: flex; align-items: center; gap: 6px; width: 116px; white-space: nowrap; font: 7px var(--px); color: var(--ink); cursor: pointer; }
+/* carga da cura automática (como a dos golpes): barrinha laranja embaixo do rótulo */
+.auto-toggle { position: relative; }
+.heal-charge { position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; border-radius: 2px; background: var(--tile); overflow: hidden; }
+.heal-charge > span { display: block; width: 0; height: 100%; background: #e8890c; }
+.heal-charge > span.ready { background: #3cb371; } /* pronta: verde até ser usada */
+.auto-row.off .heal-charge > span { filter: brightness(.6); } /* desligada: continua carregando, mais escura */
+/* barras de espera (cura automática carregando, troca de Pokémon, voltar ao mapa): piscam enquanto carregam */
+.heal-charge > span:not(.ready), .swap-charge > span, .side-wait > span::after { animation: wait-blink .6s ease-in-out infinite alternate; }
+.side-wait > span::after { content: ''; display: block; height: 100%; background: var(--wait); }
+@keyframes wait-blink { to { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .heal-charge > span:not(.ready), .swap-charge > span, .side-wait > span::after, .team-card.wait { animation: none; } }
+.auto-toggle input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
+/* seta até os itens: usados da esquerda para a direita. No vão entre o rótulo e os itens (fora do
+   fluxo: o texto mais longo, "Auto Captura 🔒", não a empurra), uma embaixo da outra; a coluna tem
+   16px a mais que o rótulo para sobrar espaço antes e depois dela */
+.auto-toggle::after { content: '→' / ''; position: absolute; right: -18px; top: 50%; translate: 0 -50%; width: 10px; text-align: center;
+  font: 900 11px/1 system-ui, sans-serif; color: var(--muted); }
+.auto-row.off .auto-toggle { color: var(--muted); }
+/* desligado/bloqueado: só o seletor de modo apaga; os itens da linha mostram como estão habilitados */
+.auto-row.off .auto-mode { opacity: .45; filter: grayscale(1); }
+.auto-mode { flex: none; width: 112px; }
+.auto-modes { display: flex; gap: 6px; } /* captura: o modo e, ao lado, normais/shiny */
+.auto-mode select { padding: 6px 22px 6px 7px; font-size: 7px; }
+.auto-mode::after { right: 8px; }
+.prefs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 3px; flex: none; }
+.auto-row > .prefs { min-width: 0; overflow-x: auto; scrollbar-width: none; flex: initial; }
+.pref { display: flex; align-items: center; gap: 1px; padding: 2px 4px 2px 1px; background: var(--tile); border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
+.pref img { width: 20px; height: 20px; image-rendering: pixelated; }
+.pref input { margin: 0 5px 0 3px; cursor: pointer; }
+/* quantidade: selo no canto de baixo do ícone (não ocupa largura no chip) */
+.pref-pic { position: relative; display: block; flex: none; }
+.pref-qty { position: absolute; right: -3px; bottom: -3px; padding: 1px 2px; border-radius: 3px; background: var(--panel); font: 6px/1 var(--px); color: var(--ink); pointer-events: none; }
+.pref input { width: 12px; height: 12px; }
+.pref.off img { opacity: .35; filter: grayscale(1); } /* sem nenhum na mochila: igual, só o ×0 mostra */
+/* no celular, o que foi pego com um toque (touch-tap.js) até tocar no destino */
+.held { outline: 3px solid var(--accent); outline-offset: -3px; }
+.pref:hover { border-color: var(--line); }
+.float-heal { color: #2e9d5b; }
+.float-idle { color: var(--muted); }
+.float-move { color: var(--ink); }
+/* cor do acerto: normal, forte (super eficaz), fraco (pouco eficaz), crítico */
+.hit-normal, .hit-weak, .float-heal { font-size: 13px; } /* o número de dano/cura: maior que os avisos */
+.hit-normal { color: var(--ink); }
+.hit-strong { color: #e3350d; font-size: 15px; }
+.hit-weak { color: var(--muted); }
+.hit-crit { color: #d9a400; font-size: 17px; text-shadow: 1px 1px 0 var(--line); }
+.float-idle { font-size: 10px; } /* com texto (dano por turno: "-3 Leech Seed"), o tamanho dos avisos */
+/* golpe da vez (os golpes são usados em sequência) */
+/* (contornos por dentro: a área da batalha tem rolagem e cortaria o que passa da borda) */
+.me-moves li.is-next { box-shadow: inset 0 0 0 2px var(--line); }
+/* ataque: o atacante avança na direção do outro; quem leva dano treme */
+.lunge-me { animation: lunge-me .25s ease-out; }
+.lunge-foe { animation: lunge-foe .25s ease-out; }
+.shake { animation: shake .3s linear; }
+/* ataque: os dois só vão para frente e voltam, na horizontal (o do jogador, subindo, mostraria
+   o corte do sprite na base do palco) */
+@keyframes lunge-me { 50% { translate: 14px 0; } }
+@keyframes lunge-foe { 50% { translate: -14px 0; } }
+@keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+
+/* Hall of Fame no cartão de treinador */
+.hof { display: grid; gap: 6px; }
+.hof-row { display: flex; align-items: center; gap: 10px; margin: 0; }
+.hof-team { display: flex; gap: 2px; }
+
+/* liga/desliga dos golpes (tela Time) */
+/* tipo com largura fixa (cabe "Terrestre", o maior), para os nomes começarem todos no mesmo
+   ponto (aqui e nos golpes da batalha) */
+.moves .type-badge, .me-moves .type-badge { flex: none; box-sizing: border-box; width: 72px; min-width: 0; }
+.moves .mv-text { flex: 1; min-width: 0; display: grid; }
+.moves .mv-text .mv-pp { font-size: 7px; line-height: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.moves li.off { opacity: .55; }
+.moves .mv-row[draggable="true"]:hover { background: var(--tile-on); }
+
+/* --- loja -------------------------------------------------------------------------- */
+
+.shop { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.shop .bag-pockets { align-items: center; }
+/* barra da loja: abas | dinheiro (no centro) | Vender tudo */
+.shop-bar { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; min-height: 30px; }
+.shop-right { display: flex; justify-content: flex-end; }
+.shop-money { font-size: 9px; color: var(--ink); }
+.shop-all { width: 210px; padding: 6px 10px; font-size: 7px; text-align: center; white-space: nowrap; } /* largura fixa: não muda com o valor */
+.shop-list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
+.shop-row { display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 10px; padding: 8px 10px; background: var(--tile); border-radius: 8px; }
+.shop-row img { image-rendering: pixelated; }
+/* tesouro que não tem (aba Vender): fica na lista, apagado */
+.shop-row.none { opacity: .45; filter: grayscale(1); }
+/* ícone de Pokémon (32px) na coluna de 24px dos itens */
+.shop-row .picon { grid-row: auto; margin: -4px; }
+.shop-name { display: grid; gap: 2px; font-weight: 600; min-width: 0; }
+.shop-name small { font-weight: 400; font-size: 11px; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+/* larguras fixas: mais dígitos na quantidade ou no total não empurram a linha */
+.stepper-qty { width: 6ch; text-align: center; font: 9px var(--px); }
+.stepper-max, .stepper-big { width: auto; padding: 0 8px; font: 7px var(--px); }
+.shop-row .btn { width: 170px; padding: 6px 10px; font-size: 7px; white-space: nowrap; }
+/* no celular a quantidade e o botão descem, cada um numa linha da largura toda, embaixo do nome
+   (os −100…+100 não cabem ao lado dele); os botões do seletor dividem a largura */
+@media (max-width: 720px) {
+  .shop-row { grid-template-columns: 24px 1fr; row-gap: 8px; }
+  .stepper, .shop-row .btn { grid-column: 1 / -1; }
+  .shop-row .btn { width: 100%; }
+  .stepper { gap: 4px; }
+  .stepper > .pager-btn { flex: 1 1 0; min-width: 0; width: auto; height: 32px; padding: 0; }
+  .stepper-qty { flex: none; width: 5ch; }
+  /* abas à esquerda e dinheiro à direita; o "vender tudo" desce para a linha de baixo */
+  .shop-bar { grid-template-columns: auto 1fr; row-gap: 8px; }
+  .shop .bag-pockets { flex-wrap: nowrap; }
+  .shop-money { justify-self: end; }
+  .shop-right { grid-column: 1 / -1; justify-content: center; }
+  .shop-right:empty { display: none; }
+}
+
+/* --- avisos ------------------------------------------------------------------------ */
+
+/* no centro do cabeçalho, na linha dos ícones do menu (cobrindo eles enquanto aparecem, com a
+   mesma altura: 40px); vários ao mesmo tempo ficam sobrepostos no mesmo lugar, o novo por cima */
+.toasts {
+  position: fixed; left: 50%; top: calc(max(16px, env(safe-area-inset-top)) + 8px); translate: -50% 0; z-index: 20;
+  width: min(640px, calc(100vw - 32px)); display: grid; pointer-events: none;
+}
+.toasts > .toast { grid-area: 1 / 1; align-self: start; }
+.toast {
+  position: relative; overflow: hidden; pointer-events: auto; cursor: pointer;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px;
+  height: 40px; padding: 3px 12px 5px; font: 8px/1.45 var(--px); color: var(--ink);
+  background: var(--panel); border: 3px solid var(--line); border-left-width: 8px; border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  animation: toast-in .3s cubic-bezier(.2, 1.4, .5, 1);
+}
+/* até 2 linhas, centralizado no alerta: o padding à direita espelha o ícone (22px + 10px de gap) */
+.toast-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: center; padding-right: 32px; }
+.toast-icon {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font: 900 13px/1 system-ui, sans-serif; color: #fff; background: var(--muted);
+}
+.toast-good { border-left-color: #2e9e4f; }
+.toast-good .toast-icon { background: #2e9e4f; }
+.toast-bad { border-left-color: var(--accent); }
+.toast-bad .toast-icon { background: var(--accent); }
+/* barrinha do tempo que falta, na base */
+.toast::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: currentColor; opacity: .18; transform-origin: left;
+  animation: toast-life var(--life, 4s) linear forwards;
+}
+.toast.is-out { animation: toast-out .25s ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; translate: 0 -14px; scale: .96; } }
+@keyframes toast-out { to { opacity: 0; translate: 0 -10px; } }
+@keyframes toast-life { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .toast, .toast.is-out { animation: none; } .toast::after { animation: none; } }
+@media (max-width: 720px) { .toasts { top: 12px; } }
+
+/* --- áudio ------------------------------------------------------------------------- */
+
+/* em telas menores fica no rodapé, sem cobrir nada; nas largas, fixo no canto (abaixo) */
+.audio { flex: none; display: flex; gap: 6px; align-self: flex-start; }
+.audio-row { display: flex; gap: 6px; }
+/* barra de volume vertical que aparece acima do botão (hover/foco; em toque, sempre) */
+.audio-col { position: relative; }
+.vol-pop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  z-index: 1;
+  display: flex;
+  padding: 8px 6px;
+  translate: -50% 0;
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s, visibility .12s;
+}
+.audio-col:hover .vol-pop,
+.audio-col:focus-within .vol-pop { opacity: 1; visibility: visible; }
+/* ponte invisível sobre o vão até o botão: o mouse passa sem a barra sumir */
+.vol-pop::after { content: ''; position: absolute; left: -3px; right: -3px; top: 100%; height: 12px; }
+/* barra própria (a nativa na vertical não chega nas pontas); --v é o nível (0–1), posto pelo JS */
+.vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 12px;
+  height: 80px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.vol-slider:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.vol-slider::-webkit-slider-runnable-track {
+  width: 6px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+}
+.vol-slider::-moz-range-track {
+  width: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-left: -3px;
+  background: var(--accent);
+  border: 2px solid var(--line);
+  border-radius: 2px;
+}
+.vol-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  background: var(--accent);
+  border: 2px solid var(--line);
+  border-radius: 2px;
+}
+/* em toque não há hover: a barra fica sempre à mostra, deitada ao lado do botão, para o
+   rodapé ocupar uma linha só (em pé ela comia quase 1/4 da altura do celular) */
+@media (hover: none) {
+  /* em tela bem estreita as barras encolhem (até 24px) para o "Resetar jogo" caber */
+  .audio, .audio-row, .audio-col { min-width: 0; flex-shrink: 1; }
+  .audio-row { gap: 10px; }
+  .audio-col { display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; }
+  .audio-btn { flex: none; }
+  .vol-pop { position: static; translate: none; opacity: 1; visibility: visible; padding: 0; background: none; border: 0; box-shadow: none; width: 56px; flex: 0 1 auto; min-width: 24px; }
+  .vol-pop::after { content: none; }
+  .vol-slider { writing-mode: horizontal-tb; direction: ltr; width: 100%; height: 24px; }
+  .vol-slider::-webkit-slider-runnable-track {
+    width: auto; height: 6px;
+    background: linear-gradient(to right, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+  }
+  .vol-slider::-moz-range-track {
+    width: auto; height: 6px;
+    background: linear-gradient(to right, var(--accent) calc(6px + (100% - 12px) * var(--v, .5)), var(--line) 0);
+  }
+  .vol-slider::-webkit-slider-thumb { margin-left: 0; margin-top: -3px; }
+}
+.audio-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.audio-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.audio-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.audio-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.audio-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+/* desligado: ícone apagado e riscado */
+.audio-btn[aria-pressed="false"] { color: var(--muted); }
+.audio-btn[aria-pressed="false"]::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+/* idioma e resetar o jogo: canto inferior direito (espelha o áudio); em telas menores, no rodapé à direita */
+.app-foot { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+/* botão de ícone (o mesmo visual dos de som); no hover, a cor de alerta */
+.foot-right { flex: none; display: flex; gap: 6px; }
+.reset-btn { flex: none; color: var(--muted); }
+.reset-btn:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.reset-btn:disabled { opacity: .4; cursor: default; box-shadow: none; transform: none; }
+@media (min-width: 1200px) {
+  /* som e resetar ficam fixos nos cantos: a página deixa as laterais livres para eles */
+  .app { max-width: min(1200px, calc(100vw - 220px)); }
+  .audio { position: fixed; left: 16px; bottom: 16px; }
+  .foot-right { position: fixed; right: 16px; bottom: 16px; }
+}
+/* telas largas: o menu sai da lateral e vai para o cabeçalho, à direita do título; o painel
+   fica com a largura toda */
+
+/* --- celular / telas baixas ----------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .me { grid-template-columns: 1fr; }
+  /* no celular o time volta a ser uma linha de 6, embaixo dos golpes */
+  .me > .team-cards { grid-column: 1; grid-row: auto; contain: none; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: none; }
+  .me > .team-cards .team-card { height: auto; min-height: 44px; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .me > .team-cards .team-card .picon { grid-row: auto; }
+  .me > .team-cards .team-card .bar { grid-column: 1; width: 100%; }
+  .me > .team-cards .team-card .status-badge { position: static; }
+  /* automáticos: botão e seletor em cima, os itens embaixo, na largura toda */
+  .auto-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .auto-row > .prefs, .auto-row > .pref-groups { grid-column: 1 / -1; grid-row: 2; }
+  .auto-toggle::after { content: none; } /* os itens ficam embaixo: a seta não aponta para eles */
+  .auto-mode { width: 100px; } /* rótulo e os dois seletores da captura numa linha só */
+  .me > .me-moves { grid-column: 1; grid-row: auto; }
+  .me > .me-title-team, .me > .me-title-moves { grid-column: 1; grid-row: auto; }
+  .battle-body { grid-template-columns: 1fr; grid-auto-rows: auto; overflow-y: auto; }
+  /* min-height: auto — com 0 (herdado do desktop) as linhas da grade encolhem abaixo do
+     conteúdo */
+  .battle-main { overflow: visible; min-height: auto; }
+  /* no celular a tela rola: o palco volta a ter a proporção do cenário, na largura toda */
+  .stage-wrap { flex: none; container-type: inline-size; }
+  .stage { width: 100%; height: auto; aspect-ratio: 240 / 112; }
+  .battle-log { display: none; } /* no celular o log não aparece: o espaço fica para a batalha */
+  :root { --gap: 10px; }
+  .app { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
+  .title h1 { font-size: 16px; margin-bottom: 4px; }
+  .title p { font-size: 12px; }
+
+  .step-trainer { flex-direction: column; }
+  .profile { flex: none; flex-direction: row; align-items: center; gap: 12px; padding: 10px; }
+  .portrait { flex: 0 0 96px; height: 96px; }
+  .portrait img { height: 96px; }
+  .portrait .unknown { width: 64px; height: 64px; font-size: 24px; }
+  .profile-body { flex: 1; min-width: 0; }
+  #nickname { font-size: 16px; padding: 8px; }
+  .walker-slot { right: 4px; bottom: 4px; transform: scale(.5); }
+  #save { margin-top: 8px; }
+  .status { margin-top: 4px; font-size: 12px; min-height: 0; }
+  .status:empty { display: none; }
+  .btn { padding: 10px 12px; font-size: 8px; }
+
+  .picker { padding: 8px; }
+  .tile img { width: 48px; height: 48px; }
+  .unknown { width: 44px; height: 44px; font-size: 16px; }
+
+  .starters { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .starter-img { width: clamp(48px, 13vh, 112px); }
+  .starter-name { font-size: 8px; }
+  .actions .btn { flex: 1; }
+
+
+  .step-map { flex-direction: column; }
+  /* no celular o menu volta ao fluxo, numa linha em cima do painel; o treinador segue à
+     direita do título (o subtítulo corta antes de chegar nele) */
+  .side { position: static; translate: none; height: auto; flex: none; }
+  .side-btn { flex: 1; width: auto; }
+  .hdr-trainer { height: 40px; }
+  .app:has(#step-map:not([hidden])) .title p { max-width: calc(100% - 190px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .map-panel { padding: 6px; }
+  .area { width: calc(100% - 12px); }
+  .view { padding: 8px; }
+  /* no celular tudo empilha e a tela do Time rola por inteiro */
+  .team-body {
+    overflow-y: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: max-content;
+    grid-template-areas: "party" "head" "st" "mv-t" "mv" "others" "pc";
+  }
+  .t-moves { grid-template-columns: minmax(0, 1fr); }
+  .t-party-wrap { contain: none; }
+  .t-party { grid-template-rows: none; }
+  .about { overflow-y: auto; } /* Sobre no celular: rola se não couber */
+  .strip > ul.slots { grid-template-columns: none; }
+  .t-pc .slots.pc { flex: none; height: 100px; }
+  .t-others .moves-alt { flex: none; height: calc(2 * 50px + 6px + 2 * 6px); }
+  /* minmax(0, …): sem isso o slot com o botão do PC alarga a coluna e o time vaza da tela */
+  .slots { grid-auto-rows: 44px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .slot, .slot-li:has(.slot-pc) .slot { grid-template-columns: 1fr; justify-items: center; padding: 2px; }
+  .slot-li:has(.slot-pc) .slot .picon { grid-row: auto; }
+  .slot-name, .slot-lv { display: none; }
+  /* botão do PC vira um selo no canto do slot */
+  .slot-pc { top: 2px; right: 2px; translate: none; width: 18px; height: 18px; border-width: 1px; border-radius: 4px; }
+  .slot-pc svg { width: 10px; height: 10px; }
+  .sum-pic { width: 96px; height: 96px; }
+  .sum-sprite { width: 64px; height: 64px; }
+  .stats { font-size: 12px; }
+  .dex-body, .bag-body { grid-template-columns: 1fr; }
+  /* no celular o detalhe do Pokédex abre por cima da grade */
+  .dex-detail { display: none; position: absolute; inset: 0; z-index: 2; background: var(--panel); border: 3px solid var(--line); }
+  .view-dex.has-detail .dex-detail, #view-dex.has-detail .dex-detail { display: flex; }
+  /* fica no canto (o conteúdo é centralizado na altura) */
+  .dex-close { display: grid; place-items: center; position: absolute; top: 8px; right: 8px; }
+  /* no celular a mochila rola por inteiro: lista, descrição e o time (em cards menores) */
+  .bag-body { display: flex; flex-direction: column; overflow-y: auto; }
+  .bag-list, .bag-info { flex: none; overflow: visible; }
+  .bag-detail { display: flex; flex-direction: column; }
+  .bag-mon { padding: 4px 2px; gap: 2px; }
+  .bag-mon-name { font-size: 11px; }
+  .bag-mon-use { padding: 4px 0; }
+  .bag-mon.empty { min-height: 72px; }
+  /* no celular o retrato fica menor, ainda à direita dos dados */
+  .tcard { padding: 12px; gap: 12px; }
+  .card-body { gap: 10px; }
+  .card-pic { width: 96px; height: 96px; }
+  .card-pic img { width: 80px; height: 80px; }
+  .card-info { gap: 12px 10px; }
+  .card-info dd { font-size: 9px; }
+  .badges { padding: 8px 4px; gap: 2px; }
+  .badge img { width: 28px; height: 28px; }
+}
+@media (max-height: 680px) {
+  .starter .muted { display: none; }
+}
+@media (max-height: 560px) {
+  .title p { display: none; }
+}
+
+/* selo de status (fica no Pokémon até o Centro ou um item) */
+.status-badge { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 3px; border-radius: 3px; font: 7px/1.2 var(--px); color: #fff; }
+.st-slp { background: #8a8a8a; }
+.st-psn, .st-tox { background: #9a4fb0; }
+.st-brn { background: #e0662c; }
+.st-par { background: #c9a400; }
+.st-frz { background: #4aa8d8; }
+
+/* Sobre: texto no centro do painel (safe: se não couber, começa do topo e rola) */
+.about { align-items: center; justify-content: safe center; text-align: center; }
+.about-box { flex: none; }
+.about-box { max-width: 520px; display: grid; gap: 10px; }
+.about-box p { margin: 0; }
+.about-box a { color: var(--accent); font-weight: 600; }
+.about-coffee { margin-top: 14px; display: grid; justify-items: center; gap: 6px; padding: 14px; background: var(--well); border-radius: 8px; }
+.about-qr { width: 180px; height: 180px; image-rendering: pixelated; border-radius: 6px; background: #fff; }
+.about-pix { width: auto; padding: 8px 14px; font-size: 7px; }
+/* a mensagem de copiado já tem o espaço reservado: o layout não pula quando ela aparece */
+#about-pix-status { display: block; min-height: 1.5em; }
+
+/* velocidade da batalha: no canto de baixo à direita do palco */
+.speed { position: absolute; right: 2%; bottom: 4%; z-index: 3; display: flex; gap: 3px; } /* acima do escurecido da pausa */
+/* pausada: o palco escurece de leve (por cima de tudo, menos os botões de velocidade e pausa) */
+.stage.is-paused::after { content: ''; position: absolute; inset: 0; z-index: 2; background: rgba(15, 18, 26, .35); pointer-events: none; }
+.speed-btn {
+  padding: 4px 6px; font: 7px var(--px); color: var(--ink); background: color-mix(in srgb, var(--panel) 85%, transparent);
+  border: 2px solid var(--line); border-radius: 5px; cursor: pointer;
+}
+.speed-btn[aria-pressed="true"] { background: var(--tile-on); }
+.speed-btn:disabled { opacity: .45; cursor: not-allowed; }
+.speed-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* pausar (duas barras) / continuar (triângulo), desenhados em CSS: a fonte do jogo não tem os símbolos.
+   Os dois com 7px de altura, a do texto dos outros botões (line-height 1): trocar não muda a altura.
+   O fundo não muda: o ícone já diz o estado (o fundo marcado é o da velocidade escolhida) */
+.speed-btn { line-height: 1; }
+.pause-btn { display: grid; place-items: center; min-width: 22px; }
+.pause-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--panel) 85%, transparent); }
+.pause-btn .icon-pause, .pause-btn .icon-play { width: 6px; height: 7px; }
+.pause-btn .icon-pause { border-inline: 2px solid currentColor; box-sizing: border-box; }
+.pause-btn .icon-play { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+/* captura automática ainda bloqueada pelo nível: o rótulo apagado */
+.auto-row.locked { cursor: default; }
+.auto-row.locked .auto-toggle, .auto-row.locked .auto-toggle input { cursor: not-allowed; }
+
+/* filtro dos outros Pokémon, na barra da faixa (entre o título e as setas) */
+.pc-filter { flex: none; width: 132px; margin-left: auto; }
+.pc-filter select { padding: 5px 24px 5px 7px; font-size: 7px; }
+.pc-filter::after { right: 8px; }
+.t-pc .strip-bar .view-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* chain de capturas: embaixo da caixa do selvagem, no canto de cima à esquerda do palco */
+/* apresentação do treinador (ginásio, Elite 4, Campeão) sobre o palco: a faixa abre do centro,
+   o retrato entra pela direita e o texto pela esquerda; some no fim (ou com um clique) */
+.intro { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(15, 18, 26, .55); cursor: pointer; animation: intro-fade .25s ease-out; }
+.intro.out { opacity: 0; transition: opacity .3s; }
+.intro-band {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 12px 0;
+  background: linear-gradient(90deg, transparent, rgba(20, 23, 31, .94) 15%, rgba(20, 23, 31, .94) 85%, transparent);
+  border-block: 3px solid var(--accent); animation: intro-band .4s ease-out;
+}
+.intro-pic { width: 112px; height: 112px; image-rendering: pixelated; animation: intro-pic .5s ease-out; }
+.intro-text { display: grid; gap: 8px; color: #fff; animation: intro-text .5s ease-out; }
+.intro-role { font: 8px var(--px); color: #ffd54a; }
+.intro-name { font: 16px var(--px); }
+.intro-balls { display: flex; gap: 4px; }
+.intro-ball { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(#e3350d 50%, #fff 50%); border: 2px solid #1f2430; }
+.intro-win { border-color: #ffd54a; } /* vitória: faixa dourada */
+.intro-prize { display: flex; align-items: center; gap: 6px; font: 9px var(--px); color: #ffd54a; }
+.intro-prize img { image-rendering: pixelated; }
+.intro-skip { position: absolute; bottom: 8px; font: 7px var(--px); color: rgba(255, 255, 255, .7); }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-band { from { clip-path: inset(0 50%); } }
+@keyframes intro-pic { from { translate: 60px 0; opacity: 0; } }
+@keyframes intro-text { from { translate: -60px 0; opacity: 0; } }
+@media (max-width: 720px) {
+  .intro-band { gap: 12px; padding: 8px 0; }
+  .intro-pic { width: 72px; height: 72px; }
+  .intro-name { font-size: 11px; }
+}
+.chain {
+  position: absolute; left: 3%; top: calc(6% + 50px); z-index: 1; display: flex; align-items: center; gap: 6px;
+  padding: 3px 8px 3px 4px; font: 8px var(--px); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 2px solid var(--line); border-radius: 6px;
+}
+.chain[hidden] { display: none; }
+/* ícone menor (24px): a folha (2 quadros) e o passo da animação na mesma escala, senão aparece só metade */
+.chain .picon { width: 24px; height: 24px; background-size: 24px 48px; animation-name: picon-24; }
+@keyframes picon-24 { 50% { background-position: 0 -24px; } }
+
+/* purgar (ao lado do filtro do PC) */
+.pc-purge { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; }
+.pc-purge svg { width: 16px; height: 16px; }
+
+/* CP e estrelas (qualidade dos IVs) no resumo da tela de time */
+.sum-cp { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.iv-stars { color: #e0a800; letter-spacing: 1px; font-size: 13px; }
+.iv-stars .off { color: var(--tile); -webkit-text-stroke: 1px var(--line); opacity: .5; }
+
+/* botão de idioma (PT/EN), junto do som */
+.lang-btn { font: 8px var(--px); }
+/* troca de idioma: a tela some, recarrega e reaparece */
+.lang-out .app { opacity: 0; transition: opacity .2s ease-in; }
+.lang-in .app { animation: lang-in .35s ease-out; }
+@keyframes lang-in { from { opacity: 0; } }
+
+/* atalhos de teclado: a lista (tecla ?) e o aviso na tela Sobre (só com teclado/mouse) */
+.keys-help { max-width: min(460px, calc(100vw - 32px)); padding: 18px 20px; color: var(--ink); background: var(--panel); border: 3px solid var(--line); border-radius: 12px; box-shadow: 4px 4px 0 var(--shadow); }
+.keys-help::backdrop { background: rgba(15, 18, 26, .55); }
+.keys-help dl { margin: 12px 0 14px; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; font-size: 13px; }
+.keys-help dd { margin: 0; }
+.keys-help kbd { display: inline-block; padding: 3px 6px; font: 8px var(--px); background: var(--tile); border: 2px solid var(--line); border-radius: 4px; white-space: nowrap; }
+.keys-help .btn { width: auto; padding: 6px 14px; font-size: 7px; }
+@media (hover: none) { .about-keys { display: none; } }
+
+/* botões ✕ de fechar (painel do lugar, detalhe da Pokédex): fundo vermelho */
+#area-close, .dex-close { background: var(--accent); color: var(--accent-ink); }
+#area-close:hover, .dex-close:hover { filter: brightness(1.1); }
