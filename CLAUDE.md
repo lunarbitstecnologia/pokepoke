@@ -102,8 +102,9 @@ O save fica no `localStorage` do navegador.
 - Treinadores (ginásio, Liga, secreto) têm remédios (`TRAINER_POTIONS`), um estoque para o time
   todo. Com os PS abaixo de `TRAINER_POTION_AT`, usam o menor que enche o que falta no lugar do golpe.
 - Vencer ginásio, Liga ou treinador secreto **não** cura o time.
-- Pausa (depois do ×3): ninguém age, as cargas e a captura automática param. Cada batalha começa
-  rodando. A espera para sair conta em tempo real (não para na pausa).
+- Pausa (depois do ×3): ninguém age, as cargas e a captura automática param, e não dá para ligar
+  golpes nem trocar de Pokémon. Os derrotados e as bolas deles não escurecem. Cada batalha começa
+  rodando. A espera do botão do Mapa também para (recarregar na pausa ainda conta como fuga).
 - Sair da batalha só depois de uma espera (no ginásio e na Liga, só no fim). Recarregar ou fechar a
   página antes disso conta como derrota. Durante a batalha, o menu, o idioma e o reset ficam
   desabilitados.

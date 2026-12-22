@@ -1493,11 +1493,16 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   // desabilitados; o do Mapa libera na hora da trava da batalha (battle_lock.until, no save).
   // Ginásio ou Liga (battle_lock.trainer): nem o Mapa libera, até ela acabar (vitória, derrota ou outra aba)
   let leaveTimer;
+  const mapBtn = buttons.find((b) => b.dataset.view === 'map');
+  const releaseMap = () => {
+    mapBtn.disabled = false;
+    mapBtn.title = t('html.menu.map');
+    mapBtn.querySelector('.side-wait')?.remove();
+  };
   function showView(name, quiet = false) {
     if (current === 'battle' && name !== 'battle') onLeaveBattle();
     current = name;
     clearTimeout(leaveTimer);
-    const mapBtn = buttons.find((b) => b.dataset.view === 'map');
     const lock = name === 'battle' ? loadPlayer().battle_lock : null;
     for (const b of buttons) b.disabled = name === 'battle';
     $('toggle-lang').disabled = name === 'battle'; // trocar o idioma recarrega a página: na batalha, seria fugir
@@ -1508,11 +1513,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       // barrinha no botão do Mapa, esvaziando até liberar
       const ms = Math.max(0, lock.until - Date.now());
       mapBtn.insertAdjacentHTML('beforeend', `<span class="side-wait" aria-hidden="true"><span style="animation-duration:${ms}ms"></span></span>`);
-      leaveTimer = setTimeout(() => {
-        mapBtn.disabled = false;
-        mapBtn.title = t('html.menu.map');
-        mapBtn.querySelector('.side-wait')?.remove();
-      }, ms);
+      leaveTimer = setTimeout(releaseMap, ms);
     }
     for (const v of views) $(`view-${v}`).hidden = v !== name;
     for (const b of buttons) b.toggleAttribute('aria-current', b.dataset.view === name);
@@ -2375,7 +2376,15 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     renderShop();
   }
 
-  return { showView };
+  // batalha pausada: a barra do Mapa para onde está; continuando, segue até o fim novo da trava
+  function pauseLeave(lock) {
+    const bar = mapBtn.querySelector('.side-wait > span');
+    if (!bar) return;
+    clearTimeout(leaveTimer);
+    bar.style.animationPlayState = lock.paused ? 'paused' : '';
+    if (!lock.paused) leaveTimer = setTimeout(releaseMap, Math.max(0, lock.until - Date.now()));
+  }
+  return { showView, pauseLeave };
 }
 
 // --- início ----------------------------------------------------------------------------
@@ -2471,7 +2480,7 @@ async function main() {
     const p = loadPlayer();
     if (p.battle_lock?.tab === TAB_ID) savePlayer({ ...p, battle_lock: null });
   };
-  const lockActive = (lock) => !!lock && (lock.trainer || Date.now() < lock.until);
+  const lockActive = (lock) => !!lock && (lock.trainer || lock.paused || Date.now() < lock.until);
   // chegou num lugar (moved) com Pokémon Center: vira o ponto de volta (curar é no botão
   // Curar). `fight`: 'land' (Batalhar) ou 'water' (Surfar/Pescar); só começa com selvagens dele e alguém de pé
   const arrive = (sec, { fight, moved }) => {
@@ -2539,6 +2548,8 @@ async function main() {
       menu.showView('map', true);
       map.show();
     },
+    // pausou ou continuou: a espera do botão do Mapa para junto
+    onPause: (lock) => menu.pauseLeave(lock),
     // o jogo mudou em outra aba: a batalha parou sem salvar; volta ao mapa com o save de lá
     onElsewhere: () => {
       toast(t('app.toast.elsewhere'), 'bad');

@@ -41,7 +41,7 @@ function patchChildren(a, b) {
 
 // sem `trainers`: selvagens sem fim. Com `trainers` (ginásio, Elite 4): os times deles em
 // sequência, sem captura; vencer o último chama onVictory
-function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people }) {
+function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: people }) {
   let sec = null;
   let where = null; // selvagens: 'land' (Batalhar) ou 'water' (Surfar/Pescar)
   let trainers = null; // [{ name, role, order, badge, team: [{ id, level }] }] ou null
@@ -1234,7 +1234,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // o checkbox (ou um clique em qualquer parte da linha) habilita o golpe na sequência
       // (o golpe em si não é um botão de "usar agora")
       return `<li class="mv-toggle${isDamaging(mv) ? '' : ' nodmg'}${on ? '' : ' off'}" title="${moveInfo(mv)}">
-        <input type="checkbox" data-move="${i}"${on ? ' checked' : ''} aria-label="${t('battle.move.toggle', { move: mv.display_name })}">
+        <input type="checkbox" data-move="${i}"${on ? ' checked' : ''}${paused ? ' disabled' : ''} aria-label="${t('battle.move.toggle', { move: mv.display_name })}">
         ${typeIcons([mv.type])}<span class="mv-name">${mv.display_name}</span>
         <span class="mv-stat" title="${movePower(mv)}">${movePower(mv)}</span><span class="mv-acc">${moveAccuracy(mv)}</span>
         <span class="bar cd"><span data-cd="${m.name}"></span></span></li>`;
@@ -1272,8 +1272,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       // card compacto (6 numa linha): nome e PS vão na dica; no li também, porque o botão
       // desabilitado (quem luta, desmaiado) não mostra dica em alguns navegadores
       const tip = `${nameOf(m)}${m.shiny ? ' ✨' : ''} ${lv(m.level)} · ${t('battle.team.hp', { hp: hpOf(m), max })}${isAlive(m) ? (on ? ` ${t('battle.team.fighting')}` : ` · ${t(swapWait > 0 ? 'battle.team.wait' : 'battle.team.clickSwap')}`) : ` ${t('battle.team.fainted')}`}`;
+      // pausada: não troca (o card fica desabilitado, sem o contorno da espera)
       return `<li class="team-slot" title="${tip}"><button type="button" class="team-card${m.shiny ? ' is-shiny' : ''}${on ? ' on' : ''}${isAlive(m) ? (!on && swapWait > 0 ? ' wait' : '') : ' out'}" data-swap="${m.uid}"
-        title="${tip}" aria-label="${tip}"${on || !isAlive(m) || swapWait > 0 ? ' disabled' : ''}>
+        title="${tip}" aria-label="${tip}"${on || !isAlive(m) || swapWait > 0 || paused ? ' disabled' : ''}>
         <span class="picon" style="background-image:url(${sp.images.icon})"></span>
         <span class="tc-name">${nameOf(m)}</span>
         <span class="tc-lv">${lv(m.level)}<span class="tc-hp"> · <span data-hp-text="${m.uid}">${hpOf(m)}/${max}</span></span>${statusBadge(m)}</span>
@@ -1318,6 +1319,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   const speed = () => (speedOk(player.battle_speed) ? player.battle_speed
     : Math.max(...BATTLE_SPEEDS.filter((s) => speedOk(s.x)).map((s) => s.x)));
   // botões x1/x2/x3 no canto do palco (os bloqueados mostram o nível que libera) e, depois, pausar/continuar
+  // (o ícone mostra o estado: play rodando, pause pausada; a dica, o que o clique faz)
   function drawSpeed() {
     const el = $('battle-speed');
     if (!el) return;
@@ -1327,7 +1329,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       return `<button type="button" class="speed-btn" data-speed="${x}" aria-pressed="${speed() === x}"${ok ? '' : ' disabled'}
         title="${ok ? t('battle.speed.title', { x }) : t('battle.speed.locked', { level })}">×${x}</button>`;
     }).join('') + `<button type="button" class="speed-btn pause-btn" data-pause aria-pressed="${paused}" title="${tip}" aria-label="${tip}">
-      <span class="${paused ? 'icon-play' : 'icon-pause'}" aria-hidden="true"></span></button>`);
+      <span class="${paused ? 'icon-pause' : 'icon-play'}" aria-hidden="true"></span></button>`);
   }
 
   // Poções e bolas fixas, na ordem de uso (fixa), cada uma com o checkbox de habilitar;
@@ -1539,7 +1541,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
 
   // troca o Pokémon que está lutando (o que sai guarda a carga do golpe dele)
   function switchTo(uid) {
-    if (!queue.length || swapWait > 0) return; // a batalha acabou (cartão de vitória) / ainda esperando
+    if (!queue.length || swapWait > 0 || paused) return; // a batalha acabou (cartão de vitória) / ainda esperando / pausada
     const prev = active();
     const next = player.party.find((m) => m.uid === uid);
     if (!next || next === prev || !isAlive(next)) return;
@@ -1567,7 +1569,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
   // liga/desliga um golpe no meio da batalha sem perder a carga: o golpe da vez continua
   // (mesmo desligado, termina e é usado) e a sequência segue do próximo ligado depois dele
   function toggleMove(i) {
-    if (!queue.length) return; // a batalha acabou (cartão de vitória)
+    if (!queue.length || paused) return; // a batalha acabou (cartão de vitória) / pausada
     const me = active();
     if (vols[me.uid]?.transform) return; // transformado: os golpes são os copiados
     const m = me.moves[i];
@@ -1594,6 +1596,20 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
     drawBars();
   }
 
+  // a espera para sair (battle_lock.until) para junto com a batalha: pausando, marca quando
+  // parou (recarregar na pausa ainda conta como fuga); continuando, empurra o fim pelo tempo parado
+  function pauseLock() {
+    const lock = player.battle_lock;
+    if (!lock?.until) return; // ginásio/Liga: só sai no fim
+    if (paused && Date.now() < lock.until) lock.paused = Date.now();
+    else if (!paused && lock.paused) {
+      lock.until += Date.now() - lock.paused;
+      delete lock.paused;
+    } else return;
+    saveNow(); // o menu lê a trava do save
+    onPause?.(lock);
+  }
+
   // o conteúdo é redesenhado, então os eventos ficam no contêiner
   $('battle-body').addEventListener('click', (e) => {
     // clique na linha do golpe, fora do checkbox: marca/desmarca o checkbox (dispara o change)
@@ -1615,6 +1631,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, trainers: people })
       sound.sfx('click');
       $('battle-stage').classList.toggle('is-paused', paused); // o palco escurece (o start redesenha sem)
       drawSpeed();
+      drawMe(); // pausada: os golpes e a troca ficam desabilitados
+      pauseLock();
       if (!paused) autoCatch(); // o que a captura automática deixou para depois
       return;
     }
