@@ -1132,6 +1132,9 @@ li.team-card.empty { min-height: 52px; border: 2px dashed var(--tile); backgroun
 .heal-charge > span:not(.ready), .swap-charge > span, .side-wait > span::after { animation: wait-blink .6s ease-in-out infinite alternate; }
 .side-wait > span::after { content: ''; display: block; height: 100%; background: var(--wait); }
 @keyframes wait-blink { to { opacity: .25; } }
+/* batalha pausada: as barras de espera (cura, troca, Mapa) ficam acesas e paradas onde estão */
+.battle-paused :is(.heal-charge > span, .swap-charge > span, .team-card.wait, .side-btn:disabled:has(.side-wait) svg),
+.battle-paused .side-wait > span::after { animation: none; }
 @media (prefers-reduced-motion: reduce) { .heal-charge > span:not(.ready), .swap-charge > span, .side-wait > span::after, .team-card.wait { animation: none; } }
 .auto-toggle input { width: 12px; height: 12px; margin: 0; cursor: pointer; }
 /* seta até os itens: usados da esquerda para a direita. No vão entre o rótulo e os itens (fora do

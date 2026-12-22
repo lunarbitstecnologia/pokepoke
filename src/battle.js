@@ -196,6 +196,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   }
 
   function stop() {
+    document.body.classList.remove('battle-paused');
     clearTimeout(intro);
     intro = null;
     if (!raf) return;
@@ -1319,7 +1320,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   const speed = () => (speedOk(player.battle_speed) ? player.battle_speed
     : Math.max(...BATTLE_SPEEDS.filter((s) => speedOk(s.x)).map((s) => s.x)));
   // botões x1/x2/x3 no canto do palco (os bloqueados mostram o nível que libera) e, depois, pausar/continuar
-  // (o ícone mostra o estado: play rodando, pause pausada; a dica, o que o clique faz)
   function drawSpeed() {
     const el = $('battle-speed');
     if (!el) return;
@@ -1329,7 +1329,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       return `<button type="button" class="speed-btn" data-speed="${x}" aria-pressed="${speed() === x}"${ok ? '' : ' disabled'}
         title="${ok ? t('battle.speed.title', { x }) : t('battle.speed.locked', { level })}">×${x}</button>`;
     }).join('') + `<button type="button" class="speed-btn pause-btn" data-pause aria-pressed="${paused}" title="${tip}" aria-label="${tip}">
-      <span class="${paused ? 'icon-pause' : 'icon-play'}" aria-hidden="true"></span></button>`);
+      <span class="${paused ? 'icon-play' : 'icon-pause'}" aria-hidden="true"></span></button>`);
   }
 
   // Poções e bolas fixas, na ordem de uso (fixa), cada uma com o checkbox de habilitar;
@@ -1630,8 +1630,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       paused = !paused;
       sound.sfx('click');
       $('battle-stage').classList.toggle('is-paused', paused); // o palco escurece (o start redesenha sem)
+      document.body.classList.toggle('battle-paused', paused); // as barras de espera param de piscar
       drawSpeed();
       drawMe(); // pausada: os golpes e a troca ficam desabilitados
+      drawBars(); // o redesenho apaga a largura das cargas, e o loop parado não repõe
       pauseLock();
       if (!paused) autoCatch(); // o que a captura automática deixou para depois
       return;
