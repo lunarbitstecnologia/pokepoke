@@ -570,7 +570,10 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     raf = requestAnimationFrame(tick);
     const dt = Math.max(0, Math.min((now - last) / 1000, 0.25)) * speed();
     last = now;
-    if (intro || paused) return; // apresentando o treinador ou pausada: ninguém age
+    if (intro) return; // apresentando o treinador: ninguém age
+    // pausada: ninguém age, mas as barras são redesenhadas paradas (um redesenho, como ligar a cura
+    // automática ou um golpe, apaga a largura delas)
+    if (paused) return drawBars();
     if (swapWait > 0) {
       swapWait = Math.max(0, swapWait - dt);
       if (!swapWait) drawTeam(); // pode trocar de novo
@@ -1633,7 +1636,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       document.body.classList.toggle('battle-paused', paused); // as barras de espera param de piscar
       drawSpeed();
       drawMe(); // pausada: os golpes e a troca ficam desabilitados
-      drawBars(); // o redesenho apaga a largura das cargas, e o loop parado não repõe
       pauseLock();
       if (!paused) autoCatch(); // o que a captura automática deixou para depois
       return;
