@@ -987,6 +987,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       b.mon.status = null;
       statusNote(b, `${who} ${STATUS[cures].cure}`);
     }
+    // comeu a última da mochila: avisa uma vez (continua segurando, volta a comer quando tiver mais)
+    if (b.isMe && !player.bag[item]) note(t('battle.log.berryOut', { item: data.items[item].display_name }), 'bad');
     if (b.isMe) save();
   }
 
