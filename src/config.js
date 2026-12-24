@@ -396,13 +396,13 @@ const TRAINER_POTION_AT = 0.5;
 const TRAINER_POTION_DELAY = 3;
 const TRAINER_POTIONS = {
   gym: [                             // pela ordem dos ginásios (Brock … Giovanni)
-    { potion: 3 }, { potion: 2, 'super-potion': 1 }, { 'super-potion': 3 }, { 'super-potion': 4 },
-    { 'super-potion': 2, 'hyper-potion': 2 }, { 'super-potion': 1, 'hyper-potion': 3 }, { 'hyper-potion': 4 },
-    { 'hyper-potion': 3, 'full-restore': 2 },
+    { potion: 5 }, { potion: 3, 'super-potion': 2 }, { 'super-potion': 5 }, { 'super-potion': 6 },
+    { 'super-potion': 3, 'hyper-potion': 3 }, { 'super-potion': 2, 'hyper-potion': 4 }, { 'hyper-potion': 6 },
+    { 'hyper-potion': 5, 'full-restore': 3 },
   ],
-  elite_four: { 'hyper-potion': 3, 'full-restore': 2 },
-  champion: { 'hyper-potion': 3, 'full-restore': 3 },
-  secret: { 'full-restore': 5 },
+  elite_four: { 'hyper-potion': 5, 'full-restore': 3 },
+  champion: { 'hyper-potion': 5, 'full-restore': 4 },
+  secret: { 'full-restore': 9 },
 };
 // o que cada remédio cura (a ordem de uso é a prioridade do jogador, cure_prefs)
 const ALL_STATUS = ['slp', 'psn', 'tox', 'brn', 'par', 'frz'];
