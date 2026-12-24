@@ -612,7 +612,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: cures paralysis.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/cheri-berry.png"
  },
  {
@@ -623,7 +623,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: cures sleep.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/chesto-berry.png"
  },
  {
@@ -634,7 +634,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: cures poison.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/pecha-berry.png"
  },
  {
@@ -645,7 +645,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: cures a burn.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/rawst-berry.png"
  },
  {
@@ -656,7 +656,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: cures freezing.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/aspear-berry.png"
  },
  {
@@ -667,7 +667,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: restores 10 HP when HP falls below half.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/oran-berry.png"
  },
  {
@@ -678,7 +678,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: cures any status ailment.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/lum-berry.png"
  },
  {
@@ -689,7 +689,7 @@
   "pocket": "berry_pouch",
   "category": "medicine",
   "effect": "Held: restores 30 HP when HP falls below half.",
-  "description": "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle.",
+  "description": "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left.",
   "image": "assets/items/sitrus-berry.png"
  },
  {

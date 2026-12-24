@@ -1394,6 +1394,11 @@ const BAG_POCKETS = {
   held: t('app.pocket.held'), evolution: t('app.pocket.evolution'), machines: t('app.pocket.machines'),
   poke_balls: t('app.pocket.poke_balls'), key_items: t('app.pocket.key_items'), treasures: t('app.pocket.treasures'), items: t('app.pocket.items'),
 };
+// fruta segurada: quantas ainda há na mochila (ele come de lá); outro item: null
+const heldLeft = (mon, bag) => (isBerry(mon.held) ? bag[mon.held] ?? 0 : null);
+// dica do item segurado: o nome e, na fruta, o estoque (acabou: o aviso de que volta com mais)
+const heldTip = (item, left) => (left == null ? item.display_name
+  : `${item.display_name} ×${left}${left ? '' : ` · ${t('app.team.berryOut')}`}`);
 const bagPocketOf = (item) => (isBerry(item.name) ? 'berries' : POTIONS[item.name] || STATUS_CURES[item.name] || REVIVES[item.name] ? 'medicine'
   : VITAMINS[item.name] ? 'vitamins' : isHoldItem(item.name) ? 'held'
     : item.category === 'evolution' || item.name === RARE_CANDY ? 'evolution' : MACHINES[item.name] ? 'machines' : pocketOf(item));
@@ -1901,15 +1906,18 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const known = new Set(mon.moves.map((m) => m.name));
     const others = [...new Set([...lineMoves(p, mon.level, data), ...(mon.tm_moves ?? [])])].filter((n) => !known.has(n)); // + MTs/MOs
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="${t('app.team.dragOther')}"`)).join('');
-    // item segurado, no canto de cima à direita (sempre: sem item, o espaço vazio dele)
+    // item segurado, no canto de cima à direita (sempre: sem item, o espaço vazio dele). Fruta: o
+    // estoque da mochila ao lado (×0, cinza: acabou, volta a comer quando tiver mais)
     const heldIt = mon.held && data.items[mon.held];
+    const berryLeft = heldLeft(mon, player.bag);
     const ballIt = mon.ball && data.items[mon.ball]; // a bola em que veio, no canto de baixo à direita da foto
     // dica da bola: como e onde veio (capturado, inicial, presente, troca, comprado) e quando
     const metSec = mon.met && data.kanto.sections[mon.met.sec];
     const ballTip = ballIt && [metSec ? t(`app.met.${mon.met.how}`, { place: metSec.name, ball: ballIt.display_name }) : ballIt.display_name,
       mon.met_at && new Date(mon.met_at).toLocaleDateString(LOCALE)].filter(Boolean).join(' · ');
     const heldHtml = `<p class="sum-held">${heldIt
-      ? `<img src="${heldIt.image}" alt="${heldIt.display_name}" title="${heldIt.display_name}" width="20" height="20">
+      ? `<img src="${heldIt.image}" alt="${heldIt.display_name}" title="${heldTip(heldIt, berryLeft)}" width="20" height="20"${berryLeft === 0 ? ' class="is-out"' : ''}>${berryLeft == null ? ''
+        : `<span class="held-left${berryLeft ? '' : ' muted'}">×${berryLeft}</span>`}
         <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button>`
       : `<span class="held-slot" role="img" title="${t('app.team.holdingNone')}" aria-label="${t('app.team.holdingNone')}"></span>`}</p>`;
     return {
@@ -2095,14 +2103,15 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const ok = usable && (hold ? m.held !== bagSel : canUseItem(bagSel, m, data, bag, tLv));
       const due = ok && evolutionOptions(m, sp, bag).some((o) => o.item === bagSel && !player.dex.caught.includes(o.id));
       const heldIt = m.held && data.items[m.held];
+      const berryLeft = heldLeft(m, bag);
       // a pedra que serviria, mas no inicial que não quer evoluir (o Pikachu): a dica diz isso
       const refuses = !hold && refusesEvolution(m) && sp.evolution.to.some((e) => e.item === bagSel);
       const why = !it || !usableItem(it) ? '' : !usable ? '' : ok ? '' : ` · ${t(hold ? 'app.bag.alreadyHolds' : refuses ? 'app.bag.refuses' : 'app.bag.cantUse')}`;
-      const tip = `${monName(m, data)} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${heldIt ? ` · ${t('app.team.holding')}: ${heldIt.display_name}` : ''}${why}`;
+      const tip = `${monName(m, data)} ${lvText(m.level)} · ${t('app.bag.hp', { hp, max })}${heldIt ? ` · ${t('app.team.holding')}: ${heldTip(heldIt, berryLeft)}` : ''}${why}`;
       return `<li class="bag-mon${isAlive(m) ? '' : ' out'}${m.shiny ? ' is-shiny' : ''}" title="${tip}">
           <span class="picon" style="background-image:url(${sp.images.icon})"></span>
           <span class="bag-mon-name">${m.nickname || sp.display_name}</span>
-          <span class="held-slot bag-mon-held">${heldIt ? `<img src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
+          <span class="held-slot bag-mon-held">${heldIt ? `<img src="${heldIt.image}" alt="" width="16" height="16"${berryLeft === 0 ? ' class="is-out"' : ''}>` : ''}</span>
           <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}</span>
           <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>
           ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use${due ? ' is-due' : ''}" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>`
@@ -2157,7 +2166,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   function holdOn(i) {
     const player = withProgress(loadPlayer());
     const mon = player.party[i];
-    const res = mon && holdItem(mon, bagSel, player.bag, data);
+    const res = mon && holdItem(mon, bagSel, player.bag, data, [...player.party, ...player.pc]);
     if (!res) return;
     if (res.full) return toast(t('app.hold.full', { item: data.items[res.full].display_name }), 'bad');
     const name = monName(mon, data);

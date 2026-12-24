@@ -339,7 +339,7 @@ const MACHINE_SHOPS = {
 const ITEM_MAX = 999999;             // máximo de cada item na mochila (comprando ou ganhando); item-chave: 1
 const POTIONS = {                    // HP curado por cada Potion (Infinity = enche)
   potion: 20, 'super-potion': 50, 'hyper-potion': 200, 'max-potion': Infinity, 'full-restore': Infinity,
-  'oran-berry': 10, 'sitrus-berry': 30, // frutas: só segurada (o Pokémon come sozinho, ver BERRY_HP_AT)
+  'oran-berry': 10, 'sitrus-berry': 30, // frutas: só seguradas (o Pokémon come sozinho, ver BERRY_HP_AT)
 };
 const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Pokémon volta
 // remédios dos treinadores (ginásio, Liga e o secreto): um estoque por treinador, para o time todo.
@@ -424,8 +424,12 @@ const BERRIES = [                    // sorteio por peso entre as liberadas pelo
   { item: 'lum-berry', weight: 2, min: 30 },
 ];
 // fruta segurada: o Pokémon come sozinho na batalha, sem gastar a vez. Oran e Sitrus com os PS abaixo
-// disto; as de status, assim que o status pega. A do jogador volta da mochila na próxima batalha
+// disto; as de status, assim que o status pega. O do jogador segura o estoque todo da mochila e come
+// dali, com uma espera entre uma e outra: de BERRY_DELAY_START s no Nv. 1 de treinador até
+// BERRY_DELAY_END no Nv. máximo, em linha reta
 const BERRY_HP_AT = 0.5;
+const BERRY_DELAY_START = 5;
+const BERRY_DELAY_END = 3;
 const RARE_CANDY_CHANCE = 1 / 500;   // chance de um selvagem derrotado soltar um Rare Candy
 
 // --- lojas e Centros Pokémon ---------------------------------------------------------------

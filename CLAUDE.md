@@ -148,8 +148,12 @@ fixa (`DEFAULT_*_PREFS`); o jogador só liga e desliga cada item. O chip do item
 - A mochila mostra todos os itens que dá para ter no jogo (`GAME_ITEMS`), com ×0 quando não tem.
 - Item-chave: só um. Cada item tem um máximo na mochila (`ITEM_MAX`).
 - **Frutas** só servem seguradas: o Pokémon come sozinho na batalha, sem gastar a vez (Oran e
-  Sitrus com os PS abaixo de `BERRY_HP_AT`; as de status, assim que o status pega). Selvagens que
-  nascem com fruta também comem a deles. A do jogador volta da mochila na batalha seguinte (cada
-  selvagem novo, ou o próximo treinador), se tiver outra igual e ele não segurar outra coisa.
+  Sitrus com os PS abaixo de `BERRY_HP_AT`; as de status, assim que o status pega). Segurar não
+  tira a fruta da mochila: ele segura o estoque todo e come dali, com uma espera entre uma e outra
+  (`BERRY_DELAY_START` → `BERRY_DELAY_END` pelo nível de treinador). Sem nenhuma, continua
+  segurando e volta a comer quando cair outra (no Time, o estoque aparece ao lado do item, e
+  com ×0 o ícone fica cinza). Só um Pokémon segura cada fruta: dar para outro
+  tira do anterior. Selvagens que nascem com fruta comem a deles uma vez; capturado, ela vai para
+  a mochila.
 - O detalhe de cada item diz onde conseguir (loja, presente, drop). A descrição de efeito das
   pedras e do Link Cable diz quem evolui.

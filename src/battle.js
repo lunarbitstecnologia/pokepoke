@@ -131,7 +131,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     chosen = null;
     swapWait = 0;
     healCharge = itemCharge(tLevel()); // batalha nova: a cura automática já começa cheia
-    refillBerries();
+    berryWait = {}; // e as frutas, sem espera
     log.length = 0; // batalha nova: o registro começa do zero
     paused = false;
     foeBags = new Map((trainers ?? []).map((tr) => [tr,
@@ -518,7 +518,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     queue.push(wild());
     vols = {}; // é outra batalha, como ao derrotar um selvagem
     field = {};
-    refillBerries();
     note(t('battle.log.fled', { name: foeName(foe) }));
     playMonCry(queue[0].mon, species(queue[0].mon));
     announce();
@@ -609,8 +608,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       if (foe.hp === 0) return defeat(me);
       if (me.hp === 0) return faint(me);
     }
-    eatBerry(mine, 'me');
-    eatBerry(foe, 'foe');
+    eatBerry(mine, 'me', dt);
+    eatBerry(foe, 'foe', dt);
     healTick(me, dt);
     drawBars();
   }
@@ -700,7 +699,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
         }
         playCry(CAUGHT_SOUND); // a mesma fanfarra da captura: líder, cada um da Elite 4 e o Campeão
         beaten = { tr, prize };
-        refillBerries(); // o próximo treinador (Liga) é outra batalha
         big.push(`${t('battle.log.won', { name: tr.name })}${tr.role === 'gym' ? ` · ${tr.badge}` : ''} · ₽ ${prize.toLocaleString(locale)}`);
       }
     } else {
@@ -716,7 +714,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       autoCatch();
       vols = {}; // outro selvagem é outra batalha: estágios, confusão e preso do time voltam ao normal
       field = {};
-      refillBerries();
       player.party.forEach(calmPoison);
       // Pickup: cada um do time com ela pode achar um item
       for (const m of player.party) {
@@ -859,6 +856,11 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       const caught = { ...mon, met_at: new Date().toISOString(), met: { how: 'caught', sec }, ball }; // como e onde veio e a bola (na foto, na tela de time)
       delete caught.hp;
       delete caught.status;
+      // fruta: vai para a mochila (quem segura fruta come do estoque dela)
+      if (isBerry(caught.held)) {
+        addItem(player.bag, caught.held, 1, data);
+        delete caught.held;
+      }
       const toParty = player.party.length < PARTY_SIZE;
       (toParty ? player.party : player.pc).push(caught);
       const firstTime = isNewCatch(mon, player.dex); // espécie nova ou 1º shiny dela
@@ -956,16 +958,23 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   }
 
   // fruta segurada (BERRY_HP_AT): come sozinho, sem gastar a vez. Oran e Sitrus com os PS abaixo do
-  // limite; as de status, assim que o status pega. A do jogador fica anotada (`ate`) para voltar da
-  // mochila na próxima batalha (refillBerries)
-  function eatBerry(b, side) {
+  // limite; as de status, assim que o status pega. O do jogador come do estoque da mochila (sem
+  // nenhuma, espera ter de novo), com berryDelay entre uma e outra; o selvagem come a dele uma vez
+  let berryWait = {}; // s que faltam para cada Pokémon do jogador comer de novo, por uid
+  function eatBerry(b, side, dt) {
     const item = heldItem(b);
     if (!isBerry(item) || hpGet(b) === 0) return;
+    if (b.isMe) {
+      const wait = (berryWait[b.mon.uid] = Math.max(0, (berryWait[b.mon.uid] ?? 0) - dt));
+      if (wait > 0 || !(player.bag[item] > 0)) return;
+    }
     const heals = POTIONS[item] && hpGet(b) < b.stats.hp * BERRY_HP_AT;
     const cures = STATUS_CURES[item]?.includes(b.mon.status?.id) ? b.mon.status.id : null;
     if (!heals && !cures) return;
-    delete b.mon.held;
-    if (b.isMe) b.mon.ate = item;
+    if (b.isMe) {
+      player.bag[item]--;
+      berryWait[b.mon.uid] = berryDelay(tLevel());
+    } else delete b.mon.held;
     const who = b.isMe ? yours(b.mon) : foeName(b);
     feedback(side, { text: data.items[item].display_name, move: true });
     note(t('battle.log.ate', { name: who, item: data.items[item].display_name }), 'item');
@@ -979,15 +988,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       statusNote(b, `${who} ${STATUS[cures].cure}`);
     }
     if (b.isMe) save();
-  }
-  // batalha nova: quem comeu a fruta na anterior pega outra igual da mochila (se tiver e não segurar nada)
-  function refillBerries() {
-    for (const m of player.party) {
-      if (!m.ate || m.held || !(player.bag[m.ate] > 0)) continue;
-      player.bag[m.ate]--;
-      m.held = m.ate;
-      delete m.ate;
-    }
   }
 
   function autoHeal({ kind, item, mon }) {

@@ -14,6 +14,8 @@ const byTrainerLv = (start, end, trainerLv) =>
   start - ((start - end) * (Math.min(trainerLv, PLAYER_MAX_LEVEL) - 1)) / (PLAYER_MAX_LEVEL - 1);
 // tempo (s) que a cura automática carrega antes de usar o item, pelo nível do treinador
 const itemCharge = (trainerLv) => byTrainerLv(ITEM_CHARGE_START, ITEM_CHARGE_END, trainerLv);
+// espera (s) entre uma fruta e outra do mesmo Pokémon do jogador, pelo nível do treinador
+const berryDelay = (trainerLv) => byTrainerLv(BERRY_DELAY_START, BERRY_DELAY_END, trainerLv);
 // espera (s) para trocar de novo depois que entrou outro Pokémon do jogador, pelo nível do treinador
 const swapDelay = (trainerLv) => byTrainerLv(SWAP_DELAY_START, SWAP_DELAY_END, trainerLv);
 // espera (s) para poder sair da batalha de selvagens (botão do Mapa), pelo nível do treinador
@@ -1418,20 +1420,23 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
 
 // dá o item para o Pokémon segurar; o que ele segurava volta para a mochila (devolve qual era)
 // (sem lugar na mochila para o antigo, que já está no máximo: não troca, devolve { full })
-function holdItem(mon, name, bag, data) {
+// Fruta não sai da mochila: ele segura o estoque todo e come dali na batalha. Só um segura cada
+// fruta: quem estava com ela em `mons` (time e PC) a solta
+function holdItem(mon, name, bag, data, mons = []) {
   if (!bag[name] || mon.held === name) return null;
   const old = mon.held ?? null;
-  if (old && !addItem(bag, old, 1, data)) return { full: old };
-  bag[name]--;
+  if (old && !isBerry(old) && !addItem(bag, old, 1, data)) return { full: old };
+  if (isBerry(name)) {
+    for (const m of mons) if (m.held === name) delete m.held;
+  } else bag[name]--;
   mon.held = name;
-  delete mon.ate; // a fruta comida não volta mais: ele segura outra coisa
   return { old };
 }
 // tira o item que o Pokémon segura e põe na mochila (devolve qual era, ou null)
-// (mochila já no máximo dele: o item fica com o Pokémon e devolve null)
+// (mochila já no máximo dele: o item fica com o Pokémon e devolve null; fruta já está na mochila)
 function takeItem(mon, bag, data) {
   const old = mon.held;
-  if (!old || !addItem(bag, old, 1, data)) return null;
+  if (!old || (!isBerry(old) && !addItem(bag, old, 1, data))) return null;
   delete mon.held;
   return old;
 }
