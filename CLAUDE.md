@@ -124,6 +124,8 @@ fixa (`DEFAULT_*_PREFS`); o jogador só liga e desliga cada item. O chip do item
 ### Captura
 - Cada derrotado recebe **uma** bola: se falhar, ele foge. A bola é a 1ª ligada que o jogador tem,
   na ordem da faixa (lendários e Mew também). A Master Ball começa desligada.
+- Na Zona Safári (`SAFARI_ZONE`), só a Safari Ball: a faixa de bolas fica travada nela e, sem
+  nenhuma, a captura para com o aviso próprio. Fora dela, a Safari Ball vale como as outras.
 - **Captura automática** a partir do Nv. 25 de treinador (`AUTO_CATCH_LEVEL`). Dois seletores
   combinados. Modo: novos (o normal de espécie fora da Pokédex; o shiny, sem nenhum shiny da
   espécie), todos, ou chain (só a espécie da chain atual). Shiny: ambos (normal e shiny), só

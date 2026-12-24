@@ -799,8 +799,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       note(t('battle.log.pcFull'), 'bad');
       return toast(t('battle.toast.autoPcFull', { max: PC_MAX }), 'bad');
     }
-    // sobrando alguma bola desligada na faixa (a Master Ball, por padrão), o aviso diz isso
-    const off = Object.keys(BALL_BONUS).some((b) => player.bag[b] > 0) ? 'Off' : '';
+    // sobrando alguma bola desligada na faixa (a Master Ball, por padrão), o aviso diz isso; na
+    // Zona Safári, que só a Safari Ball serve
+    const off = safariOnly() ? 'Safari' : Object.keys(BALL_BONUS).some((b) => player.bag[b] > 0) ? 'Off' : '';
     note(t(`battle.log.noBalls${off}`), 'bad');
     toast(t(`battle.toast.noBalls${off}`), 'bad');
   }
@@ -818,7 +819,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   const wantsCatch = (mon) => autoCatchOn() && (CATCH_MODES[player.auto.catchMode] ?? CATCH_MODES.new)(mon)
     && (CATCH_SHINY[player.auto.catchShiny] ?? CATCH_SHINY.also)(mon);
   // a bola da vez: a 1ª habilitada que o jogador tem, na ordem da faixa (lendários e o Mew também)
-  const ballNow = () => firstUsable(player.ball_prefs, player.bag);
+  // a bola da vez: a 1ª ligada da faixa que o jogador tem; na Zona Safári, só a Safari Ball
+  const safariOnly = () => sec === SAFARI_ZONE;
+  const ballNow = () => (safariOnly() ? (player.bag[SAFARI_BALL] > 0 ? SAFARI_BALL : null) : firstUsable(player.ball_prefs, player.bag));
   function autoCatch() {
     if (catching || !autoCatchOn()) return;
     const next = grays.find((g) => wantsCatch(g.mon));
@@ -1386,10 +1389,13 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     const row = (kind, prefs) => prefs.map((p, i) => {
       const it = data.items[p.item];
       const n = player.bag[p.item] ?? 0;
+      // na Zona Safári a faixa de bolas fica travada: só a Safari Ball ligada
+      const locked = kind === 'ball' && safariOnly();
+      const on = locked ? p.item === SAFARI_BALL : p.on;
       // a ordem é fixa (a de config.js); o checkbox liga/desliga cada um
-      return `<li class="pref${p.on ? '' : ' off'}" data-kind="${kind}" data-i="${i}" data-pref-item="${p.item}"
-        title="${it.display_name} ×${n}">
-        <input type="checkbox" data-pref="${kind}" data-i="${i}"${p.on ? ' checked' : ''} aria-label="${t('battle.foot.use', { item: it.display_name })}">
+      return `<li class="pref${on ? '' : ' off'}" data-kind="${kind}" data-i="${i}" data-pref-item="${p.item}"
+        title="${it.display_name} ×${n}${locked ? ` · ${t('battle.foot.safariOnly')}` : ''}">
+        <input type="checkbox" data-pref="${kind}" data-i="${i}"${on ? ' checked' : ''}${locked ? ' disabled' : ''} aria-label="${t('battle.foot.use', { item: it.display_name })}">
         <span class="pref-pic"><img src="${it.image}" alt="" width="24" height="24"><span class="pref-qty">${qty(n)}</span></span></li>`;
     }).join('');
     const { heal, catch: auto, catchMode, catchShiny = 'also', healAt } = player.auto;

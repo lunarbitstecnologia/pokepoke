@@ -221,6 +221,9 @@ const MAGNITUDES = [[10, 5], [30, 10], [50, 20], [70, 30], [90, 20], [110, 10], 
 
 const CATCH_RATE_MULT = 0.40;        // deixa a captura mais difícil (1 = fórmula do jogo; Master Ball sempre pega)
 const BALL_BONUS = { 'poke-ball': 1, 'great-ball': 1.5, 'safari-ball': 1.75, 'ultra-ball': 2, 'master-ball': Infinity };
+// na Zona Safári só vale a Safari Ball (a faixa de bolas fica travada nela); fora dela, vale como as outras
+const SAFARI_ZONE = 'MAPSEC_KANTO_SAFARI_ZONE';
+const SAFARI_BALL = 'safari-ball';
 const CATCH_STATUS_BONUS = { slp: 2, frz: 2, psn: 1.5, tox: 1.5, brn: 1.5, par: 1.5 };
 const SHINY_CHANCE = 1 / 1024;       // por selvagem e para o inicial (no jogo é 1/8192)
 // chain: capturas seguidas da mesma espécie (player.chain = { species, n }) aumentam a chance de
