@@ -880,13 +880,14 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     secretTown.hidden = secretEl.hidden = secretBtn.hidden = !p.league_rematch;
     secretEl.classList.toggle('is-done', p.secret_beaten);
     // piscam no mapa os lugares com o próximo passo da jornada: o próximo ginásio, algo a comprar
-    // na Loja (shopDue: MO ou Bicicleta de graça), a Liga aberta (o título e depois a revanche) e,
-    // por fim, o treinador secreto. Pokémon à venda, presentes e trocas de espécie nova não fazem o
-    // lugar piscar: só os botões deles no painel (Loja, Presente, Troca). Ficam verdes os
+    // na Loja (shopDue: MO, Bicicleta de graça ou Pokémon fora da Pokédex que o dinheiro paga), um
+    // presente pendente (newGifts: item que falta ou espécie fora da Pokédex), uma troca que já dá
+    // para fazer e traz espécie nova (newTrades), a Liga aberta (o título e depois a revanche) e,
+    // por fim, o treinador secreto. Ficam verdes os
     // liberados sem mais nada a fazer: sem líder a vencer nem nada a comprar, sem presente ou troca
     // que dê uma espécie nova e com todos os selvagens dali na Pokédex
     const due = (sec) => isUnlocked(sec, p, data.growth) && !!(gymChallenge(sec, p, leaders) || leagueNext(sec, p, leaders, data.growth)
-      || shopDue(sec, p).some((n) => !n.startsWith('mon-')));
+      || shopDue(sec, p).length > 0 || newGifts(sec, p).length > 0 || newTrades(sec, p).length > 0);
     const done = (sec) => placeDone(sec, p, data);
     const secs = Object.keys(kanto.sections);
     const open = new Set(secs.filter(due));
@@ -1046,7 +1047,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-shop').hidden = !SHOPS[selected.sec];
     $('area-shop').disabled = !open;
     $('area-shop').title = '';
-    $('area-shop').classList.toggle('is-due', open && shopDue(selected.sec, p).length > 0); // MO, Bicicleta de graça ou Pokémon que falta
+    $('area-shop').classList.toggle('is-due', open && shopDue(selected.sec, p).length > 0); // MO, Bicicleta de graça ou Pokémon que falta e o dinheiro paga
     const gifts = giftsAt(selected.sec, p);
     // o presente que é o seu inicial (Bulbasaur em Cerulean, se começou com ele) aparece desabilitado
     const here = GIFTS.filter((g) => g.sec === selected.sec);
@@ -1065,7 +1066,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       .replace(/, ([^,]*)$/, `${t('app.join.or')}$1`);
     $('area-trade').hidden = !TRADES.some((t) => t.sec === selected.sec);
     $('area-trade').disabled = !open || !tradable.length;
-    $('area-trade').classList.toggle('is-due', open && newTrades(selected.sec, p).length > 0); // espécie que falta na Pokédex
+    $('area-trade').classList.toggle('is-due', open && newTrades(selected.sec, p).length > 0); // tem quem dar e a espécie falta na Pokédex
     $('area-trade').title = !trades.length ? t('app.area.tradeDone')
       : trades.map((t) => `${data.pokemon[t.give].display_name} → ${data.pokemon[t.get].display_name}`).join(', ')
         + (tradable.length ? '' : ` · ${t('app.area.tradeNeed', { need })}`);

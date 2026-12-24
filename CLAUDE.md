@@ -58,12 +58,15 @@ O save fica no `localStorage` do navegador.
 - Chegar numa cidade com Centro a torna o ponto de volta da derrota, sem curar.
 
 ### Lugar no mapa (piscar e verde)
-- O lugar **pisca** só pelo próximo passo da jornada: o próximo ginásio, a Liga aberta (título e
+- O lugar **pisca** pelo próximo passo da jornada: o próximo ginásio, a Liga aberta (título e
   depois revanche), uma MO exigida à venda ou a Bicicleta já de graça, e o treinador secreto.
-- Presentes, trocas e Pokémon à venda de espécie nova **não** fazem o lugar piscar; só os botões
-  deles no painel (Presente, Troca, Loja).
-- O lugar fica **verde** sem nada a fazer: sem líder a vencer, nada a comprar, nenhum presente ou
-  troca pendente (presentes de item contam até pegar) e todos os selvagens dali na Pokédex.
+- Também pisca, junto com o botão no painel, por espécie ou item novo que já dá para pegar: um
+  presente pendente (item que falta na mochila ou Pokémon fora da Pokédex), uma troca com o
+  Pokémon pedido no time ou no PC que traz espécie nova, e um Pokémon à venda fora da Pokédex que
+  o dinheiro já paga.
+- O lugar fica **verde** sem nada a fazer: sem líder a vencer, nada a comprar (Pokémon à venda
+  contam mesmo sem dinheiro), nenhum presente ou troca pendente (presentes de item contam até
+  pegar) e todos os selvagens dali na Pokédex.
 
 ### Painel do lugar (botões)
 - **Batalhar:** selvagens em terra. **Surfar/Pescar:** selvagens na água (surf e varas); aparece
@@ -86,7 +89,8 @@ O save fica no `localStorage` do navegador.
 - Quantidade com −100, −10, −, +, +10, +100 e Máx. Cada passo só habilita se couber inteiro entre
   1 e o Máx. Comprando, o Máx. é o que o dinheiro paga (até encher a mochila); vendendo, tudo.
 - Pisca na loja: MO exigida pela jornada, a Bicicleta quando fica de graça (3ª insígnia,
-  `BIKE_VOUCHER_BADGE`; antes custa ₽ 1.000.000) e Pokémon à venda que faltam na Pokédex.
+  `BIKE_VOUCHER_BADGE`; antes custa ₽ 1.000.000) e Pokémon à venda que faltam na Pokédex e que o
+  dinheiro já paga.
   Pedras e Link Cable não piscam na loja (a Mochila pisca quando já dá para usar um).
   A aba Comprar, no topo, pisca junto enquanto alguma linha piscar.
 

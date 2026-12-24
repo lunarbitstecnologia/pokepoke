@@ -1554,26 +1554,29 @@ const PROGRESS_HMS = [...Object.keys(HM_FROM_BADGE), ...Object.keys(HM_GATES), S
 const hmsToBuy = (sec, player) => (MACHINE_SHOPS[sec] ?? []).filter((hm) => PROGRESS_HMS.includes(hm) && !(player.bag[hm] > 0));
 
 // linhas da Loja da seção que piscam (e a cidade com elas) até comprar: as MOs que a jornada exige,
-// a Bicicleta (só depois de sair de graça) e os Pokémon à venda que faltam na Pokédex (linhas
-// `mon-<id>`). Pedras e Link Cable não piscam aqui (a Mochila pisca quando já dá para usar uma)
+// a Bicicleta (só depois de sair de graça) e os Pokémon à venda que faltam na Pokédex e que o
+// dinheiro já paga (linhas `mon-<id>`). Pedras e Link Cable não piscam aqui (a Mochila pisca quando
+// já dá para usar uma)
 function shopDue(sec, player) {
   const caught = new Set(player.dex.caught);
   const lacks = (name) => !(player.bag[name] > 0);
   // a Bicicleta só pisca quando já sai de graça (o vale); antes, cara, fica na loja sem chamar atenção
   const bike = (SHOPS[sec] ?? []).includes('bicycle') && lacks('bicycle') && player.badges.includes(BIKE_VOUCHER_BADGE) ? ['bicycle'] : [];
   return [...hmsToBuy(sec, player), ...bike,
-    ...(SHOP_MONS[sec] ?? []).filter((m) => !caught.has(m.id)).map((m) => `mon-${m.id}`)];
+    ...(SHOP_MONS[sec] ?? []).filter((m) => !caught.has(m.id) && player.money >= m.price).map((m) => `mon-${m.id}`)];
 }
 
 // espécies selvagens da seção: as das tabelas (com qualquer vara), os raros e o lendário dela
 const wildSpecies = (sec, encounters) => [...new Set([...wildTable(sec, encounters).map((w) => w.id),
   ...RARE_WILDS.filter((r) => r.secs.includes(sec)).map((r) => r.id),
   ...Object.keys(LEGENDARY_HOMES).filter((id) => LEGENDARY_HOMES[id] === sec).map(Number)])];
-// lugar sem nada a fazer (verde no mapa, "concluído" na batalha): liberado, sem nada a comprar, líder
-// a vencer, presente ou troca de espécie nova, e com todos os selvagens dali na Pokédex
+// lugar sem nada a fazer (verde no mapa, "concluído" na batalha): liberado, sem nada a comprar (os
+// Pokémon à venda contam mesmo sem dinheiro para eles), líder a vencer, presente ou troca de espécie
+// nova, e com todos os selvagens dali na Pokédex
 function placeDone(sec, player, data) {
   const caught = new Set(player.dex.caught);
   return isUnlocked(sec, player, data.growth) && !shopDue(sec, player).length
+    && (SHOP_MONS[sec] ?? []).every((m) => caught.has(m.id))
     && !(data.leaders[sec] || []).some((l) => (l.role === 'gym' ? !player.badges.includes(l.order) : !player.league_rematch))
     && !newGifts(sec, player).length && !tradesAt(sec, player).some((tr) => !caught.has(tr.get))
     && wildSpecies(sec, data.encounters).every((id) => caught.has(id));
