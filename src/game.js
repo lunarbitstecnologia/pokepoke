@@ -1101,8 +1101,10 @@ const shinyChanceFor = (id, chain = null) =>
 // dele, até SHINY_CHAIN_MAX. Inicial, presentes, trocas e compras: 1 (aleatório)
 const ivRollsFor = (id, chain = null) =>
   1 + (chain?.species === id ? Math.floor(Math.min(chain.n, SHINY_CHAIN_MAX) / IV_CHAIN_STEP) : 0);
-// depois de uma captura: soma na chain da espécie (shiny também) ou começa outra (espécie diferente)
-const nextChain = (chain, mon) => (chain?.species === mon.species ? { species: mon.species, n: chain.n + 1 } : { species: mon.species, n: 1 });
+// depois de uma captura: soma na chain da espécie (shiny também) ou começa outra (espécie diferente).
+// Lendários e o Mew só se pegam uma vez: não começam chain, a captura deixa sem chain nenhuma
+const nextChain = (chain, mon) => (LEGENDARY_HOMES[mon.species] || mon.species === MEW_ID ? null
+  : chain?.species === mon.species ? { species: mon.species, n: chain.n + 1 } : { species: mon.species, n: 1 });
 
 // `chain`: a sequência de capturas do jogador (player.chain), que aumenta o shiny e os IVs da espécie dela
 // `shift`: níveis a mais ou a menos (Illuminate / Stench); não mexe nos lendários, no Mew e nos raros

@@ -163,7 +163,8 @@ fixa (`DEFAULT_*_PREFS`); o jogador só liga e desliga cada item. O chip do item
   Safari Ball), cada um com seu texto. Parar por ter só bolas desligadas na faixa não avisa.
   O aviso só volta depois que o motivo se resolve e acontece de novo, ou numa batalha nova.
 - A bola do derrotado pisca para espécie nova e para todo shiny.
-- Lendários e o Mew, depois de capturados (na Pokédex), não aparecem mais. Enquanto um deles está
+- Lendários e o Mew, depois de capturados (na Pokédex), não aparecem mais, e a captura deles não
+  começa chain (fica sem chain nenhuma). Enquanto um deles está
   na fila ou nos derrotados (cinzas), não vem outro igual (não dá para pegar dois). O Mew aparece em
   qualquer lugar com selvagens em terra (`MEW_CHANCE`), no nível mais alto dos selvagens dali.
 
