@@ -1420,10 +1420,11 @@ function useItem(name, mon, data, bag, trainerLv = 1) {
 
 // dá o item para o Pokémon segurar; o que ele segurava volta para a mochila (devolve qual era)
 // (sem lugar na mochila para o antigo, que já está no máximo: não troca, devolve { full })
-// Fruta não sai da mochila: ele segura o estoque todo e come dali na batalha. Só um segura cada
-// fruta: quem estava com ela em `mons` (time e PC) a solta
+// Fruta não sai da mochila: ele segura o estoque todo e come dali na batalha (dá para segurar
+// mesmo com ×0: come quando tiver). Só um segura cada fruta: quem estava com ela em `mons` (time e
+// PC) a solta
 function holdItem(mon, name, bag, data, mons = []) {
-  if (!bag[name] || mon.held === name) return null;
+  if ((!bag[name] && !isBerry(name)) || mon.held === name) return null;
   const old = mon.held ?? null;
   if (old && !isBerry(old) && !addItem(bag, old, 1, data)) return { full: old };
   if (isBerry(name)) {

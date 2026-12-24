@@ -2093,7 +2093,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     // habilitado só em quem pode receber agora (regras do item: canUseItem / quem já segura)
     const tLv = trainerLevel(player.trainer_exp, data.growth);
     const hold = it && isHoldItem(bagSel);
-    const usable = it && usableItem(it) && bag[bagSel] > 0;
+    const usable = it && usableItem(it) && (bag[bagSel] > 0 || isBerry(bagSel)); // fruta: segura mesmo com ×0
     const party = [...Array(PARTY_SIZE)].map((_, i) => {
       const m = player.party[i];
       if (!m) return '<li class="bag-mon empty" aria-hidden="true"></li>';
