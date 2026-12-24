@@ -454,7 +454,7 @@ const STOCK_3 = ['poke-ball', 'great-ball', 'ultra-ball', 'potion', 'super-potio
 const SHOPS = {                      // estoque de cada Poké Mart, na progressão do jogo
   MAPSEC_VIRIDIAN_CITY: STOCK_1, MAPSEC_PEWTER_CITY: STOCK_1,
   MAPSEC_CERULEAN_CITY: [...STOCK_2, 'bicycle'], MAPSEC_VERMILION_CITY: STOCK_2, MAPSEC_LAVENDER_TOWN: STOCK_2,
-  MAPSEC_FUCHSIA_CITY: [...STOCK_3, 'safari-ball'], MAPSEC_SAFFRON_CITY: STOCK_3,
+  MAPSEC_FUCHSIA_CITY: STOCK_3.flatMap((n) => (n === 'great-ball' ? [n, 'safari-ball'] : n)), MAPSEC_SAFFRON_CITY: STOCK_3, // Safari Ball logo abaixo da Great Ball
   MAPSEC_CINNABAR_ISLAND: STOCK_3,
   MAPSEC_CELADON_CITY: [...STOCK_3, 'fire-stone', 'thunder-stone', 'water-stone', 'leaf-stone', 'moon-stone', 'link-cable',
     ...Object.keys(VITAMINS), 'lucky-egg', ...Object.keys(TYPE_ITEMS)],
