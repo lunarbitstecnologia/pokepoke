@@ -794,17 +794,19 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   // depois que ele se resolve (liberou espaço, comprou ou ligou uma bola) e acontece de novo
   let catchStopped = null;
   function catchStop(why) {
+    // sem bola: só avisa sem nenhuma na mochila. Com alguma desligada na faixa (a Master Ball, por
+    // padrão), foi o jogador que escolheu não usar: para em silêncio, sem guardar o motivo (zerar
+    // de vez depois ainda avisa). Na Zona Safári, sem Safari Ball (só ela serve)
+    const safari = safariOnly();
+    if (why === 'balls' && !safari && Object.keys(BALL_BONUS).some((b) => player.bag[b] > 0)) return;
     if (catchStopped === why) return;
     catchStopped = why;
     if (why === 'pc') {
       note(t('battle.log.pcFull'), 'bad');
       return toast(t('battle.toast.autoPcFull', { max: PC_MAX }), 'bad');
     }
-    // sobrando alguma bola desligada na faixa (a Master Ball, por padrão), o aviso diz isso; na
-    // Zona Safári, que só a Safari Ball serve
-    const off = safariOnly() ? 'Safari' : Object.keys(BALL_BONUS).some((b) => player.bag[b] > 0) ? 'Off' : '';
-    note(t(`battle.log.noBalls${off}`), 'bad');
-    toast(t(`battle.toast.noBalls${off}`), 'bad');
+    note(t(`battle.log.noBalls${safari ? 'Safari' : ''}`), 'bad');
+    toast(t(`battle.toast.noBalls${safari ? 'Safari' : ''}`), 'bad');
   }
   // captura automática: ligada e já liberada pelo nível de treinador
   const autoCatchOn = () => player.auto.catch && tLevel() >= AUTO_CATCH_LEVEL;

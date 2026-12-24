@@ -159,7 +159,8 @@ fixa (`DEFAULT_*_PREFS`); o jogador só liga e desliga cada item. O chip do item
   combinados. Modo: novos (o normal de espécie fora da Pokédex; o shiny, sem nenhum shiny da
   espécie), todos, ou chain (só a espécie da chain atual). Shiny: ambos (normal e shiny), só
   normal ou só shiny (dentro do modo).
-- Avisa uma vez por motivo quando para: PC cheio, ou sem bola ligada (cada um com seu texto).
+- Avisa uma vez por motivo quando para: PC cheio, ou sem bola nenhuma na mochila (na Zona Safári, sem
+  Safari Ball), cada um com seu texto. Parar por ter só bolas desligadas na faixa não avisa.
   O aviso só volta depois que o motivo se resolve e acontece de novo, ou numa batalha nova.
 - A bola do derrotado pisca para espécie nova e para todo shiny.
 - Lendários e o Mew, depois de capturados (na Pokédex), não aparecem mais. Enquanto um deles está
