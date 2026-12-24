@@ -1569,11 +1569,12 @@ function shopDue(sec, player) {
     ...(SHOP_MONS[sec] ?? []).filter((m) => !caught.has(m.id) && player.money >= m.price).map((m) => `mon-${m.id}`)];
 }
 
-// espécies selvagens da seção: as das tabelas (com qualquer vara), os raros e o lendário dela
-const wildSpecies = (sec, encounters) => [...new Set([...wildTable(sec, encounters).map((w) => w.id),
-  ...RARE_WILDS.filter((r) => r.secs.includes(sec)).map((r) => r.id),
-  ...Object.keys(LEGENDARY_HOMES).filter((id) => LEGENDARY_HOMES[id] === sec).map(Number)])];
-// lugar sem nada a fazer (verde no mapa, "concluído" na batalha): liberado, sem nada a comprar (os
+// espécies selvagens da seção: as das tabelas (com qualquer vara), os raros e o lendário dela.
+// `where` como no rollWild: só as de terra (com os raros e o lendário) ou só as da água
+const wildSpecies = (sec, encounters, where = null) => [...new Set([...wildTable(sec, encounters, null, where).map((w) => w.id),
+  ...(where === 'water' ? [] : [...RARE_WILDS.filter((r) => r.secs.includes(sec)).map((r) => r.id),
+    ...Object.keys(LEGENDARY_HOMES).filter((id) => LEGENDARY_HOMES[id] === sec).map(Number)])])];
+// lugar sem nada a fazer (verde no mapa): liberado, sem nada a comprar (os
 // Pokémon à venda contam mesmo sem dinheiro para eles), líder a vencer, presente ou troca de espécie
 // nova, e com todos os selvagens dali na Pokédex
 function placeDone(sec, player, data) {

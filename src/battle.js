@@ -1138,6 +1138,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
 
   // lugar e progresso da área (selvagens) ou o treinador da vez
   // (no subtítulo do cabeçalho, no lugar do texto fixo da batalha)
+  // selvagens desta batalha todos na Pokédex: os de terra (com os raros e o lendário) em Batalhar,
+  // os da água (surf e as três varas) em Surfar/Pescar
+  const wildDone = () => wildSpecies(sec, data.encounters, where).every((id) => player.dex.caught.includes(id));
   function drawHeader() {
     const place = data.kanto.sections[sec].name;
     const cap = levelCap(sec, trainers);
@@ -1146,7 +1149,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       : place) +
       ` · ${t('battle.header.levelCap', { n: cap })}` + // na Caverna Cerulean, sem limite: o Nv. máximo
       (isDark() ? ` · ${t('battle.header.dark')}` : '') +
-      (!trainers && placeDone(sec, player, data) ? ' ✅' : ''); // lugar verde no mapa: nada mais a fazer aqui
+      (!trainers && wildDone() ? ' ✅' : ''); // todos os selvagens daqui (de terra ou da água, conforme a batalha) na Pokédex
   }
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas).

@@ -96,6 +96,9 @@ O save fica no `localStorage` do navegador.
   A aba Comprar, no topo, pisca junto enquanto alguma linha piscar.
 
 ### Batalha
+- No topo, depois do limite de nível, um ✅ quando todos os selvagens daquela batalha estão na
+  Pokédex: os de terra (com raros e lendário) em Batalhar, os da água (surf e varas) em
+  Surfar/Pescar.
 - Cada lado usa os golpes em sequência, na ordem dos slots; o jogador liga e desliga cada golpe.
   Sem golpe ligado e usável, usa Debater-se (perde `STRUGGLE_RECOIL` do PS).
 - Recuo (flinch): o alvo perde a carga do golpe da vez e não recua de novo até chegar a vez dele.
