@@ -1255,8 +1255,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       <span class="mon-name">${label}${has ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.item.owned')}" width="12" height="12">` : ''}</span>
       <span class="mon-info"><span class="nw">${line1}</span></span></li>`;
   };
-  // nome do presente: o item (com a quantidade) ou o Pokémon com o nível
-  const giftName = (g) => (g.item ? `${data.items[g.item].display_name}${g.qty > 1 ? ` ×${g.qty}` : ''}`
+  // nome do presente: o item (com a quantidade; o do Oak, com a Pokédex antes) ou o Pokémon com o nível
+  const giftName = (g) => (g.item ? `${g.pokedex ? `${t('html.menu.dex')}, ` : ''}${data.items[g.item].display_name}${g.qty > 1 ? ` ×${g.qty}` : ''}`
     : `${data.pokemon[g.id].display_name} ${lvText(g.level)}`);
 
   const leaderHtml = (base) => {
@@ -1535,6 +1535,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     clearTimeout(leaveTimer);
     const lock = name === 'battle' ? loadPlayer().battle_lock : null;
     for (const b of buttons) b.disabled = name === 'battle';
+    lockDex(loadPlayer());
     $('toggle-lang').disabled = name === 'battle'; // trocar o idioma recarrega a página: na batalha, seria fugir
     $('reset-map').disabled = name === 'battle'; // idem o reset
     mapBtn.title = t(name !== 'battle' ? 'html.menu.map' : lock?.trainer ? 'app.menu.leaveLocked' : 'app.menu.leaveWait');
@@ -1580,9 +1581,21 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (!quiet) sound.sfx('menu'); // o mesmo som para todas as opções do menu
   }
   for (const b of buttons) b.addEventListener('click', () => showView(b.dataset.view));
-  // a Mochila pisca enquanto tiver pedra ou Link Cable que evolui alguém do time numa espécie fora da Pokédex
+  // a Pokédex só abre depois de entregar a Encomenda ao Oak (PARCEL_DELIVERED, o presente de Pallet)
+  const dexBtn = buttons.find((b) => b.dataset.view === 'dex');
+  function lockDex(p) {
+    const locked = !(p.gifts ?? []).includes(PARCEL_DELIVERED);
+    if (locked) dexBtn.disabled = true;
+    else if (current !== 'battle') dexBtn.disabled = false;
+    dexBtn.title = locked ? t('app.menu.dexLocked', { item: data.items.parcel.display_name }) : t('html.menu.dex');
+  }
+  // a Mochila pisca enquanto tiver pedra ou Link Cable que evolui alguém do time numa espécie fora da
+  // Pokédex; a Pokédex destrava logo depois de entregar a Encomenda (a cada save)
   const bagBtn = buttons.find((b) => b.dataset.view === 'bag');
-  afterSave = (p) => bagBtn.classList.toggle('is-due', evoItemsReady(withProgress(p), data).length > 0);
+  afterSave = (p) => {
+    bagBtn.classList.toggle('is-due', evoItemsReady(withProgress(p), data).length > 0);
+    lockDex(p);
+  };
   afterSave(loadPlayer());
   // Sobre: copiar o Pix copia e cola (o mesmo código do QR)
   $('about-pix').addEventListener('click', async () => {

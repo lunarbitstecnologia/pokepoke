@@ -110,7 +110,8 @@ const BADGE_COUNT = 8;
 const STARTERS = [1, 4, 7, 25];
 const STARTER_LEVEL = 5;
 const NO_EVOLVE_STARTERS = [25];    // inicial que se recusa a evoluir (o Pikachu, como no Yellow); os outros da espécie evoluem
-const STARTING_BAG = { 'poke-ball': 25, potion: 10, 'full-heal': 5, revive: 3 };
+// sem Poké Balls: as primeiras vêm do Oak, ao entregar a Encomenda (presente de Pallet), junto com a Pokédex
+const STARTING_BAG = { potion: 10, 'full-heal': 5, revive: 3 };
 const STARTING_MONEY = 3000;
 // o rival escolhe o inicial com vantagem sobre o do jogador (Pikachu: fica com o Squirtle)
 const RIVAL_STARTER = { 1: 4, 4: 7, 7: 1, 25: 7 };
@@ -270,10 +271,11 @@ const BIKE_VOUCHER_PRICE = 0;
 // escolhidos vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só).
 // Os itens-chave e as MOs vêm como no FRLG, e liberam lugares (KEY_GATES), líderes (GYM_KEYS), lojas
 // e outros presentes. `needs`: item que precisa ter na mochila (`uses`: e que se gasta ao receber);
-// `dex`: espécies na Pokédex; `key`: como fica registrado em player.gifts (padrão: o item ou o id)
+// `dex`: espécies na Pokédex; `key`: como fica registrado em player.gifts (padrão: o item ou o id);
+// `pokedex`: vem junto a Pokédex (o botão do menu)
 const GIFTS = [
   { sec: 'MAPSEC_VIRIDIAN_CITY', item: 'parcel' },       // a Encomenda do Oak, do vendedor da loja
-  { sec: 'MAPSEC_PALLET_TOWN', item: 'poke-ball', qty: 5, needs: 'parcel', uses: true, key: 'parcel-delivered' }, // entregue ao Oak (abre a loja de Viridian)
+  { sec: 'MAPSEC_PALLET_TOWN', item: 'poke-ball', qty: 5, needs: 'parcel', uses: true, key: 'parcel-delivered', pokedex: true }, // entregue ao Oak: a Pokédex e as primeiras bolas (abre a loja de Viridian)
   { sec: 'MAPSEC_ROUTE_2', item: 'hm05', dex: 10 },     // MO05 Flash, do ajudante do Oak
   { sec: 'MAPSEC_PEWTER_CITY', item: 'running-shoes' },  // do ajudante do Oak (lá, depois do Brock; aqui, sem a insígnia)
   { sec: 'MAPSEC_PEWTER_CITY', item: 'old-amber' },      // do Museu
@@ -320,7 +322,7 @@ const KEY_GATES = {
 // insígnia nº → item para desafiar o líder: a árvore na porta do Lt. Surge (Corte), os Rockets na do
 // ginásio de Saffron (Card Key) e a porta trancada do de Cinnabar (Secret Key)
 const GYM_KEYS = { 3: 'hm01', 6: 'card-key', 7: 'secret-key' };
-// a loja de Viridian só abre depois de entregar a Encomenda ao Oak (o presente de Pallet)
+// a loja de Viridian e a Pokédex (botão do menu) só abrem depois de entregar a Encomenda ao Oak (o presente de Pallet)
 const PARCEL_SHOP = 'MAPSEC_VIRIDIAN_CITY';
 const PARCEL_DELIVERED = 'parcel-delivered';
 // os Pokémon à venda (SHOP_MONS, os prêmios do Game Corner) só com o Coin Case na mochila

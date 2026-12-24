@@ -49,7 +49,8 @@ O save fica no `localStorage` do navegador.
   abrem junto com a cidade de partida (`OPENS_WITH`). A Caverna Cerulean só abre depois do título
   de Campeão (`POSTGAME`). O cadeado do lugar diz tudo o que falta.
 - Itens-chave e MOs 01 a 05 vêm de presente, como no FRLG (`GIFTS`), e liberam a jornada:
-  - Encomenda do Oak (Viridian) → entregue em Pallet, abre a loja de Viridian (e dá 5 Poké Balls).
+  - Encomenda do Oak (Viridian) → entregue em Pallet, dá a Pokédex (o botão do menu, travado até
+    lá) e as 5 primeiras Poké Balls (o jogo começa sem nenhuma), e abre a loja de Viridian.
   - MO05 (Rota 2, com 10 espécies na Pokédex). Fósseis: Âmbar (Pewter), Domo e Hélice (Mt. Moon),
     revividos em Cinnabar (os três, para dar para ter os 151).
   - Bilhete S.S. (Rota 25) → MO01 em Vermilion. Vale-Bicicleta (Vermilion) → Bicicleta de graça.
