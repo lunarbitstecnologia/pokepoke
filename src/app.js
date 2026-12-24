@@ -2062,7 +2062,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       const it = data.items[name];
       const qty = bag[name] ?? 0;
       const mv = MACHINES[name] && data.moves[MACHINES[name]]; // MT/MO: o tipo do golpe antes do nome
-      return `<li><button type="button" class="bag-item${qty ? '' : ' none'}${ready.includes(name) ? ' is-due' : ''}" data-item="${name}" aria-pressed="${name === bagSel}">
+      // ×0: apagado (fruta não: dá para segurar mesmo assim, come quando tiver)
+      return `<li><button type="button" class="bag-item${qty || isBerry(name) ? '' : ' none'}${ready.includes(name) ? ' is-due' : ''}" data-item="${name}" aria-pressed="${name === bagSel}">
           ${it.image ? `<img src="${it.image}" alt="" width="24" height="24">` : '<span></span>'}
           <span class="bag-name">${mv ? typeIcons([mv.type]) : ''}${it.display_name}</span><span class="bag-qty">×${qty.toLocaleString(LOCALE)}</span></button></li>`;
     }).join('');
