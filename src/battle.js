@@ -818,8 +818,8 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   const CATCH_SHINY = { also: () => true, no: (mon) => !mon.shiny, only: (mon) => !!mon.shiny };
   const wantsCatch = (mon) => autoCatchOn() && (CATCH_MODES[player.auto.catchMode] ?? CATCH_MODES.new)(mon)
     && (CATCH_SHINY[player.auto.catchShiny] ?? CATCH_SHINY.also)(mon);
-  // a bola da vez: a 1ª habilitada que o jogador tem, na ordem da faixa (lendários e o Mew também)
-  // a bola da vez: a 1ª ligada da faixa que o jogador tem; na Zona Safári, só a Safari Ball
+  // a bola da vez: a 1ª ligada da faixa que o jogador tem (lendários e o Mew também); na Zona
+  // Safári, só a Safari Ball
   const safariOnly = () => sec === SAFARI_ZONE;
   const ballNow = () => (safariOnly() ? (player.bag[SAFARI_BALL] > 0 ? SAFARI_BALL : null) : firstUsable(player.ball_prefs, player.bag));
   function autoCatch() {

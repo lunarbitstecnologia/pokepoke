@@ -1904,7 +1904,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const others = [...new Set([...lineMoves(p, mon.level, data), ...(mon.tm_moves ?? [])])].filter((n) => !known.has(n)); // + MTs/MOs
     const otherMoves = others.map((n) => moveLi(data.moves[n], `data-move="${n}" draggable="true" title="${t('app.team.dragOther')}"`)).join('');
     // item segurado, no canto de cima à direita (sempre: sem item, o espaço vazio dele). Fruta: o
-    // estoque da mochila ao lado (×0, cinza: acabou, volta a comer quando tiver mais)
+    // estoque da mochila ao lado (×0: acabou, volta a comer quando tiver mais)
     const heldIt = mon.held && data.items[mon.held];
     const berryLeft = heldLeft(mon, player.bag);
     const ballIt = mon.ball && data.items[mon.ball]; // a bola em que veio, no canto de baixo à direita da foto
@@ -1913,8 +1913,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const ballTip = ballIt && [metSec ? t(`app.met.${mon.met.how}`, { place: metSec.name, ball: ballIt.display_name }) : ballIt.display_name,
       mon.met_at && new Date(mon.met_at).toLocaleDateString(LOCALE)].filter(Boolean).join(' · ');
     const heldHtml = `<p class="sum-held">${heldIt
-      ? `<img src="${heldIt.image}" alt="${heldIt.display_name}" title="${heldTip(heldIt, berryLeft)}" width="20" height="20"${berryLeft === 0 ? ' class="is-out"' : ''}>${berryLeft == null ? ''
-        : `<span class="held-left${berryLeft ? '' : ' muted'}">×${berryLeft}</span>`}
+      ? `<img src="${heldIt.image}" alt="${heldIt.display_name}" title="${heldTip(heldIt, berryLeft)}" width="20" height="20">${berryLeft == null ? ''
+        : `<span class="held-left">×${berryLeft}</span>`}
         <button type="button" class="pager-btn sum-take" data-act="take" title="${t('app.team.take')}" aria-label="${t('app.team.take')}">${RELEASE_ICON}</button>`
       : `<span class="held-slot" role="img" title="${t('app.team.holdingNone')}" aria-label="${t('app.team.holdingNone')}"></span>`}</p>`;
     return {
@@ -2108,7 +2108,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       return `<li class="bag-mon${isAlive(m) ? '' : ' out'}${m.shiny ? ' is-shiny' : ''}" title="${tip}">
           <span class="picon" style="background-image:url(${sp.images.icon})"></span>
           <span class="bag-mon-name">${m.nickname || sp.display_name}</span>
-          <span class="held-slot bag-mon-held">${heldIt ? `<img src="${heldIt.image}" alt="" width="16" height="16"${berryLeft === 0 ? ' class="is-out"' : ''}>` : ''}</span>
+          <span class="held-slot bag-mon-held">${heldIt ? `<img src="${heldIt.image}" alt="" width="16" height="16">` : ''}</span>
           <span class="bag-mon-lv">${lvText(m.level)}${statusBadge(m)}</span>
           <span class="bar hp"><span style="width:${Math.round((hp / max) * 100)}%"></span></span>
           ${it && usableItem(it) ? `<button type="button" class="btn bag-mon-use${due ? ' is-due' : ''}" data-use="${i}"${ok ? '' : ' disabled'}>${t(hold ? 'app.bag.hold' : 'app.bag.use')}</button>`

@@ -154,8 +154,8 @@ fixa (`DEFAULT_*_PREFS`); o jogador só liga e desliga cada item. O chip do item
   tira a fruta da mochila: ele segura o estoque todo e come dali, com uma espera entre uma e outra
   (`BERRY_DELAY_START` → `BERRY_DELAY_END` pelo nível de treinador). Sem nenhuma, continua
   segurando e volta a comer quando cair outra; dá para segurar até com ×0. No Time, o estoque
-  aparece ao lado do item, e com ×0 o ícone fica cinza. Só um Pokémon segura cada fruta: dar para
-  outro tira do anterior. Selvagens que nascem com fruta comem a deles uma vez; capturado, ela vai para
+  aparece ao lado do item. Só um Pokémon segura cada fruta: dar para outro tira do anterior.
+  Selvagens que nascem com fruta comem a deles uma vez; capturado, ela vai para
   a mochila.
 - O detalhe de cada item diz onde conseguir (loja, presente, drop). A descrição de efeito das
   pedras e do Link Cable diz quem evolui.
