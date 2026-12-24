@@ -1144,12 +1144,16 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   function drawHeader() {
     const place = data.kanto.sections[sec].name;
     const cap = levelCap(sec, trainers);
-    $('subtitle').textContent = (trainers
+    const text = (trainers
       ? `${place} · ${queue[0].trainer.name}`
       : place) +
       ` · ${t('battle.header.levelCap', { n: cap })}` + // na Caverna Cerulean, sem limite: o Nv. máximo
-      (isDark() ? ` · ${t('battle.header.dark')}` : '') +
-      (!trainers && wildDone() ? ' ✅' : ''); // todos os selvagens daqui (de terra ou da água, conforme a batalha) na Pokédex
+      (isDark() ? ` · ${t('battle.header.dark')}` : '');
+    // todos os selvagens daqui (de terra ou da água, conforme a batalha) na Pokédex: a Poké Ball, como
+    // a de capturado na Pokédex e no painel do lugar
+    const done = !trainers && wildDone();
+    $('subtitle').innerHTML = escapeHtml(text) + (done
+      ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('battle.header.allCaught')}" title="${t('battle.header.allCaught')}" width="12" height="12">` : '');
   }
 
   // `fresh`: chegou um selvagem novo (anima a entrada dele e a ida do derrotado para os cinzas).

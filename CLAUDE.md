@@ -96,7 +96,7 @@ O save fica no `localStorage` do navegador.
   A aba Comprar, no topo, pisca junto enquanto alguma linha piscar.
 
 ### Batalha
-- No topo, depois do limite de nível, um ✅ quando todos os selvagens daquela batalha estão na
+- No topo, depois do limite de nível, uma Poké Ball quando todos os selvagens daquela batalha estão na
   Pokédex: os de terra (com raros e lendário) em Batalhar, os da água (surf e varas) em
   Surfar/Pescar.
 - Cada lado usa os golpes em sequência, na ordem dos slots; o jogador liga e desliga cada golpe.
