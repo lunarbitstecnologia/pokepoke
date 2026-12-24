@@ -941,13 +941,16 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
 
   // treinador com os PS do Pokémon dele em TRAINER_POTION_AT ou menos: usa o menor remédio que enche
   // o que falta (sem nenhum que encha, o maior; empate entre os que enchem tudo: o Full Restore só
-  // com status). À parte dos golpes, com TRAINER_POTION_DELAY entre um e outro (o 1º, na hora)
+  // com status). À parte dos golpes, com TRAINER_POTION_DELAY entre um e outro (o 1º, na hora).
+  // Um remédio por Pokémon; o último do time (o mais forte) usa todos os que sobrarem
   function foePotion(foe, dt) {
     const bag = foe.trainer && foeBags.get(foe.trainer);
     if (!bag) return;
     const wait = Math.max(0, (foeWaits.get(foe.trainer) ?? 0) - dt);
     foeWaits.set(foe.trainer, wait);
     if (wait > 0 || foe.hp === 0 || foe.hp > foe.stats.hp * TRAINER_POTION_AT) return;
+    const last = !queue.some((q, i) => i > 0 && q.trainer === foe.trainer); // ninguém do time dele depois deste
+    if (foe.potions && !last) return;
     const need = foe.stats.hp - foe.hp;
     const have = Object.keys(bag).filter((n) => bag[n] > 0)
       .sort((a, b) => POTIONS[a] - POTIONS[b] || (a === 'full-restore') - (b === 'full-restore'));
@@ -955,6 +958,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     let item = have.find((n) => POTIONS[n] >= need) ?? have[have.length - 1];
     if (foe.mon.status && POTIONS[item] === Infinity && bag['full-restore'] > 0) item = 'full-restore';
     bag[item]--;
+    foe.potions = (foe.potions ?? 0) + 1;
     foeWaits.set(foe.trainer, TRAINER_POTION_DELAY);
     const before = foe.hp;
     foe.hp = Math.min(foe.stats.hp, foe.hp + POTIONS[item]);

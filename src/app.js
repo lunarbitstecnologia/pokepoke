@@ -1302,7 +1302,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const key = gymKeyMissing(l.order, player); // o item que a porta do ginásio pede (GYM_KEYS)
       const why = !isUnlocked(sec, player, data.growth) ? t('app.area.locked')
         : l.order > 1 && !player.badges.includes(l.order - 1) ? t('app.leader.beatFirst', { name: gymLeader(l.order - 1, leaders)?.name })
-          : capitalize(t('game.lock.item', { item: data.items[key].display_name }));
+          : key ? capitalize(t('game.lock.item', { item: data.items[key].display_name })) : '';
       action = `<button type="button" class="leader-fight${ready ? ' is-due' : ''}" data-gym="${sec}" title="${ready ? t('app.leader.challenge', { name: l.name }) : why}"
         aria-label="${ready ? t('app.leader.challenge', { name: l.name }) : why}"${ready ? '' : ' disabled'}>${MEDAL_ICON}</button>`;
     }

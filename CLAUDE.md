@@ -129,7 +129,7 @@ O save fica no `localStorage` do navegador.
 - Treinadores (ginásio, Liga, secreto) têm remédios (`TRAINER_POTIONS`), um estoque para o time
   todo. Com os PS em `TRAINER_POTION_AT` ou menos, usam o menor que enche o que falta, à parte dos
   golpes (não gasta a vez nem mexe na carga), com `TRAINER_POTION_DELAY` s entre um e outro (o 1º, na
-  hora).
+  hora). Um remédio por Pokémon; o último do time (o mais forte) usa todos os que sobrarem.
 - Vencer ginásio, Liga ou treinador secreto **não** cura o time.
 - Pausa (depois do ×3): ninguém age, as cargas (golpes, cura automática, troca) param onde estão,
   a captura automática para, e não dá para ligar golpes nem trocar de Pokémon. Os derrotados e as

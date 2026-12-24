@@ -390,7 +390,8 @@ const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Po
 // remédios dos treinadores (ginásio, Liga e o secreto): um estoque por treinador, para o time todo.
 // Com os PS do que luta em TRAINER_POTION_AT ou menos, usa o menor que enche o que falta (sem nenhum
 // que encha, o maior). À parte dos golpes (não gasta a vez nem mexe na carga), com
-// TRAINER_POTION_DELAY s entre um remédio e outro (o 1º, na hora). O Full Restore cura o status junto
+// TRAINER_POTION_DELAY s entre um remédio e outro (o 1º, na hora). Um remédio por Pokémon; o último do
+// time (o mais forte) usa todos os que sobrarem. O Full Restore cura o status junto
 const TRAINER_POTION_AT = 0.5;
 const TRAINER_POTION_DELAY = 3;
 const TRAINER_POTIONS = {
@@ -484,6 +485,9 @@ const RARE_CANDY_CHANCE = 1 / 500;   // chance de um selvagem derrotado soltar u
 const SELL_RATE = 0.5;               // a loja paga metade do preço
 const SHOP_PRICES = {                // sem preço no items.json (ou com outro preço aqui)
   'poke-ball': 250, 'great-ball': 500, 'ultra-ball': 1000, // bolas: Poké < Great < Safari < Ultra
+  // remédios e o Rare Candy: mais caros que no jogo, para a cura e o nível pesarem no bolso
+  potion: 500, 'super-potion': 1000, 'hyper-potion': 2500, 'max-potion': 5000, 'full-restore': 7500,
+  'full-heal': 1000, revive: 2500, 'max-revive': 10000, 'rare-candy': 10000,
   // pedras de evolução e o Link Cable: mais caros que no jogo (₽ 2.100), para evoluir com eles pesar no bolso
   'fire-stone': 5000, 'thunder-stone': 5000, 'water-stone': 5000, 'leaf-stone': 5000, 'moon-stone': 5000,
   'link-cable': 5000,
