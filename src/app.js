@@ -1255,14 +1255,14 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       <span class="mon-name">${p.display_name}${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.mon.caught')}" width="12" height="12">` : ''}</span>
       <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span></li>`;
   };
-  // item de presente na lista de especiais: o ícone dele no lugar do Pokémon (marcado se já ganhou).
+  // item de presente na lista de especiais: o ícone dele no lugar do Pokémon (✓ verde se já ganhou).
   // `missing`: o que falta para receber, como o sufixo da dica (deixa o card cinza); `qty`: ×5 no nome
   const itemHtml = (name, line1, has, missing = null, qty = 1) => {
     const it = data.items[name];
     const label = `${it.display_name}${qty > 1 ? ` ×${qty}` : ''}`;
     return `<li class="mon${missing ? ' off' : ''}" title="${label}${has ? t('app.item.ownedSuffix') : ''}${missing ?? ''}">
       <img class="mon-item" src="${it.image}" alt="" width="24" height="24">
-      <span class="mon-name">${label}${has ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.item.owned')}" width="12" height="12">` : ''}</span>
+      <span class="mon-name">${label}${has ? `<span class="owned-check" role="img" aria-label="${t('app.item.owned')}">✓</span>` : ''}</span>
       <span class="mon-info"><span class="nw">${line1}</span></span></li>`;
   };
   // entrega (presente que gasta um item): o ícone do item entregue → o do que vem. O nome é o que vem
@@ -1275,8 +1275,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const doneTip = g.item ? t('app.item.ownedSuffix') : t('app.mon.caughtSuffix');
     return `<li class="mon deal${missing ? ' off' : ''}" title="${deliveryName(g, data)}${done ? doneTip : ''}${missing ?? ''}">
       <span class="mon-deal"><img src="${from.image}" alt="" width="24" height="24"><span class="deal-arrow" aria-hidden="true">→</span>${to}</span>
-      <span class="mon-name">${g.item ? giftName(g, data) : data.pokemon[g.id].display_name}${done
-        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t(g.item ? 'app.item.owned' : 'app.mon.caught')}" width="12" height="12">` : ''}</span>
+      <span class="mon-name">${g.item ? giftName(g, data) : data.pokemon[g.id].display_name}${!done ? '' : g.item ? `<span class="owned-check" role="img" aria-label="${t('app.item.owned')}">✓</span>`
+        : `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.mon.caught')}" width="12" height="12">`}</span>
       <span class="mon-info"><span class="nw">${SPECIAL_METHODS.delivery}: ${from.display_name}</span></span></li>`;
   };
 
