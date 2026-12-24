@@ -1308,20 +1308,26 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       groups.push(`<h3>${title}</h3><ul class="leaders">${list.map(leaderHtml).join('')}</ul>`);
     }
     const multi = areas.length > 1;
+    // raros com `grass` (o Eevee): no fim da lista da Grama, com a chance deles; antes do nível de
+    // treinador, apagados com o nível que falta (como nos Especiais)
+    const grassRares = RARE_WILDS.filter((r) => r.grass && r.secs.includes(sec)).map((r) => (tLv < r.level
+      ? monHtml(r.id, t('app.mon.trainerLv', { lv: r.level }), `${Math.round(r.chance * 100)}%`, '', t('app.mon.trainerLvSuffix', { lv: r.level }))
+      : monHtml(r.id, lvText(r.level), `${Math.round(r.chance * 100)}%`)));
     for (const [key, label] of Object.entries(METHODS)) {
       const mons = mergeMons(areas, key);
-      if (!mons.length) continue;
+      const extra = key === 'grass' ? grassRares : [];
+      if (!mons.length && !extra.length) continue;
       const missing = hasRodFor(key, bag) ? null : t('app.mon.needsSuffix', { item: data.items[RODS[key]].display_name });
       groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
         chance(m.chances.map(([, c]) => c)),
-        m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'), missing)).join('')}</ul>`);
+        m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'), missing)).join('')}${extra.join('')}</ul>`);
     }
     // especiais: só o que dá para ganhar ou encontrar de verdade aqui. Não vem do `special` dos
     // dados do jogo, que lista presentes, prêmios do Game Corner e encontros fixos que este jogo
     // não tem: presentes (Pokémon e itens; o do seu inicial aparece apagado: não vem), Pokémon à venda (SHOP_MONS),
     // trocas (TRADES), o lendário (LEGENDARY_HOMES; capturado, continua na lista com a Poké Ball, como os
     // outros, mesmo sem aparecer mais na batalha) e os raros
-    // (RARE_WILDS). O lendário e os raros só aparecem com o treinador no nível deles (ver rollWild).
+    // (RARE_WILDS; os com `grass` ficam na lista da Grama). O lendário e os raros só aparecem com o treinador no nível deles (ver rollWild).
     // O Mew aparece em qualquer lugar: fica listado junto do Mewtwo, para estar em algum painel
     const gifts = GIFTS.filter((g) => g.sec === sec)
       .map((g) => (g.item ? itemHtml(g.item, SPECIAL_METHODS.gift, bag[g.item] > 0)
@@ -1333,7 +1339,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       ? monHtml(id, SPECIAL_METHODS.rare, t('app.mon.trainerLv', { lv }), '', t('app.mon.trainerLvSuffix', { lv }))
       : monHtml(id, SPECIAL_METHODS.rare, lvText(lv)));
     const rares = [...Object.keys(LEGENDARY_HOMES).filter((id) => LEGENDARY_HOMES[id] === sec).map((id) => rare(Number(id), LEGENDARY_LEVELS[id])),
-      ...RARE_WILDS.filter((r) => r.secs.includes(sec)).map((r) => rare(r.id, r.level)),
+      ...RARE_WILDS.filter((r) => !r.grass && r.secs.includes(sec)).map((r) => rare(r.id, r.level)),
       ...(LEGENDARY_HOMES[MEWTWO_ID] === sec ? [monHtml(MEW_ID, SPECIAL_METHODS.rare, t('app.mon.anywhere'))] : [])];
     const special = [...gifts, ...sold, ...trades, ...rares];
     if (special.length) groups.push(`<h3>${t('app.area.special')}</h3><ul class="mons">${special.join('')}</ul>`);

@@ -83,7 +83,8 @@ O save fica no `localStorage` do navegador.
 - A seção **Especiais** mostra só o que dá para ganhar ou encontrar de verdade: presentes
   (Pokémon e itens), Pokémon à venda (`SHOP_MONS`), trocas (`TRADES`), o lendário do lugar e os
   raros (`LEGENDARY_HOMES`, `RARE_WILDS`), e o Mew listado junto do Mewtwo. Não usa o `special`
-  dos dados originais, que lista coisas que este jogo não tem.
+  dos dados originais, que lista coisas que este jogo não tem. Raro com `grass` (o Eevee) vai na
+  lista da Grama, com a chance dele, em vez dos Especiais.
 
 ### Loja
 - Quantidade com −100, −10, −, +, +10, +100 e Máx. Cada passo só habilita se couber inteiro entre
