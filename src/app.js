@@ -1531,9 +1531,14 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     if (name === 'map') onShowMap();
     if (name === 'team') renderTeam();
     if (name === 'dex') renderDex();
-    if (name === 'bag') renderBag();
+    if (name === 'bag') { // abre sempre na 1ª aba (Cura), sem item selecionado
+      pocket = Object.keys(BAG_POCKETS)[0];
+      bagSel = null;
+      renderBag();
+    }
     if (name === 'trainer') renderTrainer();
-    if (name === 'shop') {
+    if (name === 'shop') { // abre sempre na aba Comprar, com as quantidades zeradas
+      shopTab = 'buy';
       shopQty = {};
       renderShop();
     }
@@ -2037,7 +2042,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   }
 
   // --- Mochila: bolsos, lista de itens e descrição ---
-  let pocket = 'medicine';
+  let pocket = Object.keys(BAG_POCKETS)[0]; // a 1ª aba, Cura
   let bagSel = null;
   function renderBag() {
     const player = withProgress(loadPlayer());
