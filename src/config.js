@@ -237,7 +237,7 @@ const CHAIN_ENCOUNTER_STEP = 0.01;
 // selvagens que começam até este tanto de níveis acima do treinador já aparecem (no nível mínimo
 // deles): o Dugtrio da Caverna do Diglett (Nv. 29) vem com o treinador no Nv. 26
 const WILD_LEVEL_AHEAD = 3;
-const SHINY_STAT_MULT = 3;           // base stats × 3
+const SHINY_STAT_MULT = 2;           // base stats × 2
 const LEGENDARY_CHANCE = 0.005;      // por selvagem, só na seção do lendário
 const MEW_CHANCE = 0.0005;           // por selvagem, em qualquer seção com selvagens, desde o começo (no nível mais alto dos selvagens dali)
 const MEW_ID = 151;
