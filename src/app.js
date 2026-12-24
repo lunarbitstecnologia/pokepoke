@@ -1529,17 +1529,31 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     $('subtitle').textContent = VIEW_SUBTITLES[name];
     // voltou ao mapa: o painel do lugar pode estar velho, e o subtítulo diz onde o jogador está
     if (name === 'map') onShowMap();
-    if (name === 'team') renderTeam();
-    if (name === 'dex') renderDex();
-    if (name === 'bag') { // abre sempre na 1ª aba (Cura), sem item selecionado
+    // Time, Pokédex, Mochila e Loja abrem sempre do começo: seleção, filtro, aba e rolagem padrão
+    if (name === 'team') { // o 1º do time, o PC por "Recentes" e as rolagens no início
+      teamSel = { where: 'party', i: 0 };
+      pcFilter = 'recent';
+      teamUid = null;
+      $('view-team').innerHTML = ''; // sem a tela antiga, o redesenho não tem rolagem para guardar
+      renderTeam();
+    }
+    if (name === 'dex') { // sem seleção, a forma normal e a grade no topo
+      dexSel = null;
+      dexShiny = false;
+      $('view-dex').classList.remove('has-detail');
+      $('dex-grid').scrollTop = 0;
+      renderDex();
+    }
+    if (name === 'bag') { // a 1ª aba (Cura), sem item selecionado
       pocket = Object.keys(BAG_POCKETS)[0];
       bagSel = null;
       renderBag();
     }
     if (name === 'trainer') renderTrainer();
-    if (name === 'shop') { // abre sempre na aba Comprar, com as quantidades zeradas
+    if (name === 'shop') { // a aba Comprar, as quantidades zeradas e a lista no topo
       shopTab = 'buy';
       shopQty = {};
+      $('view-shop').innerHTML = ''; // sem a lista antiga, o redesenho não tem rolagem para guardar
       renderShop();
     }
     if (!quiet) sound.sfx('menu'); // o mesmo som para todas as opções do menu
