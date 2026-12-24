@@ -234,6 +234,9 @@ const IV_CHAIN_STEP = 10;
 // e a espécie da chain aparece um pouco mais: o peso dela na tabela de selvagens sobe 1% a cada
 // captura, até +50% com 50 seguidas (ver rollWild)
 const CHAIN_ENCOUNTER_STEP = 0.01;
+// selvagens que começam até este tanto de níveis acima do treinador já aparecem (no nível mínimo
+// deles): o Dugtrio da Caverna do Diglett (Nv. 29) vem com o treinador no Nv. 26
+const WILD_LEVEL_AHEAD = 3;
 const SHINY_STAT_MULT = 3;           // base stats × 3
 const LEGENDARY_CHANCE = 0.005;      // por selvagem, só na seção do lendário
 const MEW_CHANCE = 0.0005;           // por selvagem, em qualquer seção com selvagens, desde o começo (no nível mais alto dos selvagens dali)
@@ -342,16 +345,16 @@ const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Po
 // remédios dos treinadores (ginásio, Liga e o secreto): um estoque por treinador, para o time todo.
 // Na vez do golpe, com os PS abaixo de TRAINER_POTION_AT, usa o menor que enche o que falta (sem
 // nenhum que encha, o maior) no lugar do golpe. O Full Restore cura o status junto
-const TRAINER_POTION_AT = 0.3;
+const TRAINER_POTION_AT = 0.5;
 const TRAINER_POTIONS = {
   gym: [                             // pela ordem dos ginásios (Brock … Giovanni)
-    { potion: 1 }, { potion: 2 }, { 'super-potion': 1 }, { 'super-potion': 2 },
-    { 'super-potion': 2 }, { 'super-potion': 1, 'hyper-potion': 1 }, { 'hyper-potion': 2 },
-    { 'hyper-potion': 2, 'full-restore': 1 },
+    { potion: 3 }, { potion: 2, 'super-potion': 1 }, { 'super-potion': 3 }, { 'super-potion': 4 },
+    { 'super-potion': 2, 'hyper-potion': 2 }, { 'super-potion': 1, 'hyper-potion': 3 }, { 'hyper-potion': 4 },
+    { 'hyper-potion': 3, 'full-restore': 2 },
   ],
-  elite_four: { 'hyper-potion': 2, 'full-restore': 1 },
-  champion: { 'hyper-potion': 2, 'full-restore': 2 },
-  secret: { 'full-restore': 3 },
+  elite_four: { 'hyper-potion': 3, 'full-restore': 2 },
+  champion: { 'hyper-potion': 3, 'full-restore': 3 },
+  secret: { 'full-restore': 5 },
 };
 // o que cada remédio cura (a ordem de uso é a prioridade do jogador, cure_prefs)
 const ALL_STATUS = ['slp', 'psn', 'tox', 'brn', 'par', 'frz'];

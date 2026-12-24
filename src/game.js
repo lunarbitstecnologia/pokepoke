@@ -1086,8 +1086,9 @@ function wildTable(sec, encounters, bag = null, where = null) {
 }
 
 // `bag`: sem a vara, nada da pesca dela (ver wildTable)
-// `maxLevel`: nível do treinador. Só vêm entradas que começam até ele, no
-// máximo nesse nível; se nenhuma couber, a de menor nível, no mínimo dela. Lendários: fora disso
+// `maxLevel`: nível do treinador. Só vêm entradas que começam até WILD_LEVEL_AHEAD acima dele,
+// no máximo nesse nível (e no mínimo o da entrada); se nenhuma couber, a de menor nível, no
+// mínimo dela. Lendários: fora disso
 // chance de shiny da espécie para o jogador (sobe se ela é a da chain atual)
 const shinyChanceFor = (id, chain = null) =>
   SHINY_CHANCE * (1 + (chain?.species === id ? Math.min(chain.n, SHINY_CHAIN_MAX) * SHINY_CHAIN_STEP : 0));
@@ -1108,7 +1109,7 @@ function rollWild(sec, data, rng = Math.random, maxLevel = Infinity, bag = null,
   const land = where !== 'water';
   if (!all.length) return null;
   const lowest = Math.min(...all.map((x) => x.min));
-  const fits = all.filter((x) => x.min <= maxLevel);
+  const fits = all.filter((x) => x.min <= maxLevel + WILD_LEVEL_AHEAD);
   const rows = fits.length ? fits : all.filter((x) => x.min === lowest);
   const home = land && Object.keys(LEGENDARY_HOMES).find((id) => LEGENDARY_HOMES[id] === sec && !caught.includes(Number(id)));
   const rare = land && RARE_WILDS.find((r) => r.secs.includes(sec));
@@ -1140,7 +1141,7 @@ function wildNow(sec, data, bag, maxLevel, where = null) {
   const all = wildTable(sec, data.encounters, bag, where);
   if (!all.length) return [];
   const lowest = Math.min(...all.map((x) => x.min));
-  const fits = all.filter((x) => x.min <= maxLevel);
+  const fits = all.filter((x) => x.min <= maxLevel + WILD_LEVEL_AHEAD);
   const ids = (fits.length ? fits : all.filter((x) => x.min === lowest)).map((x) => x.id);
   if (where === 'water') return [...new Set(ids)];
   const home = Object.keys(LEGENDARY_HOMES).find((id) => LEGENDARY_HOMES[id] === sec);
