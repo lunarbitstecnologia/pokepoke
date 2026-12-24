@@ -100,7 +100,8 @@ O save fica no `localStorage` do navegador.
 - Desmaiou: entra o próximo de pé. Time todo desmaiado: volta ao último Centro com o time curado,
   perde `WIPE_MONEY_LOSS` do dinheiro e zera a chain.
 - Treinadores (ginásio, Liga, secreto) têm remédios (`TRAINER_POTIONS`), um estoque para o time
-  todo. Com os PS abaixo de `TRAINER_POTION_AT`, usam o menor que enche o que falta no lugar do golpe.
+  todo. Com os PS abaixo de `TRAINER_POTION_AT`, usam o menor que enche o que falta no lugar do golpe;
+  o golpe que ficou para depois carrega só `TRAINER_POTION_RECHARGE` do tempo dele.
 - Vencer ginásio, Liga ou treinador secreto **não** cura o time.
 - Pausa (depois do ×3): ninguém age, as cargas (golpes, cura automática, troca) param onde estão,
   a captura automática para, e não dá para ligar golpes nem trocar de Pokémon. Os derrotados e as

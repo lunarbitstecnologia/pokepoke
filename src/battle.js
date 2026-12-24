@@ -599,8 +599,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       } else {
         const back = turn(foe, dt);
         if (!back) continue;
-        if (foePotion(foe)) { // o treinador usou um remédio no lugar do golpe: o golpe fica para a próxima vez
-          foe.cd.held = back;
+        if (foePotion(foe)) { // o treinador usou um remédio no lugar do golpe: o golpe fica para a próxima vez,
+          foe.cd.held = back; // com a carga mais curta (TRAINER_POTION_RECHARGE)
+          foe.cd.t = chargeOf(foe, slotMove(foe, back)) * TRAINER_POTION_RECHARGE;
           continue;
         }
         if (act('foe', foe, mine, back) === 'swap') return drawBars(); // Roar: o jogador trocou

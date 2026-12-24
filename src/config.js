@@ -349,6 +349,9 @@ const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Po
 // Na vez do golpe, com os PS abaixo de TRAINER_POTION_AT, usa o menor que enche o que falta (sem
 // nenhum que encha, o maior) no lugar do golpe. O Full Restore cura o status junto
 const TRAINER_POTION_AT = 0.5;
+// depois do remédio, o golpe que ficou para depois carrega só esta fração do tempo dele (assim o
+// próximo golpe, ou o próximo remédio, vem mais rápido)
+const TRAINER_POTION_RECHARGE = 0.5;
 const TRAINER_POTIONS = {
   gym: [                             // pela ordem dos ginásios (Brock … Giovanni)
     { potion: 3 }, { potion: 2, 'super-potion': 1 }, { 'super-potion': 3 }, { 'super-potion': 4 },
