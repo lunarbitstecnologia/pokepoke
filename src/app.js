@@ -1227,14 +1227,13 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   let caughtIds = new Set(); // espécies da Pokédex do jogador, atualizado a cada renderArea
   // `missing`: o que falta para ele aparecer (a vara de pesca, o nível do treinador), já como o
   // sufixo da dica; deixa o card cinza
-  const monHtml = (id, line1, line2, hint, where = [], missing = null) => {
+  const monHtml = (id, line1, line2, hint, missing = null) => {
     const p = data.pokemon[id];
     const caught = caughtIds.has(id);
     return `<li class="mon${missing ? ' off' : ''}" title="${p.display_name}${caught ? t('app.mon.caughtSuffix') : ''}${missing ?? ''}">
       <span class="picon" style="background-image:url(${p.images.icon})"></span>
       <span class="mon-name">${p.display_name}${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.mon.caught')}" width="12" height="12">` : ''}</span>
-      <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span>
-      ${where.length ? `<span class="mon-vers">${where.map((w) => `<span class="ver ver-area">${w}</span>`).join('')}</span>` : ''}</li>`;
+      <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span></li>`;
   };
   // item de presente na lista de especiais: o ícone dele no lugar do Pokémon (marcado se já tem)
   const itemHtml = (name, line1, has) => {
@@ -1282,17 +1281,16 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
 
   // junta as áreas de um lugar: cada Pokémon aparece uma vez por método, com a faixa de
-  // níveis e chances de todas elas e, se não estiver em todas, em quais áreas aparece
+  // níveis e chances de todas elas (a batalha sorteia entre todas: a área não aparece no card)
   const mergeMons = (areas, key) => {
     const byId = new Map();
     for (const area of areas) {
       for (const m of area.methods[key] || []) {
         let e = byId.get(m.id);
-        if (!e) byId.set(m.id, e = { id: m.id, min: m.min, max: m.max, chances: [], where: [] });
+        if (!e) byId.set(m.id, e = { id: m.id, min: m.min, max: m.max, chances: [] });
         e.min = Math.min(e.min, m.min);
         e.max = Math.max(e.max, m.max);
         e.chances.push([area.name, m.chance]);
-        e.where.push(area.name);
       }
     }
     return [...byId.values()];
@@ -1315,8 +1313,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       const missing = hasRodFor(key, bag) ? null : t('app.mon.needsSuffix', { item: data.items[RODS[key]].display_name });
       groups.push(`<h3>${label}</h3><ul class="mons">${mons.map((m) => monHtml(m.id, levels(m.min, m.max),
         chance(m.chances.map(([, c]) => c)),
-        m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'),
-        multi && m.where.length < areas.length ? m.where : [], missing)).join('')}</ul>`);
+        m.chances.map(([area, c]) => (multi ? `${area}: ` : '') + chanceTitle(c)).join('\n'), missing)).join('')}</ul>`);
     }
     // especiais: só o que dá para ganhar ou encontrar de verdade aqui. Não vem do `special` dos
     // dados do jogo, que lista presentes, prêmios do Game Corner e encontros fixos que este jogo
@@ -1327,12 +1324,12 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // O Mew aparece em qualquer lugar: fica listado junto do Mewtwo, para estar em algum painel
     const gifts = GIFTS.filter((g) => g.sec === sec)
       .map((g) => (g.item ? itemHtml(g.item, SPECIAL_METHODS.gift, bag[g.item] > 0)
-        : monHtml(g.id, SPECIAL_METHODS.gift, lvText(g.level), '', [], g.id === starter ? t('app.mon.starterSuffix') : null)));
+        : monHtml(g.id, SPECIAL_METHODS.gift, lvText(g.level), '', g.id === starter ? t('app.mon.starterSuffix') : null)));
     const sold = (SHOP_MONS[sec] || []).map((m) => monHtml(m.id, SPECIAL_METHODS.shop, lvText(m.level)));
     const trades = TRADES.filter((tr) => tr.sec === sec)
       .map((tr) => monHtml(tr.get, SPECIAL_METHODS['npc-trade'], data.pokemon[tr.give].display_name));
     const rare = (id, lv) => (tLv < lv
-      ? monHtml(id, SPECIAL_METHODS.rare, t('app.mon.trainerLv', { lv }), '', [], t('app.mon.trainerLvSuffix', { lv }))
+      ? monHtml(id, SPECIAL_METHODS.rare, t('app.mon.trainerLv', { lv }), '', t('app.mon.trainerLvSuffix', { lv }))
       : monHtml(id, SPECIAL_METHODS.rare, lvText(lv)));
     const rares = [...Object.keys(LEGENDARY_HOMES).filter((id) => LEGENDARY_HOMES[id] === sec).map((id) => rare(Number(id), LEGENDARY_LEVELS[id])),
       ...RARE_WILDS.filter((r) => r.secs.includes(sec)).map((r) => rare(r.id, r.level)),
