@@ -97,6 +97,7 @@ O save fica no `localStorage` do navegador.
 ### Batalha
 - Cada lado usa os golpes em sequência, na ordem dos slots; o jogador liga e desliga cada golpe.
   Sem golpe ligado e usável, usa Debater-se (perde `STRUGGLE_RECOIL` do PS).
+- Recuo (flinch): o alvo perde a carga do golpe da vez e não recua de novo até chegar a vez dele.
 - Golpes prontos no mesmo instante: o jogador vai primeiro contra selvagens; contra treinador, o
   mais rápido (empate: sorteio). Selvagens carregam mais devagar (`WILD_COOLDOWN_MULT`).
 - Contra treinador, o próximo Pokémon dele entra com a carga no mesmo ponto da do jogador (a do

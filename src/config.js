@@ -440,10 +440,11 @@ const RARE_CANDY_CHANCE = 1 / 500;   // chance de um selvagem derrotado soltar u
 // --- lojas e Centros Pokémon ---------------------------------------------------------------
 
 const SELL_RATE = 0.5;               // a loja paga metade do preço
-const SHOP_PRICES = {                // sem preço no items.json
+const SHOP_PRICES = {                // sem preço no items.json (ou com outro preço aqui)
+  'poke-ball': 250, 'great-ball': 500, 'ultra-ball': 1250, // bolas: Poké < Great < Safari < Ultra
   'moon-stone': 2100, 'link-cable': 2100,
   'bicycle': 1000000,                // Cerulean (a Bike Shop do jogo, com o preço dela): cara de propósito; de graça com o vale (BIKE_VOUCHER_BADGE). Deixa as viagens no mapa mais rápidas
-  'safari-ball': 800,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
+  'safari-ball': 750,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
   'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
   ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),
   ...Object.fromEntries(Object.entries(MACHINE_PRICES).flatMap(([price, items]) => items.map((n) => [n, Number(price)]))),

@@ -315,6 +315,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   function act(side, att, def, name) {
     const other = side === 'me' ? 'foe' : 'me';
     const who = (b) => (b.isMe ? yours(b.mon) : foeName(b));
+    att.vol.flinched = false; // chegou a vez: pode recuar de novo
     if (att.vol.encore) name = att.vol.encore.name; // Encore: repete o último golpe
     const pre = beforeMove(att, data, Math.random, name);
     if (pre.slept) statusNote(att, `${who(att)} ${STATUS.slp.got}`); // Yawn
@@ -416,8 +417,9 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
         else drawField(false);
       }
       if (att.isMe && name === 'mimic' && !fx.failed) drawMe(); // o Mimic mostra o golpe copiado
-      if (fx.flinch) { // o alvo perde a carga do golpe da vez
+      if (fx.flinch) { // o alvo perde a carga do golpe da vez (e não recua de novo até a vez dele)
         def.cd.t = undefined;
+        def.vol.flinched = true;
         feedback(other, { text: t('battle.fx.flinched'), caused: true });
       }
       if (fx.status) {

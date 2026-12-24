@@ -191,7 +191,8 @@ const LOW_KICK_POWER = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100], [In
 // e respeita a imunidade de tipo. A carga do PP (5, como a do Hyper Beam) fica um pouco mais lenta
 const OHKO_MOVES = ['guillotine', 'horn-drill', 'fissure', 'sheer-cold'];
 // flinch (chance %, da 3ª geração; os dados não trazem): o alvo perde a carga do golpe da vez,
-// o "perder a vez" do tempo real. Fake Out: garantido, mas só no 1º golpe depois de entrar
+// o "perder a vez" do tempo real, e não recua de novo até chegar a vez dele. Fake Out: garantido,
+// mas só no 1º golpe depois de entrar
 const FLINCH_CHANCE = { bite: 30, stomp: 30, headbutt: 30, 'rolling-kick': 30, 'bone-club': 10, waterfall: 20, 'sky-attack': 30,
   'hyper-fang': 10, twister: 20, astonish: 30, snore: 30, 'fake-out': 100 };
 // errou: quem usa leva metade do dano que daria (no máximo metade dos PS do alvo)
@@ -717,7 +718,9 @@ function applyEffects(att, def, name, hit, data, maxHpAtt, hp, rng = Math.random
   // dano (prender, do Wrap e afins, não é extra)
   const targetUp = hp.def > 0 && !(def.vol?.sub > 0);
   const extraUp = targetUp && !(abilityOf(def) === 'shield-dust' && isDamaging(mv));
-  const flinchable = extraUp && abilityOf(def) !== 'inner-focus'; // Inner Focus: não recua
+  // Inner Focus: não recua; quem já recuou não recua de novo até a vez dele (vol.flinched, como o
+  // "uma vez por turno" do jogo: senão golpes rápidos com recuo travam o alvo)
+  const flinchable = extraUp && abilityOf(def) !== 'inner-focus' && !def.vol?.flinched;
   // golpe de Fogo descongela o alvo
   if (mv.type === 'fire' && hit.damage > 0 && def.mon.status?.id === 'frz') {
     def.mon.status = null;
