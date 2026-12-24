@@ -1189,8 +1189,19 @@ function giftMissing(g, player, data) {
 const giftReady = (g, player) => (!g.needs || player.bag[g.needs] > 0) && (!g.dex || player.dex.caught.length >= g.dex);
 // presentes da seção que o jogador ainda não ganhou (o inicial dele não vem de novo), prontos ou não
 const giftsAt = (sec, player) => GIFTS.filter((g) => g.sec === sec && g.id !== player.starter && !giftTaken(g, player));
-// os que já dá para receber (sem item ou espécies faltando)
-const giftsReady = (sec, player) => giftsAt(sec, player).filter((g) => giftReady(g, player));
+// os que um clique no Presente dá agora, na ordem da lista: um item recebido no mesmo clique já serve
+// para o próximo (a Chave do Elevador e a Lente Silph em Celadon). Pokémon contam sem olhar a vaga
+function giftsReady(sec, player) {
+  const bag = { ...player.bag };
+  const out = [];
+  for (const g of giftsAt(sec, player)) {
+    if (!giftReady(g, { ...player, bag })) continue;
+    if (g.uses) bag[g.needs]--;
+    if (g.item) bag[g.item] = (bag[g.item] ?? 0) + (g.qty ?? 1);
+    out.push(g);
+  }
+  return out;
+}
 // presentes que valem a ida: itens e espécies que ainda não estão na Pokédex. `ready`: só os que já
 // dá para receber (o piscar); sem ele, todos (o verde do lugar espera até ganhar)
 const newGifts = (sec, player, ready = true) => (ready ? giftsReady : giftsAt)(sec, player)

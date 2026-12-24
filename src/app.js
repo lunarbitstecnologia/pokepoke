@@ -1054,14 +1054,14 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // sem nenhum, o que falta para os pendentes. O que é o seu inicial (Bulbasaur em Cerulean, se
     // começou com ele) não vem
     const gifts = giftsAt(selected.sec, p);
-    const ready = gifts.filter((g) => giftReady(g, p));
+    const ready = giftsReady(selected.sec, p);
     const here = GIFTS.filter((g) => g.sec === selected.sec);
     const starterGift = here.find((g) => g.id === p.starter);
     $('area-gift').hidden = !here.length;
     $('area-gift').disabled = !open || !ready.length;
     $('area-gift').classList.toggle('is-due', open && newGifts(selected.sec, p).length > 0); // item ou espécie que falta na Pokédex, já pronto
     $('area-gift').title = ready.length ? ready.map((g) => giftName(g)).join(', ')
-      : gifts.length ? gifts.map((g) => `${giftName(g)}: ${giftMissing(g, p, data)}`).join(' · ')
+      : gifts.length ? gifts.map((g) => `${giftName(g)}: ${giftMissing(g, p, data)}`).join(' · ') // nenhum pronto: o que falta
         : starterGift && !p.gifts.some((id) => here.some((g) => g.id === id)) ? t('app.area.giftStarter', { name: data.pokemon[starterGift.id].display_name })
           : t('app.area.giftDone');
     // Troca: só habilita com alguém para dar (o pedido, não shiny, no time ou no PC) em alguma das
@@ -1141,11 +1141,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const p = withProgress(loadPlayer());
     // todos os prontos de uma vez, na ordem da lista: um item recebido aqui já serve para o próximo
     // (a Lift Key e o Silph Scope em Celadon). Sem vaga (time e PC cheios), o Pokémon que não coube
-    // fica para depois
+    // fica para depois, e os itens vêm mesmo assim
     const got = [];
     for (const g of giftsAt(sec, p)) {
-      if (!giftReady(g, p)) continue;
-      if (!g.item && !hasRoom(p)) break;
+      if (!giftReady(g, p) || (!g.item && !hasRoom(p))) continue;
       if (g.uses) p.bag[g.needs]--; // a Encomenda entregue, a dentadura devolvida, o fóssil revivido
       p.gifts.push(giftKey(g));
       if (g.item) { // item: vai para a mochila (sempre cabe)
@@ -1348,8 +1347,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // outros, mesmo sem aparecer mais na batalha) e os raros
     // (RARE_WILDS; os com `grass` ficam na lista da Grama). O lendário e os raros só aparecem com o treinador no nível deles (ver rollWild).
     // O Mew aparece em qualquer lugar: fica listado junto do Mewtwo, para estar em algum painel
-    // (presente que ainda pede item ou espécies: cinza, com o que falta na dica)
-    const lacks = (g) => (!giftTaken(g, player) && !giftReady(g, player) ? ` (${giftMissing(g, player, data)})` : null);
+    // (presente que ainda pede item ou espécies, e que o clique de agora não dá: cinza, com o que falta na dica)
+    const readyNow = giftsReady(sec, player);
+    const lacks = (g) => (!giftTaken(g, player) && !readyNow.includes(g) ? ` (${giftMissing(g, player, data)})` : null);
     const gifts = GIFTS.filter((g) => g.sec === sec)
       .map((g) => (g.item ? itemHtml(g.item, SPECIAL_METHODS.gift, giftTaken(g, player), lacks(g), g.qty)
         : monHtml(g.id, SPECIAL_METHODS.gift, lvText(g.level), '', g.id === starter ? t('app.mon.starterSuffix') : lacks(g))));
