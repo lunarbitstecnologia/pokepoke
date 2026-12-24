@@ -58,6 +58,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
   let intro = null;  // apresentação do treinador na tela: a batalha espera (timer para fechar)
   let paused = false; // botão de pausa: ninguém age e as cargas param (cada batalha começa rodando)
   let foeBags = new Map(); // remédios de cada treinador desta batalha (TRAINER_POTIONS): treinador → { item: qtd }
+  let foeWaits = new Map(); // s que faltam para cada treinador usar outro remédio (TRAINER_POTION_DELAY)
   const log = [];    // acontecimentos desta batalha (o mais novo primeiro); zera a cada batalha nova
   const locale = LANG === 'pt' ? 'pt-BR' : 'en-US'; // hora do registro e números
   const lv = (n) => t('battle.lv', { n }); // "Nv. 5"
@@ -136,6 +137,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     paused = false;
     foeBags = new Map((trainers ?? []).map((tr) => [tr,
       { ...(tr.role === 'gym' ? TRAINER_POTIONS.gym[tr.order - 1] : TRAINER_POTIONS[tr.role]) }]));
+    foeWaits = new Map();
     drawHeader();
 
     // palco com o cenário: o selvagem na plataforma de cima, o do jogador na de baixo; ao
@@ -599,11 +601,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
       } else {
         const back = turn(foe, dt);
         if (!back) continue;
-        if (foePotion(foe)) { // o treinador usou um remédio no lugar do golpe: o golpe fica para a próxima vez,
-          foe.cd.held = back; // com a carga mais curta (TRAINER_POTION_RECHARGE)
-          foe.cd.t = chargeOf(foe, slotMove(foe, back)) * TRAINER_POTION_RECHARGE;
-          continue;
-        }
         if (act('foe', foe, mine, back) === 'swap') return drawBars(); // Roar: o jogador trocou
       }
       if (foe.hp === 0) return defeat(me);
@@ -611,6 +608,7 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     }
     eatBerry(mine, 'me', dt);
     eatBerry(foe, 'foe', dt);
+    foePotion(foe, dt);
     healTick(me, dt);
     drawBars();
   }
@@ -937,19 +935,23 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     autoHeal(plan);
   }
 
-  // treinador com os PS do Pokémon dele abaixo de TRAINER_POTION_AT: usa o menor remédio que enche o
-  // que falta (sem nenhum que encha, o maior; empate entre os que enchem tudo: o Full Restore só com
-  // status). Gasta a vez do golpe. true se usou
-  function foePotion(foe) {
+  // treinador com os PS do Pokémon dele em TRAINER_POTION_AT ou menos: usa o menor remédio que enche
+  // o que falta (sem nenhum que encha, o maior; empate entre os que enchem tudo: o Full Restore só
+  // com status). À parte dos golpes, com TRAINER_POTION_DELAY entre um e outro (o 1º, na hora)
+  function foePotion(foe, dt) {
     const bag = foe.trainer && foeBags.get(foe.trainer);
-    if (!bag || foe.hp >= foe.stats.hp * TRAINER_POTION_AT) return false;
+    if (!bag) return;
+    const wait = Math.max(0, (foeWaits.get(foe.trainer) ?? 0) - dt);
+    foeWaits.set(foe.trainer, wait);
+    if (wait > 0 || foe.hp === 0 || foe.hp > foe.stats.hp * TRAINER_POTION_AT) return;
     const need = foe.stats.hp - foe.hp;
     const have = Object.keys(bag).filter((n) => bag[n] > 0)
       .sort((a, b) => POTIONS[a] - POTIONS[b] || (a === 'full-restore') - (b === 'full-restore'));
-    if (!have.length) return false;
+    if (!have.length) return;
     let item = have.find((n) => POTIONS[n] >= need) ?? have[have.length - 1];
     if (foe.mon.status && POTIONS[item] === Infinity && bag['full-restore'] > 0) item = 'full-restore';
     bag[item]--;
+    foeWaits.set(foe.trainer, TRAINER_POTION_DELAY);
     const before = foe.hp;
     foe.hp = Math.min(foe.stats.hp, foe.hp + POTIONS[item]);
     const cured = STATUS_CURES[item]?.includes(foe.mon.status?.id);
@@ -958,7 +960,6 @@ function setupBattle(data, { onWipe, onVictory, onElsewhere, onPause, trainers: 
     feedback('foe', { heal: foe.hp - before });
     note(t('battle.log.foeItem', { trainer: foe.trainer.name, item: data.items[item].display_name, name: logSpecies(foe.mon) }), 'item');
     if (cured) drawFoeInfo();
-    return true;
   }
 
   // fruta segurada (BERRY_HP_AT): come sozinho, sem gastar a vez. Oran e Sitrus com os PS abaixo do

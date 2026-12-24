@@ -346,12 +346,11 @@ const POTIONS = {                    // HP curado por cada Potion (Infinity = en
 };
 const REVIVES = { revive: 0.5, 'max-revive': 1 }; // fração do PS com que o Pokémon volta
 // remédios dos treinadores (ginásio, Liga e o secreto): um estoque por treinador, para o time todo.
-// Na vez do golpe, com os PS abaixo de TRAINER_POTION_AT, usa o menor que enche o que falta (sem
-// nenhum que encha, o maior) no lugar do golpe. O Full Restore cura o status junto
+// Com os PS do que luta em TRAINER_POTION_AT ou menos, usa o menor que enche o que falta (sem nenhum
+// que encha, o maior). À parte dos golpes (não gasta a vez nem mexe na carga), com
+// TRAINER_POTION_DELAY s entre um remédio e outro (o 1º, na hora). O Full Restore cura o status junto
 const TRAINER_POTION_AT = 0.5;
-// depois do remédio, o golpe que ficou para depois carrega só esta fração do tempo dele (assim o
-// próximo golpe, ou o próximo remédio, vem mais rápido)
-const TRAINER_POTION_RECHARGE = 0.5;
+const TRAINER_POTION_DELAY = 3;
 const TRAINER_POTIONS = {
   gym: [                             // pela ordem dos ginásios (Brock … Giovanni)
     { potion: 3 }, { potion: 2, 'super-potion': 1 }, { 'super-potion': 3 }, { 'super-potion': 4 },
