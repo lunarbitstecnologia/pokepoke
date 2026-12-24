@@ -489,6 +489,12 @@ img, .walker { image-rendering: pixelated; }
 @keyframes picon { 50% { background-position: 0 -32px; } }
 @media (prefers-reduced-motion: reduce) { .picon, .player { animation: none; } }
 .mon-item { grid-row: 1 / span 2; justify-self: center; image-rendering: pixelated; } /* item de presente, no lugar do ícone do Pokémon */
+/* entrega: o item entregue → o que vem, no lugar do ícone (a coluna cresce para os dois) */
+.mon.deal { grid-template-columns: auto 1fr; }
+.mon-deal { grid-row: 1 / span 2; display: flex; align-items: center; gap: 1px; }
+.mon-deal img { image-rendering: pixelated; }
+.mon-deal .picon { grid-row: auto; }
+.deal-arrow { font-size: 10px; color: var(--muted); }
 .mon-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mon-info { font-size: 11px; color: var(--muted); }
 .mon.off { opacity: .45; filter: grayscale(1); }

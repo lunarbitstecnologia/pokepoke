@@ -34,7 +34,13 @@ const METHODS = {
 };
 const SPECIAL_METHODS = {
   gift: t('app.special.gift'), shop: t('app.special.shop'), 'npc-trade': t('app.special.trade'), rare: t('app.special.rare'),
+  delivery: t('app.special.delivery'),
 };
+// nome do presente: o item (com a quantidade; o do Oak, com a Pokédex antes) ou o Pokémon com o nível
+const giftName = (g, data) => (g.item ? `${g.pokedex ? `${t('html.menu.dex')}, ` : ''}${data.items[g.item].display_name}${g.qty > 1 ? ` ×${g.qty}` : ''}`
+  : `${data.pokemon[g.id].display_name} ${lvText(g.level)}`);
+// entrega (presente que gasta um item, `uses`): "Encomenda do Oak → Pokédex, Poké Bola ×5"
+const deliveryName = (g, data) => `${data.items[g.needs].display_name} → ${giftName(g, data)}`;
 // versões (Red/Blue/Yellow) na dica da chance de cada selvagem
 const VERSION_TAGS = { red: 'R', blue: 'B', yellow: 'Y' };
 const LEADER_ROLES = { gym: t('app.role.gym'), elite_four: t('app.role.elite_four'), champion: t('app.role.champion') };
@@ -1060,8 +1066,9 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-gift').hidden = !here.length;
     $('area-gift').disabled = !open || !ready.length;
     $('area-gift').classList.toggle('is-due', open && newGifts(selected.sec, p).length > 0); // item ou espécie que falta na Pokédex, já pronto
-    $('area-gift').title = ready.length ? ready.map((g) => giftName(g)).join(', ')
-      : gifts.length ? gifts.map((g) => `${giftName(g)}: ${giftMissing(g, p, data)}`).join(' · ') // nenhum pronto: o que falta
+    $('area-gift').title = ready.length ? ready.map((g) => (g.uses // entrega: o que se entrega e o que vem
+      ? t('app.area.giftDeliver', { item: data.items[g.needs].display_name, got: giftName(g, data) }) : giftName(g, data))).join(' · ')
+      : gifts.length ? gifts.map((g) => `${giftName(g, data)}: ${giftMissing(g, p, data)}`).join(' · ') // nenhum pronto: o que falta
         : starterGift && !p.gifts.some((id) => here.some((g) => g.id === id)) ? t('app.area.giftStarter', { name: data.pokemon[starterGift.id].display_name })
           : t('app.area.giftDone');
     // Troca: só habilita com alguém para dar (o pedido, não shiny, no time ou no PC) em alguma das
@@ -1143,25 +1150,28 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // (a Lift Key e o Silph Scope em Celadon). Sem vaga (time e PC cheios), o Pokémon que não coube
     // fica para depois, e os itens vêm mesmo assim
     const got = [];
+    const delivered = []; // entregas: "Entregou o Fóssil Hélice: ganhou Omanyte Nv. 30!", cada uma à parte
     for (const g of giftsAt(sec, p)) {
       if (!giftReady(g, p) || (!g.item && !hasRoom(p))) continue;
       if (g.uses) p.bag[g.needs]--; // a Encomenda entregue, a dentadura devolvida, o fóssil revivido
       p.gifts.push(giftKey(g));
-      if (g.item) { // item: vai para a mochila (sempre cabe)
-        addItem(p.bag, g.item, g.qty ?? 1, data);
-        got.push(giftName(g));
-        continue;
+      let name = giftName(g, data);
+      if (g.item) addItem(p.bag, g.item, g.qty ?? 1, data); // item: vai para a mochila (sempre cabe)
+      else {
+        const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), met: { how: 'gift', sec }, gift: true, ball: GIVEN_BALL };
+        const toParty = p.party.length < PARTY_SIZE;
+        (toParty ? p.party : p.pc).push(mon);
+        markCaught(p.dex, mon);
+        name += `${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`;
       }
-      const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), met: { how: 'gift', sec }, gift: true, ball: GIVEN_BALL };
-      const toParty = p.party.length < PARTY_SIZE;
-      (toParty ? p.party : p.pc).push(mon);
-      markCaught(p.dex, mon);
-      got.push(`${data.pokemon[g.id].display_name} ${lvText(g.level)}${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`);
+      if (g.uses) delivered.push(t('app.toast.delivered', { item: data.items[g.needs].display_name, got: name }));
+      else got.push(name);
     }
-    if (!got.length) return toast(t('app.toast.pcFullGift', { max: PC_MAX }), 'bad');
+    if (!got.length && !delivered.length) return toast(t('app.toast.pcFullGift', { max: PC_MAX }), 'bad');
     savePlayer(p);
     playCry(CAUGHT_SOUND);
-    toast(t('app.toast.gotGift', { list: got.join(', ') }) + (giftsReady(sec, p).length ? t('app.toast.giftRestPcFull') : ''), 'good');
+    toast([got.length ? t('app.toast.gotGift', { list: got.join(', ') }) : '', ...delivered].filter(Boolean).join(' ')
+      + (giftsReady(sec, p).length ? t('app.toast.giftRestPcFull') : ''), 'good');
     refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
     drawLeaders(); // o lugar para de piscar (ou fica verde)
   });
@@ -1255,9 +1265,20 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       <span class="mon-name">${label}${has ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.item.owned')}" width="12" height="12">` : ''}</span>
       <span class="mon-info"><span class="nw">${line1}</span></span></li>`;
   };
-  // nome do presente: o item (com a quantidade; o do Oak, com a Pokédex antes) ou o Pokémon com o nível
-  const giftName = (g) => (g.item ? `${g.pokedex ? `${t('html.menu.dex')}, ` : ''}${data.items[g.item].display_name}${g.qty > 1 ? ` ×${g.qty}` : ''}`
-    : `${data.pokemon[g.id].display_name} ${lvText(g.level)}`);
+  // entrega (presente que gasta um item): o ícone do item entregue → o do que vem. O nome é o que vem
+  // e a linha de baixo, o que se entrega; a dica tem os dois ("Fóssil Hélice → Omanyte Nv. 30")
+  const deliveryHtml = (g, has, missing) => {
+    const from = data.items[g.needs];
+    const to = g.item ? `<img src="${data.items[g.item].image}" alt="" width="24" height="24">`
+      : `<span class="picon" style="background-image:url(${data.pokemon[g.id].images.icon})"></span>`;
+    const done = g.item ? has : caughtIds.has(g.id); // item: já ganhou; Pokémon: já na Pokédex
+    const doneTip = g.item ? t('app.item.ownedSuffix') : t('app.mon.caughtSuffix');
+    return `<li class="mon deal${missing ? ' off' : ''}" title="${deliveryName(g, data)}${done ? doneTip : ''}${missing ?? ''}">
+      <span class="mon-deal"><img src="${from.image}" alt="" width="24" height="24"><span class="deal-arrow" aria-hidden="true">→</span>${to}</span>
+      <span class="mon-name">${g.item ? giftName(g, data) : data.pokemon[g.id].display_name}${done
+        ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t(g.item ? 'app.item.owned' : 'app.mon.caught')}" width="12" height="12">` : ''}</span>
+      <span class="mon-info"><span class="nw">${SPECIAL_METHODS.delivery}: ${from.display_name}</span></span></li>`;
+  };
 
   const leaderHtml = (base) => {
     const player = withProgress(loadPlayer());
@@ -1351,7 +1372,7 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     const readyNow = giftsReady(sec, player);
     const lacks = (g) => (!giftTaken(g, player) && !readyNow.includes(g) ? ` (${giftMissing(g, player, data)})` : null);
     const gifts = GIFTS.filter((g) => g.sec === sec)
-      .map((g) => (g.item ? itemHtml(g.item, SPECIAL_METHODS.gift, giftTaken(g, player), lacks(g), g.qty)
+      .map((g) => (g.uses ? deliveryHtml(g, giftTaken(g, player), lacks(g)) : g.item ? itemHtml(g.item, SPECIAL_METHODS.gift, giftTaken(g, player), lacks(g), g.qty)
         : monHtml(g.id, SPECIAL_METHODS.gift, lvText(g.level), '', g.id === starter ? t('app.mon.starterSuffix') : lacks(g))));
     const sold = (SHOP_MONS[sec] || []).map((m) => monHtml(m.id, SPECIAL_METHODS.shop, lvText(m.level)));
     const trades = TRADES.filter((tr) => tr.sec === sec)
@@ -2143,7 +2164,10 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
       : shops.map((sec) => data.kanto.sections[sec].name).join(', ');
     // o Rare Candy é vendido (Índigo) e também cai dos selvagens: mostra os dois
     const gift = it && GIFTS.find((g) => g.item === bagSel && !g.qty); // itens de presente (itens-chave e MOs; as Poké Balls do Oak, não: são da loja)
+    // item que se entrega num presente (Encomenda, Dentadura, fósseis): onde e o que vem; depois de entregue, "Entregue em"
+    const deal = it && GIFTS.find((g) => g.uses && g.needs === bagSel);
     const where = (gift ? `<p class="muted"><strong>${t('app.bag.whereGift')}</strong> ${data.kanto.sections[gift.sec].name}</p>` : '')
+      + (deal ? `<p class="muted"><strong>${t(giftTaken(deal, player) ? 'app.bag.deliveredAt' : 'app.bag.deliverAt')}</strong> ${data.kanto.sections[deal.sec].name} → ${giftName(deal, data)}</p>` : '')
       + (shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
       : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>` : '')
       + (bagSel === RARE_CANDY ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.droppedRare')}</p>` : '');

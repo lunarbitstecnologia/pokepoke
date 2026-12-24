@@ -90,7 +90,9 @@ O save fica no `localStorage` do navegador.
 - **Presente:** itens-chave, MOs, varas, Tênis de Corrida e Pokémon (`GIFTS`). Uma vez cada, e um
   clique dá todos os que estão prontos (um item recebido já serve para o próximo do mesmo lugar).
   Presente que pede item (`needs`, alguns se gastam: `uses`) ou espécies na Pokédex (`dex`) fica
-  cinza nos Especiais e o botão diz o que falta. O presente que é o inicial do jogador não vem.
+  cinza nos Especiais e o botão diz o que falta. O que gasta um item é uma **entrega**: o card mostra
+  o item entregue → o que vem, e a dica, o aviso e o detalhe do item na Mochila ("Entregue em")
+  dizem a troca. O presente que é o inicial do jogador não vem.
 - **Troca:** só habilita com o Pokémon pedido no time ou no PC, que não seja shiny nem recebido
   (presente ou troca, campo `gift`). Cada troca, uma vez (`player.trades`).
 - **Loja:** fecha o painel e abre a tela da loja. Batalhar, Surfar/Pescar, desafiar líder e Liga
