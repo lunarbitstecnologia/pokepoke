@@ -43,13 +43,14 @@ STONE_EFFECTS = {
 }
 EXTRA_ITEMS = {"rare-candy", "cheri-berry", "pecha-berry", "lum-berry", "bicycle"}  # mochila, drops e a Bicicleta (loja)
 OTHER_EFFECTS = {"bicycle": "Travel across the map faster.", "safari-ball": "Tries to catch a wild Pokémon. Success rate is 1.75×."}
-# frutas: só caem dos selvagens e se usam pela mochila (ninguém segura item)
+# frutas: só caem dos selvagens; o Pokémon que segura come sozinho na batalha
 BERRY_EFFECTS = {
-    "oran-berry": "Restores 10 HP.", "sitrus-berry": "Restores 30 HP.", "cheri-berry": "Cures paralysis.",
-    "chesto-berry": "Cures sleep.", "pecha-berry": "Cures poison.", "rawst-berry": "Cures a burn.",
-    "aspear-berry": "Cures freezing.", "lum-berry": "Cures any status ailment.",
+    "oran-berry": "Held: restores 10 HP when HP falls below half.", "sitrus-berry": "Held: restores 30 HP when HP falls below half.",
+    "cheri-berry": "Held: cures paralysis.", "chesto-berry": "Held: cures sleep.",
+    "pecha-berry": "Held: cures poison.", "rawst-berry": "Held: cures a burn.",
+    "aspear-berry": "Held: cures freezing.", "lum-berry": "Held: cures any status ailment.",
 }
-BERRY_DESCRIPTION = "A fruit dropped by wild Pokémon. It can only be used from the Bag."
+BERRY_DESCRIPTION = "A fruit dropped by wild Pokémon. A Pokémon holding it eats it by itself in battle."
 STAT_KEYS = {"hp": "hp", "attack": "atk", "defense": "def",
              "special-attack": "spa", "special-defense": "spd", "speed": "spe"}
 

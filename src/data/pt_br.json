@@ -1754,28 +1754,28 @@
   },
   "chesto-berry": {
    "display_name": "Fruta Chesto",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
-   "effect": "Cura o sono."
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha.",
+   "effect": "Segurada: cura o sono."
   },
   "rawst-berry": {
    "display_name": "Fruta Rawst",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
-   "effect": "Cura a queimadura."
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha.",
+   "effect": "Segurada: cura a queimadura."
   },
   "aspear-berry": {
    "display_name": "Fruta Aspear",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
-   "effect": "Cura o congelamento."
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha.",
+   "effect": "Segurada: cura o congelamento."
   },
   "oran-berry": {
    "display_name": "Fruta Oran",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
-   "effect": "Restaura 10 PS."
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha.",
+   "effect": "Segurada: restaura 10 PS quando os PS ficam abaixo da metade."
   },
   "sitrus-berry": {
    "display_name": "Fruta Sitrus",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila.",
-   "effect": "Restaura 30 PS."
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha.",
+   "effect": "Segurada: restaura 30 PS quando os PS ficam abaixo da metade."
   },
   "silver-powder": {
    "display_name": "Pó Prateado",
@@ -1879,18 +1879,18 @@
   },
   "cheri-berry": {
    "display_name": "Fruta Cheri",
-   "effect": "Cura a paralisia.",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila."
+   "effect": "Segurada: cura a paralisia.",
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha."
   },
   "pecha-berry": {
    "display_name": "Fruta Pecha",
-   "effect": "Cura o envenenamento.",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila."
+   "effect": "Segurada: cura o envenenamento.",
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha."
   },
   "lum-berry": {
    "display_name": "Fruta Lum",
-   "effect": "Cura qualquer problema de status.",
-   "description": "Uma fruta deixada por Pokémon selvagens. Só dá para usar pela mochila."
+   "effect": "Segurada: cura qualquer problema de status.",
+   "description": "Uma fruta deixada por Pokémon selvagens. Quem a segura come sozinho na batalha."
   },
   "running-shoes": {
    "display_name": "Tênis de Corrida",

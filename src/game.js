@@ -18,8 +18,8 @@ const itemCharge = (trainerLv) => byTrainerLv(ITEM_CHARGE_START, ITEM_CHARGE_END
 const swapDelay = (trainerLv) => byTrainerLv(SWAP_DELAY_START, SWAP_DELAY_END, trainerLv);
 // espera (s) para poder sair da batalha de selvagens (botão do Mapa), pelo nível do treinador
 const leaveDelay = (trainerLv) => byTrainerLv(LEAVE_DELAY_START, LEAVE_DELAY_END, trainerLv);
-// item de segurar (Ovo da Sorte, itens de tipo)?
-const isHoldItem = (name) => name === LUCKY_EGG || !!TYPE_ITEMS[name] || !!SPECIES_ITEMS[name] || name === FOCUS_BAND;
+// item de segurar (Ovo da Sorte, itens de tipo, frutas)?
+const isHoldItem = (name) => name === LUCKY_EGG || !!TYPE_ITEMS[name] || !!SPECIES_ITEMS[name] || name === FOCUS_BAND || isBerry(name);
 // o item que vale na batalha (o Knock Off derruba até o fim dela)
 const heldItem = (b) => (b.vol?.knockedOff ? null : b.mon.held ?? null);
 // item de uma espécie só que serve para este lutador (o Transform desliga)
@@ -1424,6 +1424,7 @@ function holdItem(mon, name, bag, data) {
   if (old && !addItem(bag, old, 1, data)) return { full: old };
   bag[name]--;
   mon.held = name;
+  delete mon.ate; // a fruta comida não volta mais: ele segura outra coisa
   return { old };
 }
 // tira o item que o Pokémon segura e põe na mochila (devolve qual era, ou null)
