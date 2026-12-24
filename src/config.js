@@ -17,7 +17,7 @@ const TOWN_LEVELS = {
   MAPSEC_INDIGO_PLATEAU: 50,
 };
 const LEAGUE_LEVEL = 55;             // nível do treinador (e as 8 insígnias) para a Elite 4
-const REMATCH_LEVEL_BONUS = 12;      // revanche da Liga (depois do título): os mesmos times, +12 níveis e todos shiny
+const REMATCH_LEVEL_BONUS = 29;      // revanche da Liga (depois do título): os mesmos times, +29 níveis (todos no Nv. 80 ou mais) e todos shiny
 // segredo, depois de vencer a revanche da Liga: a silhueta do Red nas montanhas do canto de cima à
 // esquerda do mapa (SECRET_CELL). O jogador voa até lá e batalha com ele: nome "?", o time dele acima
 // do nível máximo (SECRET_LEVEL) e todo shiny, numa caverna (como o Mt. Silver)
