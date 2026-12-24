@@ -225,6 +225,8 @@ Object.assign(I18N.pt, {
   'game.lock.beat': 'vença {name}',
   'game.lock.and': ' e ',
   'game.lock.hm': 'tenha a {item}',
+  'game.lock.item': 'tenha o item {item}',
+  'game.lock.dex': 'tenha {n} espécies na Pokédex',
 });
 Object.assign(I18N.en, {
   'game.special.belly-drum': "pays half HP, maxes Atk",
@@ -445,4 +447,6 @@ Object.assign(I18N.en, {
   'game.lock.beat': 'defeat {name}',
   'game.lock.and': ' and ',
   'game.lock.hm': 'have {item}',
+  'game.lock.item': 'have the {item}',
+  'game.lock.dex': 'have {n} species in the Pokédex',
 });

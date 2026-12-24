@@ -26,7 +26,7 @@ const SECRET_SEC = 'MAPSEC_INDIGO_PLATEAU'; // seção da batalha (música e lim
 const SECRET_TRAINER = 'red';
 const SECRET_TEAM = [25, 131, 143, 3, 6, 9]; // Pikachu, Lapras, Snorlax, Venusaur, Charizard, Blastoise
 const SECRET_LEVEL = 120; // passa do MAX_LEVEL: o time do jogador nunca chega lá (e o OHKO não pega nele)
-const SECRET_HM = 'hm02'; // nas montanhas só se chega voando: a MO02 Voar entra nas MOs da jornada (PROGRESS_HMS)
+const SECRET_HM = 'hm02'; // nas montanhas só se chega voando: precisa da MO02 Voar (presente da Rota 16)
 // rotas, cavernas e afins abrem junto com a cidade de onde se parte para elas
 const OPENS_WITH = {
   MAPSEC_ROUTE_2: 'MAPSEC_VIRIDIAN_CITY', MAPSEC_ROUTE_22: 'MAPSEC_VIRIDIAN_CITY',
@@ -261,32 +261,70 @@ const RARE_WILDS = [
 
 // --- presentes e trocas --------------------------------------------------------------------
 
-// a Bicicleta sai de graça depois desta insígnia, a do ginásio de Vermilion (no jogo, o vale do
-// Fã-Clube de Vermilion troca por ela na loja de Cerulean)
-const BIKE_VOUCHER_BADGE = 3;
+// a Bicicleta sai de graça na loja de Cerulean com o vale do Fã-Clube de Vermilion (um presente)
+const BIKE_VOUCHER = 'bike-voucher';
 const BIKE_VOUCHER_PRICE = 0;
 
-// presentes do jogo: ganhos no botão Presente do lugar (uma vez cada). Os iniciais não escolhidos
-// vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só)
+// presentes do jogo: ganhos no botão Presente do lugar (uma vez cada; todos os prontos de uma vez,
+// na ordem da lista). Pokémon (`id`, `level`) ou item (`item`, `qty`, padrão 1). Os iniciais não
+// escolhidos vêm como no Yellow; Hitmonlee e Hitmonchan, e os três fósseis, todos (no jogo, um só).
+// Os itens-chave e as MOs vêm como no FRLG, e liberam lugares (KEY_GATES), líderes (GYM_KEYS), lojas
+// e outros presentes. `needs`: item que precisa ter na mochila (`uses`: e que se gasta ao receber);
+// `dex`: espécies na Pokédex; `key`: como fica registrado em player.gifts (padrão: o item ou o id)
 const GIFTS = [
+  { sec: 'MAPSEC_VIRIDIAN_CITY', item: 'parcel' },       // a Encomenda do Oak, do vendedor da loja
+  { sec: 'MAPSEC_PALLET_TOWN', item: 'poke-ball', qty: 5, needs: 'parcel', uses: true, key: 'parcel-delivered' }, // entregue ao Oak (abre a loja de Viridian)
+  { sec: 'MAPSEC_ROUTE_2', item: 'hm05', dex: 10 },     // MO05 Flash, do ajudante do Oak
+  { sec: 'MAPSEC_PEWTER_CITY', item: 'running-shoes' },  // do ajudante do Oak (lá, depois do Brock; aqui, sem a insígnia)
+  { sec: 'MAPSEC_PEWTER_CITY', item: 'old-amber' },      // do Museu
+  { sec: 'MAPSEC_MT_MOON', item: 'dome-fossil' },
+  { sec: 'MAPSEC_MT_MOON', item: 'helix-fossil' },
   { sec: 'MAPSEC_CERULEAN_CITY', id: 1, level: 10 },
   { sec: 'MAPSEC_ROUTE_24', id: 4, level: 10 },
+  { sec: 'MAPSEC_ROUTE_25', item: 'ss-ticket' },         // do Bill
   { sec: 'MAPSEC_VERMILION_CITY', id: 7, level: 10 },
+  { sec: 'MAPSEC_VERMILION_CITY', item: 'old-rod' },
+  { sec: 'MAPSEC_VERMILION_CITY', item: 'bike-voucher' }, // do Fã-Clube: a Bicicleta de graça em Cerulean
+  { sec: 'MAPSEC_VERMILION_CITY', item: 'hm01', needs: 'ss-ticket' }, // MO01 Corte, do capitão do S.S. Anne
   { sec: 'MAPSEC_ROUTE_4', id: 129, level: 5 },          // Magikarp (no jogo, o vendedor do Centro da Rota 4: ₽ 500)
   { sec: 'MAPSEC_CELADON_CITY', id: 133, level: 25 },    // Eevee
-  { sec: 'MAPSEC_SAFFRON_CITY', id: 131, level: 15 },    // Lapras (Silph Co.)
+  { sec: 'MAPSEC_CELADON_CITY', item: 'coin-case' },     // do restaurante: os Pokémon do Game Corner na loja
+  { sec: 'MAPSEC_CELADON_CITY', item: 'tea' },           // da Mansão: abre Saffron
+  { sec: 'MAPSEC_CELADON_CITY', item: 'lift-key' },      // Esconderijo Rocket: o elevador até o Giovanni
+  { sec: 'MAPSEC_CELADON_CITY', item: 'silph-scope', needs: 'lift-key' }, // do Giovanni: abre a Torre Pokémon
+  { sec: 'MAPSEC_POKEMON_TOWER', item: 'poke-flute' },   // do Sr. Fuji: acorda o Snorlax
+  { sec: 'MAPSEC_ROUTE_12', item: 'super-rod' },
+  { sec: 'MAPSEC_ROUTE_16', item: 'hm02' },              // MO02 Voar, da casa escondida
+  { sec: 'MAPSEC_KANTO_SAFARI_ZONE', item: 'gold-teeth' }, // a dentadura perdida do guarda
+  { sec: 'MAPSEC_KANTO_SAFARI_ZONE', item: 'hm03' },     // MO03 Surfar, da Casa Secreta
+  { sec: 'MAPSEC_FUCHSIA_CITY', item: 'good-rod' },
+  { sec: 'MAPSEC_FUCHSIA_CITY', item: 'hm04', needs: 'gold-teeth', uses: true }, // MO04 Força, do guarda da Safári
+  { sec: 'MAPSEC_SAFFRON_CITY', item: 'card-key' },      // Silph Co.: a Sabrina e o Lapras
+  { sec: 'MAPSEC_SAFFRON_CITY', id: 131, level: 15, needs: 'card-key' }, // Lapras (Silph Co.)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 106, level: 30 },    // Hitmonlee (Dojo)
   { sec: 'MAPSEC_SAFFRON_CITY', id: 107, level: 30 },    // Hitmonchan (Dojo)
-  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 138, level: 30 }, // fósseis, revividos no laboratório
-  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 140, level: 30 },
-  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30 },
-  // itens-chave, como no FRLG: os Tênis de Corrida do ajudante do Oak em Pewter (lá, depois do Brock;
-  // aqui, sem precisar da insígnia) e as varas dos pescadores de Vermilion, Fuchsia e da Rota 12
-  { sec: 'MAPSEC_PEWTER_CITY', item: 'running-shoes' },
-  { sec: 'MAPSEC_VERMILION_CITY', item: 'old-rod' },
-  { sec: 'MAPSEC_FUCHSIA_CITY', item: 'good-rod' },
-  { sec: 'MAPSEC_ROUTE_12', item: 'super-rod' },
+  { sec: 'MAPSEC_POKEMON_MANSION', item: 'secret-key' }, // abre o ginásio do Blaine
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 138, level: 30, needs: 'helix-fossil', uses: true }, // fósseis, revividos no laboratório
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 140, level: 30, needs: 'dome-fossil', uses: true },
+  { sec: 'MAPSEC_CINNABAR_ISLAND', id: 142, level: 30, needs: 'old-amber', uses: true },
 ];
+// item-chave → seções que só abrem com ele na mochila (além de nível, insígnia e MO). Poké Flute: o
+// Snorlax das Rotas 12 e 16 e tudo depois dele até Fuchsia; Bicicleta: a Ciclovia (Rota 17)
+const KEY_GATES = {
+  'silph-scope': ['MAPSEC_POKEMON_TOWER'],
+  'poke-flute': ['MAPSEC_ROUTE_12', 'MAPSEC_ROUTE_13', 'MAPSEC_ROUTE_14', 'MAPSEC_ROUTE_15', 'MAPSEC_ROUTE_16',
+    'MAPSEC_ROUTE_17', 'MAPSEC_ROUTE_18', 'MAPSEC_FUCHSIA_CITY', 'MAPSEC_KANTO_SAFARI_ZONE'],
+  tea: ['MAPSEC_SAFFRON_CITY'],
+  bicycle: ['MAPSEC_ROUTE_17'],
+};
+// insígnia nº → item para desafiar o líder: a árvore na porta do Lt. Surge (Corte), os Rockets na do
+// ginásio de Saffron (Card Key) e a porta trancada do de Cinnabar (Secret Key)
+const GYM_KEYS = { 3: 'hm01', 6: 'card-key', 7: 'secret-key' };
+// a loja de Viridian só abre depois de entregar a Encomenda ao Oak (o presente de Pallet)
+const PARCEL_SHOP = 'MAPSEC_VIRIDIAN_CITY';
+const PARCEL_DELIVERED = 'parcel-delivered';
+// os Pokémon à venda (SHOP_MONS, os prêmios do Game Corner) só com o Coin Case na mochila
+const COIN_CASE = 'coin-case';
 // trocas: só as das espécies que não dá para pegar de outro jeito. `give` sai do time, `get` entra
 // no lugar dele, com o mesmo nível e o apelido do NPC
 const TRADES = [
@@ -324,19 +362,19 @@ const MACHINE_PRICES = {
   3000: ['hm01', 'hm02', 'hm03', 'hm04', 'hm05', 'hm06', 'hm07', 'hm08'],
 };
 // onde cada uma é vendida: as fracas cedo, as fortes no fim; de preferência na cidade do tipo. As MOs
-// onde se ganham no FRLG: Corte em Vermilion (S.S. Anne), Flash em Viridian (Rota 2), Força e Surfar
-// em Fuchsia (Safari), Voar em Celadon (Rota 16); as das Ilhas Sevii, em Vermilion e no Índigo
+// 01 a 05 não são vendidas: são presentes (GIFTS), onde se ganham no FRLG; as das Ilhas Sevii, em
+// Vermilion e no Índigo
 // (Rocha em Pewter, Água em Cerulean, Elétrico em Vermilion, Fantasma em Lavender, Planta em
 // Celadon, Veneno em Fuchsia, Psíquico em Saffron, Fogo em Cinnabar; as mais fortes no Índigo)
 const MACHINE_SHOPS = {
-  MAPSEC_VIRIDIAN_CITY: ['hm05', 'tm10', 'tm17', 'tm45'],
+  MAPSEC_VIRIDIAN_CITY: ['tm10', 'tm17', 'tm45'],
   MAPSEC_PEWTER_CITY: ['tm37', 'tm39', 'tm40'],
   MAPSEC_CERULEAN_CITY: ['tm03', 'tm18', 'tm46'],
-  MAPSEC_VERMILION_CITY: ['hm01', 'hm06', 'tm28', 'tm32', 'tm34'],
+  MAPSEC_VERMILION_CITY: ['hm06', 'tm28', 'tm32', 'tm34'],
   MAPSEC_LAVENDER_TOWN: ['tm12', 'tm20', 'tm21', 'tm27', 'tm30', 'tm41', 'tm49'],
-  MAPSEC_CELADON_CITY: ['hm02', 'tm05', 'tm07', 'tm09', 'tm11', 'tm13', 'tm16', 'tm19', 'tm24', 'tm33', 'tm42',
+  MAPSEC_CELADON_CITY: ['tm05', 'tm07', 'tm09', 'tm11', 'tm13', 'tm16', 'tm19', 'tm24', 'tm33', 'tm42',
     'tm43', 'tm44'],
-  MAPSEC_FUCHSIA_CITY: ['hm03', 'hm04', 'tm06', 'tm23', 'tm31', 'tm36', 'tm47'],
+  MAPSEC_FUCHSIA_CITY: ['tm06', 'tm23', 'tm31', 'tm36', 'tm47'],
   MAPSEC_SAFFRON_CITY: ['tm01', 'tm02', 'tm04', 'tm08', 'tm29', 'tm48'],
   MAPSEC_CINNABAR_ISLAND: ['tm35', 'tm38', 'tm50'],
   MAPSEC_INDIGO_PLATEAU: ['hm07', 'hm08', 'tm14', 'tm15', 'tm22', 'tm25', 'tm26'],
@@ -447,7 +485,7 @@ const SHOP_PRICES = {                // sem preço no items.json (ou com outro p
   // pedras de evolução e o Link Cable: mais caros que no jogo (₽ 2.100), para evoluir com eles pesar no bolso
   'fire-stone': 5000, 'thunder-stone': 5000, 'water-stone': 5000, 'leaf-stone': 5000, 'moon-stone': 5000,
   'link-cable': 5000,
-  'bicycle': 1000000,                // Cerulean (a Bike Shop do jogo, com o preço dela): cara de propósito; de graça com o vale (BIKE_VOUCHER_BADGE). Deixa as viagens no mapa mais rápidas
+  'bicycle': 1000000,                // Cerulean (a Bike Shop do jogo, com o preço dela): cara de propósito; de graça com o vale (BIKE_VOUCHER). Deixa as viagens no mapa mais rápidas
   'safari-ball': 750,                // vendida em Fuchsia (Safari Zone); vale em qualquer lugar, 1,75× (entre a Great e a Ultra)
   'lucky-egg': 50000,                // Celadon (loja de departamentos), com os itens de tipo e as vitaminas
   ...Object.fromEntries(Object.keys(TYPE_ITEMS).map((n) => [n, 10000])),

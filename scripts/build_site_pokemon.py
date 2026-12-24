@@ -51,6 +51,38 @@ BERRY_EFFECTS = {
     "aspear-berry": "Held: cures freezing.", "lum-berry": "Held: cures any status ailment.",
 }
 BERRY_DESCRIPTION = "A fruit dropped by wild Pokémon. The Pokémon holding it eats from the Bag by itself in battle, while there are any left."
+# itens-chave da jornada (presentes que liberam lugares, líderes, lojas e outros presentes; ver GIFTS
+# no config.js): nome, efeito aqui e descrição
+KEY_ITEMS = {
+    "parcel": ("Oak's Parcel", "Deliver it to Prof. Oak in Pallet Town: the Viridian City shop opens and Oak gives you 5 Poké Balls.",
+        "A parcel for Prof. Oak, given by the Viridian City shop clerk."),
+    "old-amber": ("Old Amber", "Revived into an Aerodactyl at Cinnabar Island.",
+        "A piece of amber that contains the genes of an ancient Pokémon."),
+    "dome-fossil": ("Dome Fossil", "Revived into a Kabuto at Cinnabar Island.",
+        "A piece of an ancient Pokémon that lived in the sea."),
+    "helix-fossil": ("Helix Fossil", "Revived into an Omanyte at Cinnabar Island.",
+        "A piece of an ancient Pokémon that lived in the sea."),
+    "ss-ticket": ("S.S. Ticket", "Lets you board the S.S. Anne in Vermilion City, where the captain gives you HM01.",
+        "The ticket for the ship S.S. Anne, given by Bill."),
+    "bike-voucher": ("Bike Voucher", "Get a Bicycle for free at the Cerulean City shop.",
+        "A voucher from the Pokémon Fan Club chairman, good for one Bicycle."),
+    "coin-case": ("Coin Case", "Lets you buy the Game Corner Pokémon at the Celadon City shop.",
+        "A case for holding the coins of the Celadon Game Corner."),
+    "tea": ("Tea", "Give it to the thirsty gate guards: Saffron City opens.",
+        "A thermos of hot tea from an old lady in the Celadon Mansion."),
+    "lift-key": ("Lift Key", "Opens the Rocket Hideout elevator, the way to Giovanni and the Silph Scope.",
+        "An elevator key, dropped by a Team Rocket member."),
+    "silph-scope": ("Silph Scope", "Reveals the ghosts: the Pokémon Tower opens.",
+        "A scope made by Silph Co. that makes unseeable Pokémon visible."),
+    "poke-flute": ("Poké Flute", "Wakes up the sleeping Snorlax: Routes 12 to 18, Fuchsia City and the Safari Zone open.",
+        "A flute that plays a melody to wake sleeping Pokémon, given by Mr. Fuji."),
+    "gold-teeth": ("Gold Teeth", "Return them to the Safari Zone Warden in Fuchsia City for HM04.",
+        "The Safari Zone Warden's lost gold dentures."),
+    "card-key": ("Card Key", "Opens the Silph Co. doors: Sabrina can be challenged and Lapras is given.",
+        "A card key that opens the electronic doors of Silph Co."),
+    "secret-key": ("Secret Key", "Opens the Cinnabar Island Gym: Blaine can be challenged.",
+        "The key to the Cinnabar Island Gym, found in the Pokémon Mansion."),
+}
 STAT_KEYS = {"hp": "hp", "attack": "atk", "defense": "def",
              "special-attack": "spa", "special-defense": "spd", "speed": "spe"}
 
@@ -253,7 +285,7 @@ def main():
     all_moves = {m["name"]: m for m in load(os.path.join(DATA, "moves.json"))}
     all_items = {i["name"]: i for i in load(os.path.join(DATA, "items.json"))}
 
-    pokemon, used_moves, used_items, used_abilities = [], set(), set(EVO_ITEMS) | EXTRA_ITEMS, set()
+    pokemon, used_moves, used_items, used_abilities = [], set(), set(EVO_ITEMS) | EXTRA_ITEMS | set(KEY_ITEMS), set()
     for p in dex:
         n = f"{p['id']:03d}"
         ls = p["learnset_frlg"]
@@ -317,6 +349,14 @@ def main():
     for i in sorted((all_items[n] for n in used_items), key=lambda i: i["id"]):
         img = i.get("image")
         has_img = img and os.path.exists(os.path.join(DB, img))
+        key = KEY_ITEMS.get(i["name"])
+        if key:  # item-chave da jornada: nome, efeito e descrição deste jogo
+            items.append({
+                "id": i["id"], "name": i["name"], "display_name": key[0], "price": 0, "pocket": "key_items",
+                "category": i["category"], "effect": key[1], "description": key[2],
+                "image": copy(img, f"assets/items/{i['name']}.png") if has_img else None,
+            })
+            continue
         items.append({
             "id": i["id"], "name": i["name"], "display_name": i["display_name"], "price": i["price"],
             "pocket": i["pocket"].removeprefix("POCKET_").lower(), "category": i["category"],

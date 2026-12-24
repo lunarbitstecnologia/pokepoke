@@ -44,9 +44,21 @@ O save fica no `localStorage` do navegador.
 ## Regras do jogo
 
 ### Progressão e mapa
-- O nível de treinador (`TOWN_LEVELS`), as insígnias (`BADGE_GATES`) e as MOs na mochila
-  (`HM_GATES`, `HM_FROM_BADGE`) liberam os lugares. Rotas e cavernas abrem junto com a cidade de
-  partida (`OPENS_WITH`). A Caverna Cerulean só abre depois do título de Campeão (`POSTGAME`).
+- O nível de treinador (`TOWN_LEVELS`), as insígnias (`BADGE_GATES`), as MOs na mochila
+  (`HM_GATES`, `HM_FROM_BADGE`) e os itens-chave (`KEY_GATES`) liberam os lugares. Rotas e cavernas
+  abrem junto com a cidade de partida (`OPENS_WITH`). A Caverna Cerulean só abre depois do título
+  de Campeão (`POSTGAME`). O cadeado do lugar diz tudo o que falta.
+- Itens-chave e MOs 01 a 05 vêm de presente, como no FRLG (`GIFTS`), e liberam a jornada:
+  - Encomenda do Oak (Viridian) → entregue em Pallet, abre a loja de Viridian (e dá 5 Poké Balls).
+  - MO05 (Rota 2, com 10 espécies na Pokédex). Fósseis: Âmbar (Pewter), Domo e Hélice (Mt. Moon),
+    revividos em Cinnabar (os três, para dar para ter os 151).
+  - Bilhete S.S. (Rota 25) → MO01 em Vermilion. Vale-Bicicleta (Vermilion) → Bicicleta de graça.
+  - Porta-Fichas (Celadon) → os Pokémon da loja de Celadon. Chá (Celadon) → Saffron.
+  - Chave do Elevador e Lente Silph (Celadon) → Torre Pokémon → Poké Flauta → Rotas 12 a 18,
+    Fuchsia e Safári (onde vêm a Dentadura de Ouro, a MO03 e, em Fuchsia, a MO04) e a MO02 (Rota 16).
+  - Bicicleta → Rota 17. Cartão-Chave (Saffron) → Sabrina e Lapras. Chave Secreta (Mansão) → Blaine.
+- Líderes que pedem item para desafiar (`GYM_KEYS`): Lt. Surge (MO01), Sabrina (Cartão-Chave) e
+  Blaine (Chave Secreta).
 - A XP para no limite de nível de cada lugar (`LEVEL_CAPS` + `LEVEL_CAP_BONUS`; a Caverna Cerulean,
   fora da tabela, vai até o Nv. máximo, com o aviso próprio). Quem derrotou
   ganha 100% e o resto do time vivo ganha `EXP_SHARE`.
@@ -59,7 +71,7 @@ O save fica no `localStorage` do navegador.
 
 ### Lugar no mapa (piscar e verde)
 - O lugar **pisca** pelo próximo passo da jornada: o próximo ginásio, a Liga aberta (título e
-  depois revanche), uma MO exigida à venda ou a Bicicleta já de graça, e o treinador secreto.
+  depois revanche), a Bicicleta já de graça, e o treinador secreto.
 - Também pisca, junto com o botão no painel, por espécie ou item novo que já dá para pegar: um
   presente pendente (item que falta na mochila ou Pokémon fora da Pokédex), uma troca com o
   Pokémon pedido no time ou no PC que traz espécie nova, e um Pokémon à venda fora da Pokédex que
@@ -74,8 +86,10 @@ O save fica no `localStorage` do navegador.
   Lendários, raros e o Mew só aparecem em terra. Cada um pisca se dá para achar espécie nova.
 - **Curar:** cura o time **e o PC**, e não fecha o painel. Mandar um Pokémon ferido para o PC
   não cura (capturas que vão direto para o PC chegam curadas).
-- **Presente:** itens-chave (Tênis de Corrida em Pewter; as varas em Vermilion, Fuchsia e Rota 12)
-  e Pokémon (`GIFTS`). Uma vez cada. O presente que é o inicial do jogador não vem.
+- **Presente:** itens-chave, MOs, varas, Tênis de Corrida e Pokémon (`GIFTS`). Uma vez cada, e um
+  clique dá todos os que estão prontos (um item recebido já serve para o próximo do mesmo lugar).
+  Presente que pede item (`needs`, alguns se gastam: `uses`) ou espécies na Pokédex (`dex`) fica
+  cinza nos Especiais e o botão diz o que falta. O presente que é o inicial do jogador não vem.
 - **Troca:** só habilita com o Pokémon pedido no time ou no PC, que não seja shiny nem recebido
   (presente ou troca, campo `gift`). Cada troca, uma vez (`player.trades`).
 - **Loja:** fecha o painel e abre a tela da loja. Batalhar, Surfar/Pescar, desafiar líder e Liga
@@ -89,9 +103,10 @@ O save fica no `localStorage` do navegador.
 ### Loja
 - Quantidade com −100, −10, −, +, +10, +100 e Máx. Cada passo só habilita se couber inteiro entre
   1 e o Máx. Comprando, o Máx. é o que o dinheiro paga (até encher a mochila); vendendo, tudo.
-- Pisca na loja: MO exigida pela jornada, a Bicicleta quando fica de graça (3ª insígnia,
-  `BIKE_VOUCHER_BADGE`; antes custa ₽ 1.000.000) e Pokémon à venda que faltam na Pokédex e que o
-  dinheiro já paga.
+- A loja de Viridian só abre depois de entregar a Encomenda ao Oak. Os Pokémon à venda (Celadon)
+  só com o Porta-Fichas (`COIN_CASE`).
+- Pisca na loja: a Bicicleta quando fica de graça (com o Vale-Bicicleta, `BIKE_VOUCHER`; antes custa
+  ₽ 1.000.000) e Pokémon à venda que faltam na Pokédex e que o dinheiro já paga.
   Pedras e Link Cable não piscam na loja (a Mochila pisca quando já dá para usar um).
   A aba Comprar, no topo, pisca junto enquanto alguma linha piscar.
 

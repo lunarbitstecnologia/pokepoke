@@ -2256,6 +2256,76 @@
    "display_name": "MT50 Superaquecimento",
    "description": "Um ataque intenso que também reduz muito o Ataque Especial do usuário.",
    "effect": "Ensina Superaquecimento a um Pokémon compatível."
+  },
+  "parcel": {
+   "display_name": "Encomenda do Oak",
+   "description": "Uma encomenda para o Prof. Oak, entregue pelo vendedor da loja de Viridian.",
+   "effect": "Entregue ao Prof. Oak em Pallet: a loja de Viridian abre e o Oak dá 5 Poké Bolas."
+  },
+  "old-amber": {
+   "display_name": "Âmbar Antigo",
+   "description": "Um pedaço de âmbar com os genes de um Pokémon antigo.",
+   "effect": "Revivido em Cinnabar: vira um Aerodactyl."
+  },
+  "dome-fossil": {
+   "display_name": "Fóssil Domo",
+   "description": "Um pedaço de um Pokémon antigo que vivia no mar.",
+   "effect": "Revivido em Cinnabar: vira um Kabuto."
+  },
+  "helix-fossil": {
+   "display_name": "Fóssil Hélice",
+   "description": "Um pedaço de um Pokémon antigo que vivia no mar.",
+   "effect": "Revivido em Cinnabar: vira um Omanyte."
+  },
+  "ss-ticket": {
+   "display_name": "Bilhete S.S.",
+   "description": "A passagem do navio S.S. Anne, presente do Bill.",
+   "effect": "Para embarcar no S.S. Anne em Vermilion, onde o capitão dá a MO01."
+  },
+  "bike-voucher": {
+   "display_name": "Vale-Bicicleta",
+   "description": "Um vale do presidente do Fã-Clube Pokémon, que vale uma Bicicleta.",
+   "effect": "Troque por uma Bicicleta de graça na loja de Cerulean."
+  },
+  "coin-case": {
+   "display_name": "Porta-Fichas",
+   "description": "Um estojo para guardar as fichas do Game Corner de Celadon.",
+   "effect": "Libera a compra dos Pokémon do Game Corner na loja de Celadon."
+  },
+  "tea": {
+   "display_name": "Chá",
+   "description": "Uma garrafa de chá quente, de uma senhora da Mansão de Celadon.",
+   "effect": "Dê aos guardas com sede nos portões: Saffron abre."
+  },
+  "lift-key": {
+   "display_name": "Chave do Elevador",
+   "description": "A chave de um elevador, deixada por um membro da Equipe Rocket.",
+   "effect": "Abre o elevador do Esconderijo Rocket, o caminho até o Giovanni e a Lente Silph."
+  },
+  "silph-scope": {
+   "display_name": "Lente Silph",
+   "description": "Uma lente da Silph que torna visíveis os Pokémon que não se veem.",
+   "effect": "Revela os fantasmas: a Torre Pokémon abre."
+  },
+  "poke-flute": {
+   "display_name": "Poké Flauta",
+   "description": "Uma flauta com uma melodia que acorda Pokémon adormecidos, presente do Sr. Fuji.",
+   "effect": "Acorda o Snorlax que dorme no caminho: as Rotas 12 a 18, Fuchsia e a Zona Safári abrem."
+  },
+  "gold-teeth": {
+   "display_name": "Dentadura de Ouro",
+   "description": "A dentadura de ouro perdida do guarda da Zona Safári.",
+   "effect": "Devolva ao guarda da Zona Safári em Fuchsia e ganhe a MO04."
+  },
+  "card-key": {
+   "display_name": "Cartão-Chave",
+   "description": "Um cartão que abre as portas eletrônicas da Silph.",
+   "effect": "Abre as portas da Silph: dá para desafiar a Sabrina e ganhar o Lapras."
+  },
+  "secret-key": {
+   "display_name": "Chave Secreta",
+   "description": "A chave do ginásio de Cinnabar, achada na Mansão Pokémon.",
+   "effect": "Abre o ginásio de Cinnabar: dá para desafiar o Blaine."
   }
  },
  "abilities": {

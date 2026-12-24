@@ -1176,13 +1176,25 @@ const firstUsable = (prefs, bag) => prefs.find((p) => p.on && bag[p.item] > 0)?.
 // "novo" para a captura automática: espécie fora da Pokédex ou shiny que ainda não tem
 const isNewCatch = (mon, dex) => !dex.caught.includes(mon.species) || (mon.shiny && !dex.shiny.includes(mon.species));
 
-// presentes da seção que o jogador ainda não ganhou (o inicial dele não vem de novo); itens-chave
-// (`item`): enquanto não estão na mochila
-const giftsAt = (sec, player) => GIFTS.filter((g) => g.sec === sec && (g.item
-  ? !(player.bag[g.item] > 0) : g.id !== player.starter && !player.gifts.includes(g.id)));
-
-// presentes pendentes que valem a ida: itens-chave e espécies que ainda não estão na Pokédex
-const newGifts = (sec, player) => giftsAt(sec, player).filter((g) => g.item || !player.dex.caught.includes(g.id));
+// como o presente fica registrado em player.gifts: `key`, o item ou o id da espécie
+const giftKey = (g) => g.key ?? g.item ?? g.id;
+// já ganho: registrado, ou o item (sem `key` próprio) já está na mochila
+const giftTaken = (g, player) => player.gifts.includes(giftKey(g)) || (g.item && !g.key && player.bag[g.item] > 0);
+// o que falta para receber o presente (`needs`, `dex`), em texto; '' se já dá
+function giftMissing(g, player, data) {
+  if (g.needs && !(player.bag[g.needs] > 0)) return t('game.lock.item', { item: data.items[g.needs].display_name });
+  if (g.dex && player.dex.caught.length < g.dex) return t('game.lock.dex', { n: g.dex });
+  return '';
+}
+const giftReady = (g, player) => (!g.needs || player.bag[g.needs] > 0) && (!g.dex || player.dex.caught.length >= g.dex);
+// presentes da seção que o jogador ainda não ganhou (o inicial dele não vem de novo), prontos ou não
+const giftsAt = (sec, player) => GIFTS.filter((g) => g.sec === sec && g.id !== player.starter && !giftTaken(g, player));
+// os que já dá para receber (sem item ou espécies faltando)
+const giftsReady = (sec, player) => giftsAt(sec, player).filter((g) => giftReady(g, player));
+// presentes que valem a ida: itens e espécies que ainda não estão na Pokédex. `ready`: só os que já
+// dá para receber (o piscar); sem ele, todos (o verde do lugar espera até ganhar)
+const newGifts = (sec, player, ready = true) => (ready ? giftsReady : giftsAt)(sec, player)
+  .filter((g) => g.item || !player.dex.caught.includes(g.id));
 
 // trocas da seção ainda não feitas
 const tradesAt = (sec, player) => TRADES.filter((t) => t.sec === sec && !player.trades.includes(t.id));
@@ -1473,8 +1485,8 @@ const battleBg = (sec, kind, trainer, water = false) => `assets/battle/${battleB
 
 // --- loja, tesouros e Potions ---
 
-// `player`: a Bicicleta fica por BIKE_VOUCHER_PRICE depois da insígnia BIKE_VOUCHER_BADGE
-const priceOf = (item, player = null) => (item.name === 'bicycle' && player?.badges.includes(BIKE_VOUCHER_BADGE)
+// `player`: a Bicicleta fica por BIKE_VOUCHER_PRICE com o vale (BIKE_VOUCHER) na mochila
+const priceOf = (item, player = null) => (item.name === 'bicycle' && player?.bag[BIKE_VOUCHER] > 0
   ? BIKE_VOUCHER_PRICE : SHOP_PRICES[item.name] ?? item.price);
 const sellPrice = (item) => Math.floor(priceOf(item) * SELL_RATE);
 // item-chave (as varas): compra única, nunca se gasta
@@ -1513,9 +1525,11 @@ const hasBadgeFor = (sec, player) => !badgeFor(sec) || player.badges.includes(ba
 const hmsFor = (sec) => [...Object.entries(HM_FROM_BADGE).filter(([, n]) => badgeFor(sec) >= n).map(([hm]) => hm),
   ...Object.keys(HM_GATES).filter((hm) => HM_GATES[hm].includes(sec))];
 const missingHms = (sec, player) => hmsFor(sec).filter((hm) => !(player.bag?.[hm] > 0));
+// itens-chave que a seção exige (KEY_GATES) e faltam na mochila
+const missingKeys = (sec, player) => Object.keys(KEY_GATES).filter((it) => KEY_GATES[it].includes(sec) && !(player.bag?.[it] > 0));
 
 function isUnlocked(sec, player, growth) {
-  if (missingHms(sec, player).length) return false;
+  if (missingHms(sec, player).length || missingKeys(sec, player).length) return false;
   if (POSTGAME.includes(sec)) return !!player.champion;
   return trainerLevel(player.trainer_exp, growth) >= townLevel(sec) && hasBadgeFor(sec, player);
 }
@@ -1532,16 +1546,20 @@ function lockReason(sec, player, data) {
   if (lv < townLevel(sec)) out.push(t('game.lock.level', { n: townLevel(sec) }));
   if (!POSTGAME.includes(sec) && !hasBadgeFor(sec, player)) out.push(t('game.lock.beat', { name: gymLeader(badgeFor(sec), data.leaders).name }));
   for (const hm of missingHms(sec, player)) out.push(t('game.lock.hm', { item: data.items[hm].display_name }));
+  for (const it of missingKeys(sec, player)) out.push(t('game.lock.item', { item: data.items[it].display_name }));
   const text = out.join(t('game.lock.and'));
   return text && text[0].toUpperCase() + text.slice(1);
 }
 
 // líder do ginásio desta seção que dá pra desafiar agora (insígnia anterior, sem a dele)
+// (e com o item que a porta do ginásio pede, GYM_KEYS)
 function gymChallenge(sec, player, leaders) {
   const l = (leaders[sec] || []).find((x) => x.role === 'gym');
-  if (!l || player.badges.includes(l.order)) return null;
+  if (!l || player.badges.includes(l.order) || gymKeyMissing(l.order, player)) return null;
   return l.order === 1 || player.badges.includes(l.order - 1) ? l : null;
 }
+// o item que falta para desafiar o líder da insígnia nº `order` (GYM_KEYS), ou null
+const gymKeyMissing = (order, player) => (GYM_KEYS[order] && !(player.bag[GYM_KEYS[order]] > 0) ? GYM_KEYS[order] : null);
 
 // revanche da Liga (depois do título): o mesmo time, REMATCH_LEVEL_BONUS níveis acima e todo shiny
 const rematchTeam = (team) => team.map((m) => ({ ...m, level: Math.min(MAX_LEVEL, m.level + REMATCH_LEVEL_BONUS), shiny: true }));
@@ -1552,21 +1570,22 @@ const leagueOpen = (sec, player, leaders, growth) =>
 // a Liga aberta e ainda com o que vencer: o título e, depois dele, a revanche
 const leagueNext = (sec, player, leaders, growth) => !player.league_rematch && leagueOpen(sec, player, leaders, growth);
 
-// MOs que a jornada exige (as de HM_FROM_BADGE e HM_GATES, e a do lugar secreto) que a Loja da seção vende e faltam na mochila
-const PROGRESS_HMS = [...Object.keys(HM_FROM_BADGE), ...Object.keys(HM_GATES), SECRET_HM];
-const hmsToBuy = (sec, player) => (MACHINE_SHOPS[sec] ?? []).filter((hm) => PROGRESS_HMS.includes(hm) && !(player.bag[hm] > 0));
 
-// linhas da Loja da seção que piscam (e a cidade com elas) até comprar: as MOs que a jornada exige,
-// a Bicicleta (só depois de sair de graça) e os Pokémon à venda que faltam na Pokédex e que o
-// dinheiro já paga (linhas `mon-<id>`). Pedras e Link Cable não piscam aqui (a Mochila pisca quando
+// a loja da seção está aberta? (a de Viridian, só depois de entregar a Encomenda ao Oak)
+const shopOpen = (sec, player) => sec !== PARCEL_SHOP || player.gifts.includes(PARCEL_DELIVERED);
+// linhas da Loja da seção que piscam (e a cidade com elas) até comprar: a Bicicleta (só depois de
+// sair de graça, com o vale) e os Pokémon à venda que faltam na Pokédex, com o Coin Case e o
+// dinheiro que paga (linhas `mon-<id>`). Pedras e Link Cable não piscam aqui (a Mochila pisca quando
 // já dá para usar uma)
 function shopDue(sec, player) {
+  if (!shopOpen(sec, player)) return [];
   const caught = new Set(player.dex.caught);
   const lacks = (name) => !(player.bag[name] > 0);
   // a Bicicleta só pisca quando já sai de graça (o vale); antes, cara, fica na loja sem chamar atenção
-  const bike = (SHOPS[sec] ?? []).includes('bicycle') && lacks('bicycle') && player.badges.includes(BIKE_VOUCHER_BADGE) ? ['bicycle'] : [];
-  return [...hmsToBuy(sec, player), ...bike,
-    ...(SHOP_MONS[sec] ?? []).filter((m) => !caught.has(m.id) && player.money >= m.price).map((m) => `mon-${m.id}`)];
+  const bike = (SHOPS[sec] ?? []).includes('bicycle') && lacks('bicycle') && player.bag[BIKE_VOUCHER] > 0 ? ['bicycle'] : [];
+  const coins = player.bag[COIN_CASE] > 0;
+  return [...bike,
+    ...(SHOP_MONS[sec] ?? []).filter((m) => coins && !caught.has(m.id) && player.money >= m.price).map((m) => `mon-${m.id}`)];
 }
 
 // espécies selvagens da seção: as das tabelas (com qualquer vara), os raros e o lendário dela.
@@ -1582,6 +1601,6 @@ function placeDone(sec, player, data) {
   return isUnlocked(sec, player, data.growth) && !shopDue(sec, player).length
     && (SHOP_MONS[sec] ?? []).every((m) => caught.has(m.id))
     && !(data.leaders[sec] || []).some((l) => (l.role === 'gym' ? !player.badges.includes(l.order) : !player.league_rematch))
-    && !newGifts(sec, player).length && !tradesAt(sec, player).some((tr) => !caught.has(tr.get))
+    && !newGifts(sec, player, false).length && !tradesAt(sec, player).some((tr) => !caught.has(tr.get))
     && wildSpecies(sec, data.encounters).every((id) => caught.has(id));
 }

@@ -1637,5 +1637,159 @@
   "effect": "Travel across the map faster than walking.",
   "description": "A pair of sneakers for running faster than walking.",
   "image": "assets/items/running-shoes.png"
+ },
+ {
+  "id": 436,
+  "name": "parcel",
+  "display_name": "Oak's Parcel",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Deliver it to Prof. Oak in Pallet Town: the Viridian City shop opens and Oak gives you 5 Poké Balls.",
+  "description": "A parcel for Prof. Oak, given by the Viridian City shop clerk.",
+  "image": "assets/items/parcel.png"
+ },
+ {
+  "id": 103,
+  "name": "old-amber",
+  "display_name": "Old Amber",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "dex-completion",
+  "effect": "Revived into an Aerodactyl at Cinnabar Island.",
+  "description": "A piece of amber that contains the genes of an ancient Pokémon.",
+  "image": "assets/items/old-amber.png"
+ },
+ {
+  "id": 102,
+  "name": "dome-fossil",
+  "display_name": "Dome Fossil",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "dex-completion",
+  "effect": "Revived into a Kabuto at Cinnabar Island.",
+  "description": "A piece of an ancient Pokémon that lived in the sea.",
+  "image": "assets/items/dome-fossil.png"
+ },
+ {
+  "id": 101,
+  "name": "helix-fossil",
+  "display_name": "Helix Fossil",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "dex-completion",
+  "effect": "Revived into an Omanyte at Cinnabar Island.",
+  "description": "A piece of an ancient Pokémon that lived in the sea.",
+  "image": "assets/items/helix-fossil.png"
+ },
+ {
+  "id": 433,
+  "name": "ss-ticket",
+  "display_name": "S.S. Ticket",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Lets you board the S.S. Anne in Vermilion City, where the captain gives you HM01.",
+  "description": "The ticket for the ship S.S. Anne, given by Bill.",
+  "image": "assets/items/ss-ticket.png"
+ },
+ {
+  "id": 545,
+  "name": "bike-voucher",
+  "display_name": "Bike Voucher",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Get a Bicycle for free at the Cerulean City shop.",
+  "description": "A voucher from the Pokémon Fan Club chairman, good for one Bicycle.",
+  "image": "assets/items/bike-voucher.png"
+ },
+ {
+  "id": 421,
+  "name": "coin-case",
+  "display_name": "Coin Case",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "gameplay",
+  "effect": "Lets you buy the Game Corner Pokémon at the Celadon City shop.",
+  "description": "A case for holding the coins of the Celadon Game Corner.",
+  "image": "assets/items/coin-case.png"
+ },
+ {
+  "id": 555,
+  "name": "tea",
+  "display_name": "Tea",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Give it to the thirsty gate guards: Saffron City opens.",
+  "description": "A thermos of hot tea from an old lady in the Celadon Mansion.",
+  "image": "assets/items/tea.png"
+ },
+ {
+  "id": 547,
+  "name": "lift-key",
+  "display_name": "Lift Key",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Opens the Rocket Hideout elevator, the way to Giovanni and the Silph Scope.",
+  "description": "An elevator key, dropped by a Team Rocket member.",
+  "image": "assets/items/lift-key.png"
+ },
+ {
+  "id": 548,
+  "name": "silph-scope",
+  "display_name": "Silph Scope",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Reveals the ghosts: the Pokémon Tower opens.",
+  "description": "A scope made by Silph Co. that makes unseeable Pokémon visible.",
+  "image": "assets/items/silph-scope.png"
+ },
+ {
+  "id": 544,
+  "name": "poke-flute",
+  "display_name": "Poké Flute",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Wakes up the sleeping Snorlax: Routes 12 to 18, Fuchsia City and the Safari Zone open.",
+  "description": "A flute that plays a melody to wake sleeping Pokémon, given by Mr. Fuji.",
+  "image": "assets/items/poke-flute.png"
+ },
+ {
+  "id": 546,
+  "name": "gold-teeth",
+  "display_name": "Gold Teeth",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Return them to the Safari Zone Warden in Fuchsia City for HM04.",
+  "description": "The Safari Zone Warden's lost gold dentures.",
+  "image": "assets/items/gold-teeth.png"
+ },
+ {
+  "id": 475,
+  "name": "card-key",
+  "display_name": "Card Key",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "plot-advancement",
+  "effect": "Opens the Silph Co. doors: Sabrina can be challenged and Lapras is given.",
+  "description": "A card key that opens the electronic doors of Silph Co.",
+  "image": "assets/items/card-key.png"
+ },
+ {
+  "id": 445,
+  "name": "secret-key",
+  "display_name": "Secret Key",
+  "price": 0,
+  "pocket": "key_items",
+  "category": "event-items",
+  "effect": "Opens the Cinnabar Island Gym: Blaine can be challenged.",
+  "description": "The key to the Cinnabar Island Gym, found in the Pokémon Mansion.",
+  "image": "assets/items/secret-key.png"
  }
 ]

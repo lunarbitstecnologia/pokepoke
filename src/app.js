@@ -60,6 +60,8 @@ const $ = (id) => document.getElementById(id);
 const getJson = (path) => fetch(path).then((r) => r.json());
 const randInt = (n) => Math.floor(Math.random() * n);
 // texto digitado pelo jogador (apelido) dentro de innerHTML
+// 1ª letra em maiúscula (os motivos de bloqueio vêm em minúscula, para juntar com " e ")
+const capitalize = (s) => s && s[0].toUpperCase() + s.slice(1);
 const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function loadPlayer() {
@@ -1045,19 +1047,23 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     $('area-heal').classList.add('is-due'); // pisca sempre que dá para usar (o :disabled não pisca); não conta para a cidade
     $('area-heal').title = isHere && !hurt ? t('app.area.healed') : t('app.area.heal');
     $('area-shop').hidden = !SHOPS[selected.sec];
-    $('area-shop').disabled = !open;
-    $('area-shop').title = '';
+    $('area-shop').disabled = !open || !shopOpen(selected.sec, p); // Viridian: só depois de entregar a Encomenda ao Oak
+    $('area-shop').title = open && !shopOpen(selected.sec, p) ? t('app.area.shopParcel', { item: data.items.parcel.display_name }) : '';
     $('area-shop').classList.toggle('is-due', open && shopDue(selected.sec, p).length > 0); // MO, Bicicleta de graça ou Pokémon que falta e o dinheiro paga
+    // Presente: habilita com algum pronto (sem item ou espécies faltando); a dica lista os prontos ou,
+    // sem nenhum, o que falta para os pendentes. O que é o seu inicial (Bulbasaur em Cerulean, se
+    // começou com ele) não vem
     const gifts = giftsAt(selected.sec, p);
-    // o presente que é o seu inicial (Bulbasaur em Cerulean, se começou com ele) aparece desabilitado
+    const ready = gifts.filter((g) => giftReady(g, p));
     const here = GIFTS.filter((g) => g.sec === selected.sec);
     const starterGift = here.find((g) => g.id === p.starter);
     $('area-gift').hidden = !here.length;
-    $('area-gift').disabled = !open || !gifts.length;
-    $('area-gift').classList.toggle('is-due', open && newGifts(selected.sec, p).length > 0); // item-chave ou espécie que falta na Pokédex
-    $('area-gift').title = gifts.length ? gifts.map((g) => (g.item ? data.items[g.item].display_name : `${data.pokemon[g.id].display_name} ${lvText(g.level)}`)).join(', ')
-      : starterGift && !p.gifts.some((id) => here.some((g) => g.id === id)) ? t('app.area.giftStarter', { name: data.pokemon[starterGift.id].display_name })
-        : t('app.area.giftDone');
+    $('area-gift').disabled = !open || !ready.length;
+    $('area-gift').classList.toggle('is-due', open && newGifts(selected.sec, p).length > 0); // item ou espécie que falta na Pokédex, já pronto
+    $('area-gift').title = ready.length ? ready.map((g) => giftName(g)).join(', ')
+      : gifts.length ? gifts.map((g) => `${giftName(g)}: ${giftMissing(g, p, data)}`).join(' · ')
+        : starterGift && !p.gifts.some((id) => here.some((g) => g.id === id)) ? t('app.area.giftStarter', { name: data.pokemon[starterGift.id].display_name })
+          : t('app.area.giftDone');
     // Troca: só habilita com alguém para dar (o pedido, não shiny, no time ou no PC) em alguma das
     // pendentes; sem ninguém, a dica diz quem falta ("um Raichu, um Venonat ou um Ponyta")
     const trades = tradesAt(selected.sec, p);
@@ -1133,26 +1139,30 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   $('area-gift').addEventListener('click', () => {
     const sec = selected.sec;
     const p = withProgress(loadPlayer());
-    // sem vaga (time e PC cheios), o presente que não coube fica para depois
+    // todos os prontos de uma vez, na ordem da lista: um item recebido aqui já serve para o próximo
+    // (a Lift Key e o Silph Scope em Celadon). Sem vaga (time e PC cheios), o Pokémon que não coube
+    // fica para depois
     const got = [];
     for (const g of giftsAt(sec, p)) {
-      if (g.item) { // item-chave: vai para a mochila (sempre cabe)
-        addItem(p.bag, g.item, 1, data);
-        got.push(data.items[g.item].display_name);
+      if (!giftReady(g, p)) continue;
+      if (!g.item && !hasRoom(p)) break;
+      if (g.uses) p.bag[g.needs]--; // a Encomenda entregue, a dentadura devolvida, o fóssil revivido
+      p.gifts.push(giftKey(g));
+      if (g.item) { // item: vai para a mochila (sempre cabe)
+        addItem(p.bag, g.item, g.qty ?? 1, data);
+        got.push(giftName(g));
         continue;
       }
-      if (!hasRoom(p)) break;
       const mon = { ...createPokemon(data.pokemon[g.id], g.level, data), met_at: new Date().toISOString(), met: { how: 'gift', sec }, gift: true, ball: GIVEN_BALL };
       const toParty = p.party.length < PARTY_SIZE;
       (toParty ? p.party : p.pc).push(mon);
       markCaught(p.dex, mon);
-      p.gifts.push(g.id);
       got.push(`${data.pokemon[g.id].display_name} ${lvText(g.level)}${mon.shiny ? ' ✨' : ''}${toParty ? '' : ' (PC)'}`);
     }
     if (!got.length) return toast(t('app.toast.pcFullGift', { max: PC_MAX }), 'bad');
     savePlayer(p);
     playCry(CAUGHT_SOUND);
-    toast(t('app.toast.gotGift', { list: got.join(', ') }) + (giftsAt(sec, p).length ? t('app.toast.giftRestPcFull') : ''), 'good');
+    toast(t('app.toast.gotGift', { list: got.join(', ') }) + (giftsReady(sec, p).length ? t('app.toast.giftRestPcFull') : ''), 'good');
     refreshArea(); // sem presentes, o botão desabilita; a lista marca os novos como capturados
     drawLeaders(); // o lugar para de piscar (ou fica verde)
   });
@@ -1236,14 +1246,19 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
       <span class="mon-name">${p.display_name}${caught ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.mon.caught')}" width="12" height="12">` : ''}</span>
       <span class="mon-info"${hint ? ` title="${hint}"` : ''}><span class="nw">${line1}</span>${line2 ? ` · <span class="nw">${line2}</span>` : ''}</span></li>`;
   };
-  // item de presente na lista de especiais: o ícone dele no lugar do Pokémon (marcado se já tem)
-  const itemHtml = (name, line1, has) => {
+  // item de presente na lista de especiais: o ícone dele no lugar do Pokémon (marcado se já ganhou).
+  // `missing`: o que falta para receber, como o sufixo da dica (deixa o card cinza); `qty`: ×5 no nome
+  const itemHtml = (name, line1, has, missing = null, qty = 1) => {
     const it = data.items[name];
-    return `<li class="mon" title="${it.display_name}${has ? t('app.item.ownedSuffix') : ''}">
+    const label = `${it.display_name}${qty > 1 ? ` ×${qty}` : ''}`;
+    return `<li class="mon${missing ? ' off' : ''}" title="${label}${has ? t('app.item.ownedSuffix') : ''}${missing ?? ''}">
       <img class="mon-item" src="${it.image}" alt="" width="24" height="24">
-      <span class="mon-name">${it.display_name}${has ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.item.owned')}" width="12" height="12">` : ''}</span>
+      <span class="mon-name">${label}${has ? `<img class="caught-icon" src="${data.items['poke-ball'].image}" alt="${t('app.item.owned')}" width="12" height="12">` : ''}</span>
       <span class="mon-info"><span class="nw">${line1}</span></span></li>`;
   };
+  // nome do presente: o item (com a quantidade) ou o Pokémon com o nível
+  const giftName = (g) => (g.item ? `${data.items[g.item].display_name}${g.qty > 1 ? ` ×${g.qty}` : ''}`
+    : `${data.pokemon[g.id].display_name} ${lvText(g.level)}`);
 
   const leaderHtml = (base) => {
     const player = withProgress(loadPlayer());
@@ -1264,7 +1279,10 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     if (l.role === 'gym' && !done) {
       const sec = Object.keys(leaders).find((k) => leaders[k].includes(base));
       const ready = isUnlocked(sec, player, data.growth) && gymChallenge(sec, player, leaders);
-      const why = !isUnlocked(sec, player, data.growth) ? t('app.area.locked') : t('app.leader.beatFirst', { name: gymLeader(l.order - 1, leaders)?.name });
+      const key = gymKeyMissing(l.order, player); // o item que a porta do ginásio pede (GYM_KEYS)
+      const why = !isUnlocked(sec, player, data.growth) ? t('app.area.locked')
+        : l.order > 1 && !player.badges.includes(l.order - 1) ? t('app.leader.beatFirst', { name: gymLeader(l.order - 1, leaders)?.name })
+          : capitalize(t('game.lock.item', { item: data.items[key].display_name }));
       action = `<button type="button" class="leader-fight${ready ? ' is-due' : ''}" data-gym="${sec}" title="${ready ? t('app.leader.challenge', { name: l.name }) : why}"
         aria-label="${ready ? t('app.leader.challenge', { name: l.name }) : why}"${ready ? '' : ' disabled'}>${MEDAL_ICON}</button>`;
     }
@@ -1298,7 +1316,8 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
   };
 
   function renderArea({ sec, areas }) {
-    const { dex, bag, trainer_exp: exp, starter } = withProgress(loadPlayer());
+    const player = withProgress(loadPlayer());
+    const { dex, bag, trainer_exp: exp, starter } = player;
     caughtIds = new Set(dex.caught);
     const tLv = trainerLevel(exp, data.growth);
     const groups = [];
@@ -1329,9 +1348,11 @@ function setupMap(trainers, data, { onArrive, onShop, onChallenge }) {
     // outros, mesmo sem aparecer mais na batalha) e os raros
     // (RARE_WILDS; os com `grass` ficam na lista da Grama). O lendário e os raros só aparecem com o treinador no nível deles (ver rollWild).
     // O Mew aparece em qualquer lugar: fica listado junto do Mewtwo, para estar em algum painel
+    // (presente que ainda pede item ou espécies: cinza, com o que falta na dica)
+    const lacks = (g) => (!giftTaken(g, player) && !giftReady(g, player) ? ` (${giftMissing(g, player, data)})` : null);
     const gifts = GIFTS.filter((g) => g.sec === sec)
-      .map((g) => (g.item ? itemHtml(g.item, SPECIAL_METHODS.gift, bag[g.item] > 0)
-        : monHtml(g.id, SPECIAL_METHODS.gift, lvText(g.level), '', g.id === starter ? t('app.mon.starterSuffix') : null)));
+      .map((g) => (g.item ? itemHtml(g.item, SPECIAL_METHODS.gift, giftTaken(g, player), lacks(g), g.qty)
+        : monHtml(g.id, SPECIAL_METHODS.gift, lvText(g.level), '', g.id === starter ? t('app.mon.starterSuffix') : lacks(g))));
     const sold = (SHOP_MONS[sec] || []).map((m) => monHtml(m.id, SPECIAL_METHODS.shop, lvText(m.level)));
     const trades = TRADES.filter((tr) => tr.sec === sec)
       .map((tr) => monHtml(tr.get, SPECIAL_METHODS['npc-trade'], data.pokemon[tr.give].display_name));
@@ -1422,7 +1443,7 @@ function withProgress(player) {
   p.trainer_no ??= randInt(65536);
   p.badges ??= [];
   p.trainer_exp ??= 0;
-  p.gifts ??= []; // espécies já ganhas de presente (GIFTS)
+  p.gifts ??= []; // presentes já ganhos (GIFTS): a espécie, o item ou a `key` de cada um
   p.trades ??= []; // trocas já feitas (TRADES)
   p.battle_lock ??= null; // batalha em andamento que ainda não dá para deixar (ver lockBattle)
   p.cheated ??= false; // já usou o cheat do cabeçalho (uma vez só)
@@ -2108,7 +2129,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const shopList = shops.length === Object.keys(SHOPS).length ? t('app.bag.allShops')
       : shops.map((sec) => data.kanto.sections[sec].name).join(', ');
     // o Rare Candy é vendido (Índigo) e também cai dos selvagens: mostra os dois
-    const gift = it && GIFTS.find((g) => g.item === bagSel); // itens-chave de presente (os tênis e as varas)
+    const gift = it && GIFTS.find((g) => g.item === bagSel && !g.qty); // itens de presente (itens-chave e MOs; as Poké Balls do Oak, não: são da loja)
     const where = (gift ? `<p class="muted"><strong>${t('app.bag.whereGift')}</strong> ${data.kanto.sections[gift.sec].name}</p>` : '')
       + (shops.length ? `<p class="muted"><strong>${t('app.bag.whereBuy')}</strong> ${shopList}</p>`
       : treasure ? `<p class="muted"><strong>${t('app.bag.whereGet')}</strong> ${t('app.bag.dropped')}${treasure.min > 1 ? t('app.bag.fromLv', { lv: treasure.min }) : ''}</p>` : '')
@@ -2259,6 +2280,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
     const due = shopDue(sec, player); // o que a jornada ou a Pokédex pedem: a linha (e a aba Comprar) pisca até comprar
     // Pokémon à venda (SHOP_MONS) entram como linhas `mon-<id>`, depois dos itens
     const monsOwned = (id) => [...player.party, ...player.pc].filter((m) => m.species === id).length;
+    const coins = player.bag[COIN_CASE] > 0; // sem o Coin Case, os Pokémon (o Game Corner) aparecem travados
     const rows = shopTab === 'buy'
       // até o máximo da mochila (ITEM_MAX; item-chave: 1), descontado o que já tem
       ? [...stock.map((name) => ({ name, price: priceOf(data.items[name], player), max: (isKeyItem(data.items[name]) ? 1 : ITEM_MAX) - owned(name) })),
@@ -2302,7 +2324,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
         const had = shopTab === 'buy' && !mon && isKeyItem(it) && owned(name) > 0; // item-chave: só um
         const none = shopTab === 'sell' && !max; // tesouro que não tem: aparece apagado
         const full = shopTab === 'buy' && !mon && !had && max <= 0; // já tem o máximo
-        const can = shopTab === 'sell' ? !none : total <= player.money && !had && !full;
+        const noCoins = mon && !coins;
+        const can = shopTab === 'sell' ? !none : total <= player.money && !had && !full && !noCoins;
         // −100 −10 − | + +10 +100: só habilitam quando o passo inteiro cabe entre 1 e o Máx. (o resto
         // fica com o − e o +, ou com o Máx.); os de 10/100, na fonte de pixel, usam o hífen: ela não
         // tem o sinal de menos e o da fonte reserva fica baixo, quase um "_"
@@ -2320,7 +2343,8 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
               aria-label="${t('app.shop.maxAria', { n: top })}"${qty === top ? ' disabled' : ''}>${t('app.shop.max')}</button>
           </span>
           <button type="button" class="btn" data-deal="${name}" data-qty="${qty}"${can ? '' : ' disabled'}>
-            ${had ? t('app.shop.owned') : full ? t('app.shop.full') : shopTab === 'buy' && !total ? t('app.shop.free') // a Bicicleta, com o vale
+            ${had ? t('app.shop.owned') : full ? t('app.shop.full') : noCoins ? t('app.shop.needItem', { item: data.items[COIN_CASE].display_name })
+    : shopTab === 'buy' && !total ? t('app.shop.free') // a Bicicleta, com o vale
     : t(shopTab === 'buy' ? 'app.shop.buyFor' : 'app.shop.sellFor', { total: total.toLocaleString(LOCALE) })}</button>
         </li>`;
       }).join('') : `<li class="muted">${shopTab === 'buy' ? t('app.shop.none') : t('app.shop.noTreasure')}</li>`}</ul>`;
@@ -2387,7 +2411,7 @@ function setupMenu(trainers, data, onLeaveBattle, onShowMap) {
   function buyMon(player, id, qty) {
     const offer = (SHOP_MONS[player.location || data.kanto.start] || []).find((m) => m.id === id);
     const room = PARTY_SIZE - player.party.length + PC_MAX - player.pc.length; // vagas no time + PC
-    if (!offer || offer.price * qty > player.money) return;
+    if (!offer || offer.price * qty > player.money || !(player.bag[COIN_CASE] > 0)) return; // sem o Coin Case, o botão já vem desabilitado
     if (qty > room) return toast(room ? t('app.toast.roomLeft', { n: room }) : t('app.toast.pcFullBuy', { max: PC_MAX }), 'bad');
     player.money -= offer.price * qty;
     const first = !player.dex.caught.includes(id); // 1ª vez com a espécie: fanfarra
